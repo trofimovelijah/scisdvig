@@ -1261,7 +1261,7 @@ ollama stop translategemma:4b
 
 Открытые решения владельца:
 
-1. Разрешён ли Transformers/PyTorch как отдельный runtime для ~~MADLAD~~, OPUS и M2M100, или строго остаёмся в MLX/llama.cpp/Ollama?
+1. Разрешён ли Transformers/PyTorch как отдельный runtime для ~~MADLAD,~~ OPUS и M2M100, или строго остаёмся в MLX/llama.cpp/Ollama?
   > Transformers/PyTorch разрешён
 2. Какова фактическая версия macOS? Это влияет на использование оптимизаций M5.
   > 26.5: с перспективой обновления до 26.7 и далее до 27.2

@@ -1,0 +1,7 @@
+# Вводится переменная $SCISDVIG_REPO
+# Веса и логи не оказываются рядом с репозиторием
+# AI-агенты не индексируют десятки гигабайт
+# Текущий каталог не нужно перестраивать
+
+export HF_HOME="$SCISDVIG_REPO/lab/models/hf-cache"
+export TOKENIZERS_PARALLELISM=false
