@@ -123,32 +123,19 @@ brew install python@3.12 git cmake
 
 Эта инструкция не изменяет существующий Git-репозиторий.
 
-```bash
-mkdir -p "$HOME/translation-lab"/{scripts,data,results,logs,models,env}
-cd "$HOME/translation-lab"
-cat > env/local.sh <<'EOF'
-export HF_HOME="$HOME/translation-lab/models/hf-cache"
-export TOKENIZERS_PARALLELISM=false
-EOF
-source env/local.sh
-cat > data/source.en.txt <<'EOF'
-The UE shall retain the session identifier for 30 seconds.
-If the request is rejected, the server MUST NOT modify the configuration.
-See RFC 2119 and 3GPP TS 23.501, clause 5.6.
-EOF
-```
-
-Важно выполнять следующие аспекты:
-   - `env/local.sh` подключать в каждом новом терминале,
+Важно выполнять придерживаться следующих аспектов:
+   - `lab/env/local.sh` подключать в каждом новом терминале,
    - `HF_HOME` содержит и кэш весов, и служебные данные HF: не добавлять его содержимое в Git,
-   - токены не записывать в скрипты, Markdown, логи или аргументы команд.
+   - токены не записывать в скрипты, Markdown, логи или аргументы команд,
+   - `lab/env/local.sh` получить переименованием и заполнением `lab/env/local.sh.example`,
+   - тестовый текст расположен в `lab/fixtures/source.en.txt`
 
 ### Установить только нужные runtime
 
 Для MLX и лёгких клиентов GGUF:
 
 ```bash
-cd "$HOME/translation-lab"
+cd "$SCISDVIG_REPO/lab" # уточнить расположение
 source env/local.sh
 "$(brew --prefix python@3.12)/bin/python3.12" -m venv .venv-mlx
 source .venv-mlx/bin/activate
@@ -176,7 +163,7 @@ llama-server --help > logs/llama-server-help.txt
 Сборка свежего исходного кода — отдельный диагностический шаг, не автоматическая смена среды:
 
 ```bash
-cd "$HOME/translation-lab"
+cd "$SCISDVIG_REPO/lab" # уточнить расположение
 git clone https://github.com/ggml-org/llama.cpp.git
 cd llama.cpp
 cmake -B build -DCMAKE_BUILD_TYPE=Release -DGGML_METAL=ON
@@ -277,65 +264,17 @@ hf auth login
 
 ### Скрипт первого перевода
 
-Создать `scripts/translate_mlx.py` со следующим содержимым:
-
-```python
-import argparse
-import json
-import sys
-import time
-from pathlib import Path
-from mlx_lm import load, generate
-from mlx_lm.sample_utils import make_sampler
-
-p = argparse.ArgumentParser()
-p.add_argument('--model', required=True)
-p.add_argument('--input', required=True)
-p.add_argument('--output', required=True)
-p.add_argument('--source', default='en')
-p.add_argument('--target', default='ru')
-p.add_argument('--max-tokens', type=int, default=768)
-a = p.parse_args()
-text = Path(a.input).read_text(encoding='utf-8').strip()
-if not text or not 1 <= a.max_tokens <= 1024:
-    raise SystemExit('Empty input or invalid output budget')
-t0 = time.perf_counter()
-model, tokenizer = load(a.model)
-messages = [{'role': 'user', 'content': [{
-    'type': 'text', 'source_lang_code': a.source,
-    'target_lang_code': a.target, 'text': text,
-}]}]
-tokens = tokenizer.apply_chat_template(
-    messages, tokenize=True, add_generation_prompt=True
-)
-if len(tokens) + a.max_tokens > 2048:
-    raise SystemExit('Conservative 2048-token budget exceeded; split the input')
-t1 = time.perf_counter()
-answer = generate(model, tokenizer, prompt=tokens,
-                  max_tokens=a.max_tokens, sampler=make_sampler(temp=0.0),
-                  verbose=False)
-if not answer.strip():
-    raise SystemExit('Empty generation')
-Path(a.output).write_text(answer + '\n', encoding='utf-8')
-print(json.dumps({'model': a.model, 'prompt_tokens': len(tokens),
-                  'load_and_prompt_s': t1-t0,
-                  'generation_s': time.perf_counter()-t1,
-                  'output_budget': a.max_tokens,
-                  'note': 'Check output for truncation; this API returns text'},
-                 ensure_ascii=False), file=sys.stderr)
-```
-
-API загрузки/генерации и sampling основаны на MLX LM; структура сообщения — на карточке Google. Это составленный для стенда скрипт, а не проверенный на данном Mac пример.
+API загрузки/генерации и sampling основаны на MLX LM; структура сообщения — на карточке Google. Составленный и единожды отлаженный для стенда скрипт `scripts/translate_mlx.py`, который необходимо далее ещё раз проверить на данном Mac.
 
 ### Выполнить запуск каждой модели отдельно
 
 ```bash
-cd "$HOME/translation-lab"
+cd "$SCISDVIG_REPO/lab" # расположение уточнить
 source env/local.sh
 source .venv-mlx/bin/activate
 script -q -a logs/tg4.log /usr/bin/time -l python -u scripts/translate_mlx.py \
   --model mlx-community/translategemma-4b-it-4bit \
-  --input data/source.en.txt --output results/tg4.ru.txt
+  --input fixtures/source.en.txt --output results/tg4.ru.txt
 cat results/tg4.ru.txt
 ```
 
@@ -344,13 +283,13 @@ cat results/tg4.ru.txt
 ```bash
 script -q -a logs/tg12.log /usr/bin/time -l python -u scripts/translate_mlx.py \
   --model mlx-community/translategemma-12b-it-8bit \
-  --input data/source.en.txt --output results/tg12.ru.txt
+  --input fixtures/source.en.txt --output results/tg12.ru.txt
 ```
 
 ```bash
 script -q -a logs/tg27.log /usr/bin/time -l python -u scripts/translate_mlx.py \
   --model mlx-community/translategemma-27b-it-4bit \
-  --input data/source.en.txt --output results/tg27.ru.txt
+  --input fixtures/source.en.txt --output results/tg27.ru.txt
 ```
 
 > [!NOTE]
@@ -358,6 +297,7 @@ script -q -a logs/tg27.log /usr/bin/time -l python -u scripts/translate_mlx.py \
 > Если при первом запросе возвращается сообщение "`warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.`", значит, что некоторые запросы к HF идут без токена, поэтому действуют лимиты на скачивание. Чтобы этого избежать, необходимо выполнить команду в терминале:
 
 ```bash
+cd "$SCISDVIG_REPO/lab" # расположение уточнить
 source env/local.sh
 source .venv-mlx/bin/activate
 unset HF_HUB_DISABLE_IMPLICIT_TOKEN
@@ -423,7 +363,7 @@ Hunyuan MT:
 
 ```bash
 hf download mradermacher/Hunyuan-MT-7B-GGUF \
-  Hunyuan-MT-7B.Q6_K.gguf --local-dir models/hunyuan && \
+  Hunyuan-MT-7B.Q6_K.gguf --local-dir lab/models/hunyuan && \
 script -q logs/hunyuan-server.log llama-server -m models/hunyuan/Hunyuan-MT-7B.Q6_K.gguf \
   -ngl 99 --no-mmproj -c 4096 --parallel 1 --host 127.0.0.1 --port 8080 --cors-origins localhost \
   --alias hunyuan
@@ -471,101 +411,7 @@ curl --fail-with-body http://127.0.0.1:8080/v1/models
 
 Исходный токенизатор должен соответствовать именно выбранному GGUF. Проверка соответствия — обязательная часть первого испытания. Не использовать этот клиент с произвольным другим файлом модели.
 
-Создать `scripts/translate_gguf.py`:
-
-```python
-import argparse
-import json
-import sys
-import urllib.request
-from pathlib import Path
-from transformers import AutoTokenizer
-
-PROFILES = {
-    'index2': ('IndexTeam/Index-Translate-2B', 4096),
-    'index9': ('IndexTeam/Index-Translate-9B', 4096),
-    'hunyuan': ('tencent/Hunyuan-MT-7B', 4096),
-    'chimera': ('tencent/Hunyuan-MT-Chimera-7B', 8192),
-    'tower': ('Unbabel/TowerInstruct-7B-v0.2', 2048),
-    'qwen2507': ('Qwen/Qwen3-30B-A3B-Instruct-2507', 4096),
-}
-p = argparse.ArgumentParser()
-p.add_argument('--profile', choices=PROFILES, required=True)
-p.add_argument('--input', required=True)
-p.add_argument('--output', required=True)
-p.add_argument('--candidates')
-p.add_argument('--seed', type=int, default=42)
-a = p.parse_args()
-model_id, context = PROFILES[a.profile]
-with urllib.request.urlopen('http://127.0.0.1:8080/v1/models', timeout=10) as response:
-    model_list = json.load(response)
-if a.profile not in {item.get('id') for item in model_list.get('data', [])}:
-    raise SystemExit('Server alias does not match requested profile')
-text = Path(a.input).read_text(encoding='utf-8').strip()
-if not text:
-    raise SystemExit('Empty source')
-if a.profile.startswith('index'):
-    content = '请将以下文本翻译为俄语，直接输出翻译结果，不要进行任何解释。\n\n' + text
-elif a.profile == 'hunyuan':
-    content = 'Translate the following segment into Russian, without additional explanation.\n\n' + text
-elif a.profile == 'chimera':
-    if not a.candidates:
-        raise SystemExit('--candidates is required for Chimera')
-    candidates = json.loads(Path(a.candidates).read_text(encoding='utf-8'))
-    if not isinstance(candidates, list) or len(candidates) != 6 or not all(
-        isinstance(x, str) and x.strip() for x in candidates
-    ):
-        raise SystemExit('Expected JSON array of six non-empty translations')
-    content = (
-        'Analyze the following multiple Russian translations of the English segment '
-        'surrounded in triple backticks and generate a single refined Russian translation. '
-        'Only output the refined translation, do not explain.\n\n'
-        'The English segment:\n```' + text + '```\n\n'
-        'The multiple Russian translations:\n' + '\n'.join(
-            f'{i}. ```{candidate}```' for i, candidate in enumerate(candidates, 1)
-        )
-    )
-elif a.profile == 'tower':
-    content = 'Translate the following text from English into Russian.\nEnglish: ' + text + '\nRussian:'
-else:
-    content = ('Translate the following English technical text into Russian. '
-               'Output only the translation. Preserve numbers, identifiers, references '
-               'and placeholders exactly.\n\n' + text)
-tokenizer = AutoTokenizer.from_pretrained(model_id, trust_remote_code=False)
-kwargs = {'enable_thinking': False} if a.profile.startswith('index') else {}
-prompt = tokenizer.apply_chat_template(
-    [{'role': 'user', 'content': content}], tokenize=True,
-    add_generation_prompt=a.profile not in ('hunyuan', 'chimera'), **kwargs
-)
-if not isinstance(prompt, list) or not all(isinstance(x, int) for x in prompt):
-    raise SystemExit('Expected flat token ID list')
-limit = 768
-if len(prompt) + limit > context:
-    raise SystemExit('Context budget exceeded; split source/candidates')
-body = {'prompt': prompt, 'n_predict': limit, 'stream': False,
-        'temperature': 0.0, 'seed': a.seed, 'cache_prompt': False}
-if a.profile in ('hunyuan', 'chimera'):
-    body.update(temperature=0.7, top_p=0.6, top_k=20, min_p=0.0, repeat_penalty=1.05)
-request = urllib.request.Request(
-    'http://127.0.0.1:8080/completion',
-    data=json.dumps(body).encode('utf-8'),
-    headers={'Content-Type': 'application/json'}, method='POST'
-)
-with urllib.request.urlopen(request, timeout=1800) as response:
-    result = json.load(response)
-Path(a.output + '.json').write_text(
-    json.dumps({'source_model': model_id, 'profile': a.profile,
-                'prompt_tokens': len(prompt), 'response': result},
-               ensure_ascii=False, indent=2), encoding='utf-8'
-)
-answer = result.get('content', '')
-if not answer.strip():
-    raise SystemExit('Empty output; inspect response JSON')
-Path(a.output).write_text(answer + '\n', encoding='utf-8')
-if result.get('stopped_limit') or result.get('tokens_predicted', 0) >= limit:
-    raise SystemExit('Potentially truncated output; result saved for inspection')
-print(answer)
-```
+Использовать `lab/scripts/translate_gguf.py`
 
 Форматы запросов: 
   - Index — официальный краткий шаблон,
@@ -582,27 +428,27 @@ Sampling Hunyuan взят из карточки Tencent. Для остальны
 Во втором терминале для каждой из моделей выполнить проверку:
 
 ```bash
-cd "$HOME/translation-lab"
+cd "$SCISDVIG_REPO/lab" # расположение уточнить
 source env/local.sh
 source .venv-mlx/bin/activate
 python scripts/translate_gguf.py --profile index2 \
-  --input data/source.en.txt --output results/index2.ru.txt
+  --input fixtures/source.en.txt --output results/index2.ru.txt
 ```
 
 После остановки сервера, выбора следующей модели и новой проверки `/health`:
 
 ```bash
 python scripts/translate_gguf.py --profile index9 \
-  --input data/source.en.txt --output results/index9.ru.txt
+  --input fixtures/source.en.txt --output results/index9.ru.txt
 
 python scripts/translate_gguf.py --profile hunyuan \
-  --input data/source.en.txt --output results/hunyuan.ru.txt
+  --input fixtures/source.en.txt --output results/hunyuan.ru.txt
 
 python scripts/translate_gguf.py --profile tower \
-  --input data/source.en.txt --output results/tower.ru.txt
+  --input fixtures/source.en.txt --output results/tower.ru.txt
 
 python scripts/translate_gguf.py --profile qwen2507 \
-  --input data/source.en.txt --output results/qwen2507.ru.txt
+  --input fixtures/source.en.txt --output results/qwen2507.ru.txt
 ```
 
 > [!Note]
@@ -647,7 +493,7 @@ PY
 
 ```bash
 python scripts/translate_gguf.py --profile chimera \
-  --input data/source.en.txt --candidates data/candidates.ru.json \
+  --input fixtures/source.en.txt --candidates fixtures/candidates.ru.json \
   --output results/chimera.ru.txt
 ```
 
@@ -812,7 +658,7 @@ MADLAD400-3B использует T5, но его испытания поста�
 Для нового окружения:
 
 ```bash
-cd "$HOME/translation-lab"
+cd "$SCISDVIG_REPO/lab"
 source env/local.sh
 
 "$(brew --prefix python@3.12)/bin/python3.12" \
@@ -835,7 +681,7 @@ python -c \
 Если окружение уже существует, для обычного запуска достаточно:
 
 ```bash
-cd "$HOME/translation-lab"
+cd "$SCISDVIG_REPO/lab"
 source env/local.sh
 source .venv-seq2seq/bin/activate
 ```
@@ -847,157 +693,11 @@ source .venv-seq2seq/bin/activate
 
 ### Скрипт для OPUS и M2M100
 
-Путь: `scripts/translate_seq2seq.py`.
+Путь: `lab/scripts/translate_seq2seq.py`.
 
 Назначение: короткий EN→RU smoke-test через Transformers/PyTorch. MADLAD намеренно отсутствует в допустимых профилях.
 
 При замене существующего скрипта сохранить диагностические материалы предыдущих испытаний.
-
-```python
-import argparse
-import time
-from pathlib import Path
-
-import torch
-from transformers import (
-    MarianMTModel,
-    MarianTokenizer,
-    M2M100ForConditionalGeneration,
-    M2M100Tokenizer,
-)
-
-
-def main():
-    parser = argparse.ArgumentParser()
-    parser.add_argument(
-        "--profile",
-        choices=["opus", "m2m100"],
-        required=True,
-    )
-    parser.add_argument("--input", required=True)
-    parser.add_argument("--output", required=True)
-    parser.add_argument(
-        "--device",
-        choices=["cpu", "mps"],
-        default="cpu",
-    )
-    args = parser.parse_args()
-
-    if args.device == "mps" and not torch.backends.mps.is_available():
-        raise SystemExit(
-            "MPS requested but not available; no silent fallback"
-        )
-
-    text = Path(args.input).read_text(encoding="utf-8").strip()
-    if not text:
-        raise SystemExit("Empty input")
-
-    started = time.perf_counter()
-
-    if args.profile == "opus":
-        model_id = "Helsinki-NLP/opus-mt-en-ru"
-        tokenizer = MarianTokenizer.from_pretrained(model_id)
-        model = MarianMTModel.from_pretrained(model_id)
-    else:
-        model_id = "facebook/m2m100_418M"
-        tokenizer = M2M100Tokenizer.from_pretrained(model_id)
-        tokenizer.src_lang = "en"
-        model = M2M100ForConditionalGeneration.from_pretrained(
-            model_id
-        )
-
-    inputs = tokenizer(
-        text,
-        return_tensors="pt",
-        truncation=False,
-    )
-    input_tokens = inputs["input_ids"].shape[-1]
-
-    if input_tokens > 512:
-        raise SystemExit(
-            "Smoke-test policy: input >512 tokens; "
-            "split without truncation"
-        )
-
-    model = model.to(
-        device=args.device,
-        dtype=torch.float32,
-    ).eval()
-
-    inputs = {
-        key: value.to(args.device)
-        for key, value in inputs.items()
-    }
-
-    max_new_tokens = 512
-    generation_kwargs = {
-        "max_new_tokens": max_new_tokens,
-        "do_sample": False,
-        "num_beams": 1,
-    }
-
-    if args.profile == "m2m100":
-        generation_kwargs["forced_bos_token_id"] = (
-            tokenizer.get_lang_id("ru")
-        )
-
-    print(
-        {
-            "model": model_id,
-            "model_class": type(model).__name__,
-            "model_device": str(next(model.parameters()).device),
-            "model_dtype": str(next(model.parameters()).dtype),
-            "attention": getattr(
-                model.config, "_attn_implementation", None
-            ),
-            "input_tokens": input_tokens,
-            "generation_kwargs": generation_kwargs,
-        },
-        flush=True,
-    )
-
-    with torch.inference_mode():
-        output = model.generate(
-            **inputs,
-            **generation_kwargs,
-        )
-
-    answer = tokenizer.decode(
-        output,
-        skip_special_tokens=True,
-    )
-    if not answer.strip():
-        raise SystemExit("Empty generation")
-
-    output_path = Path(args.output)
-    output_path.parent.mkdir(parents=True, exist_ok=True)
-    output_path.write_text(answer + "\n", encoding="utf-8")
-
-    last_token_id = int(output[0, -1])
-
-    print(
-        {
-            "output_tokens_including_decoder_start": output.shape[-1],
-            "last_token_id": last_token_id,
-            "tokenizer_eos_token_id": tokenizer.eos_token_id,
-            "output_file": str(output_path),
-            "total_s_including_load": time.perf_counter() - started,
-        },
-        flush=True,
-    )
-
-    if (
-        output.shape[-1] >= max_new_tokens
-        and last_token_id != tokenizer.eos_token_id
-    ):
-        raise SystemExit(
-            "Potential output truncation; inspect saved output"
-        )
-
-
-if __name__ == "__main__":
-    main()
-```
 
 Особенности:
 
@@ -1014,6 +714,8 @@ if __name__ == "__main__":
 Следующие команды нужны для нового прогона или проверки после изменений, а не для автоматического повторения уже выполненных испытаний.
 
 ```bash
+cd "$SCISDVIG_REPO/lab" # расположение уточнить
+
 source .venv-seq2seq/bin/activate
 mkdir -p logs results
 
@@ -1074,12 +776,14 @@ M2M100 в текущих испытаниях не прошёл пункт 3.
 Пример для OPUS, только после проверки CPU-перевода:
 
 ```bash
+cd "$SCISDVIG_REPO/lab" # расположение уточнить
+
 source .venv-seq2seq/bin/activate
 mkdir -p logs results
 
 /usr/bin/time -l python -u scripts/translate_seq2seq.py \
   --profile opus \
-  --input data/source.en.txt \
+  --input fixtures/source.en.txt \
   --output results/opus.mps.ru.txt \
   --device mps \
   > logs/opus.mps.stdout.log \
