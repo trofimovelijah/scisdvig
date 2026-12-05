@@ -3,5 +3,5 @@
 Перед выполнением необходимо переименовать и заполнить файл lab/env/local.sh.example
 
 ```bash
-mv lab/env/local.sh.example lab/env/local.sh
+mv local.sh.example local.sh
 ```

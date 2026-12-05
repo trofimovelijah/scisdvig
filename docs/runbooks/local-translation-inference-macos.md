@@ -468,7 +468,7 @@ export RUN_DIR
 RUN_DIR=$(mktemp -d "$PWD/results/chimera-XXXXXX")
 for seed in 41 42 43 44 45 46; do
   python scripts/translate_gguf.py --profile hunyuan --seed "$seed" \
-    --input data/source.en.txt --output "$RUN_DIR/candidate-$seed.txt"
+    --input lab/fixtures/source.en.txt --output "$RUN_DIR/candidate-$seed.txt"
 done
 python - <<'PY'
 import json
@@ -478,7 +478,7 @@ root = Path(os.environ['RUN_DIR'])
 values = [root.joinpath(f'candidate-{s}.txt').read_text(encoding='utf-8').strip()
           for s in range(41, 47)]
 assert all(values), 'Missing/empty candidate'
-Path('data/candidates.ru.json').write_text(
+Path('lab/fixtures/candidates.ru.json').write_text(
     json.dumps(values, ensure_ascii=False, indent=2), encoding='utf-8')
 print('Unique candidates:', len(set(values)))
 PY
@@ -728,7 +728,7 @@ python -m py_compile scripts/translate_seq2seq.py
 for profile in opus m2m100; do
   /usr/bin/time -l python -u scripts/translate_seq2seq.py \
     --profile "$profile" \
-    --input data/source.en.txt \
+    --input lab/fixtures/source.en.txt \
     --output "results/$profile.cpu.ru.txt" \
     --device cpu \
     > "logs/$profile.cpu.stdout.log" \
@@ -747,7 +747,7 @@ CPU — контрольный путь, не обещание приемлем�
 
 ### Проверка результата перед переходом на MPS
 
-Для исходника `data/source.en.txt`:
+Для исходника `lab/fixtures/source.en.txt`:
 
 ```text
 The UE shall retain the session identifier for 30 seconds.

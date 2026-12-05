@@ -35,7 +35,7 @@
 > вытекают или упоминаются из разделов выше
 
 Связанные материалы:
-- [F-001](features/F-001-translate-document.md)
+- [F-001](features/F-001-translate-document.md) # пример документа
 
 Примечания:
   - 
