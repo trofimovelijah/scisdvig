@@ -1,0 +1,23 @@
+# оркестратор: стадии и их порядок
+
+name: pipeline
+on:
+  pull_request:
+  push:
+    branches: [main]
+    tags: ['v*']
+
+jobs:
+  test:                        # аналог stage: test
+    uses: ./.github/workflows/stage-test.yml
+
+  build:                       # аналог stage: build
+    needs: test
+    uses: ./.github/workflows/stage-build.yml
+
+  deploy:                      # аналог stage: deploy
+    if: github.event_name == 'push'
+    needs: build
+    uses: ./.github/workflows/stage-deploy.yml
+    permissions:
+      contents: write

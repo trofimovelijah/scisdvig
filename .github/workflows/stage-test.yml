@@ -1,0 +1,32 @@
+# все проверки (расширяемый список job)
+
+name: stage/test
+on:
+  workflow_call:
+
+jobs:
+  markdown-lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: DavidAnson/markdownlint-cli2-action@v25
+        with:
+          globs: 'docs/**/*.md'
+
+  link-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: lycheeverse/lychee-action@v2
+        with:
+          args: --no-progress 'docs/**/*.md'
+          fail: true
+
+  req-validate:                # проверка структуры требований перед сборкой реестра
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python scripts/req_lint.py docs/requirements/
