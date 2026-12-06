@@ -5,6 +5,21 @@ repo_url: https://github.com/trofimovelijah/scisdvig
 repo_name: trofimovelijah/scisdvig
 edit_uri: ""
 
+# Явно указываем, что документация — в папке docs/
+docs_dir: docs
+# Исключаем файлы из корня репозитория, чтобы они не мешали
+exclude_docs: |
+  .github/
+  .markdownlint-cli2.jsonc
+  CONTRIBUTING.md
+  LICENSE
+  lab/
+  src/
+  scripts/
+  tests/
+  requirements-docs.txt
+  /README.md
+
 theme:
   name: material
   language: ru
@@ -66,24 +81,8 @@ markdown_extensions:
   - pymdownx.tasklist:
       custom_checkbox: true
 
-# Управление строгостью сборки
 use_directory_urls: true
-strict: false  # временно: разрешаем предупреждения о битых якорях и конфликте имён
-
-# Исключаем README.md из корня, чтобы не конфликтовал с docs/index.md
-exclude_docs: |
-  README.md
-  CONTRIBUTING.md
-
-# Дополнительные настройки валидации (уже есть в конфиге, оставляем):
-validation:
-  nav:
-    omitted_files: info
-  links:
-    not_found: info
-    absolute_links: info
-    unrecognized_links: info
-  anchors: info
+strict: false
 
 nav:
   - Главная: index.md
@@ -104,4 +103,4 @@ nav:
       - ADR-003. Модели: adr/ADR-003-models.md
       - ADR-004. Жизненный цикл задач: adr/ADR-004-task-lifecycle.md
       - ADR-005. Сайт документации: adr/ADR-005-docs-site.md
-  - Список работ: backlog.md
+  - Список работ: backlog.md   # теперь он не в exclude_docs и попадёт в сайт
