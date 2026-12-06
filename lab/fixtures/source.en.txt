@@ -1,0 +1,3 @@
+The UE shall retain the session identifier for 30 seconds.
+If the request is rejected, the server MUST NOT modify the configuration.
+See RFC 2119 and 3GPP TS 23.501, clause 5.6.
