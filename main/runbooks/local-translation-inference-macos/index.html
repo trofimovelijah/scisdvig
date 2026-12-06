@@ -1,0 +1,2146 @@
+
+<!doctype html>
+<html lang="ru" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Локальный переводчик технической литературы — документация проекта">
+      
+      
+      
+        <link rel="canonical" href="https://trofimovelijah.github.io/scisdvig/main/runbooks/local-translation-inference-macos/">
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Локальный инференс переводческих моделей на MacBook Pro M5 - scisdvig</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="blue">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#macbook-pro-m5" class="md-skip">
+          Перейти к содержанию
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Верхний колонтитул">
+    <a href="../.." title="scisdvig" class="md-header__button md-logo" aria-label="scisdvig" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            scisdvig
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Локальный инференс переводческих моделей на MacBook Pro M5
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="blue"  aria-label="Переключить на тёмную тему"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Переключить на тёмную тему" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="blue"  aria-label="Переключить на светлую тему"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Переключить на светлую тему" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Поиск" placeholder="Поиск" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Поиск">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Очистить" aria-label="Очистить" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Инициализация поиска
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/trofimovelijah/scisdvig" title="Перейти к репозиторию" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    trofimovelijah/scisdvig
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Вкладки" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Главная
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../architecture/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Архитектура
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../requirements/" class="md-tabs__link">
+          
+  
+  
+  Требования
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../adr/" class="md-tabs__link">
+          
+  
+  
+  ADR
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../backlog/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Список работ
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Навигация" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="scisdvig" class="md-nav__button md-logo" aria-label="scisdvig" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    scisdvig
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/trofimovelijah/scisdvig" title="Перейти к репозиторию" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    trofimovelijah/scisdvig
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Главная
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Архитектура
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Требования
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Требования
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../requirements/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Обзор
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../requirements/business/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Бизнес-требования
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../requirements/user/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Пользовательские
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../requirements/functional/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Функциональные
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../requirements/non-functional/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Нефункциональные
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../requirements/constraints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ограничения
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../requirements/technical-stories/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Технические истории
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../requirements/llm-usage-accounting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Учёт токенов LLM
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ADR
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../adr/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Статусы и правила
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../adr/ADR-001-local-workflow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-001. Локальный workflow
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../adr/ADR-002-resume/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-002. Возобновление
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../adr/ADR-003-models/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-003. Модели
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../adr/ADR-004-task-lifecycle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-004. Жизненный цикл задач
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../adr/ADR-005-docs-site/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-005. Сайт документации
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../backlog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Список работ
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+  
+
+<nav class="md-nav md-nav--secondary" aria-label="Содержание">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Содержание
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Краткий вывод
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#macbook" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Что выполнить на MacBook с нуля
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Полная группировка моделей
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a-translategemma-mlx-lm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Группа A: TranslateGemma через MLX LM
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#b-gguf-llamacpp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Группа B: GGUF через llama.cpp
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ollama" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Альтернатива: Ollama
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#c-encoder-decoder" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Группа C: encoder-decoder — отдельное исключение
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Проверка, фиксация версий и локальность
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#-_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Контракт для ИИ-агента
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_18" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Итог и открытые решения
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="macbook-pro-m5">Локальный инференс переводческих моделей на MacBook Pro M5<a class="headerlink" href="#macbook-pro-m5" title="Permanent link">&para;</a></h1>
+<p>Назначение: ручной запуск перечисленных моделей, первые переводы и воспроизводимая основа для задач coding-агентам.
+Статус: исследованная инструкция, НЕ отчёт об испытаниях. Команды не выполнялись на компьютере владельца. Успешная установка, совместимость конкретных версий, скорость и качество подлежат проверке.
+Связанные документы: после фактических испытаний связать с существующими требованиями к переводу и ADR выбора runtime; названия и наличие таких документов здесь не предполагаются. Новые ADR пока не создаются.</p>
+<h2 id="_1">Краткий вывод<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Для трёх <code>TranslateGemma</code> предлагается MLX LM с готовыми MLX-весами.</li>
+<li>Для <code>Index 2B/9B</code>, <code>Hunyuan MT/Chimera</code>, <code>Tower</code> и <code>Qwen</code> предлагается llama.cpp + GGUF. Ollama — альтернативная оболочка запуска, а не обязательный дополнительный этап.</li>
+<li><code>MADLAD</code>, <code>OPUS-MT</code> и <code>M2M100</code> выделены отдельно: encoder-decoder модели нельзя автоматически приравнивать к chat LLM. Для них приведён отдельный путь Transformers/PyTorch, выходящий за заданные три runtime. Если список runtime является строгим ограничением, эти три модели остаются без принятого пути запуска, а не объявляются совместимыми без проверки.</li>
+<li>На 64 GB разумно начинать с одной загруженной модели, короткого текста и ограниченного контекста. Для TranslateGemma 27B выбран 4-bit вариант. Это предложение по ресурсам, а не результат замера.</li>
+<li>Примеры используют <code>EN→RU</code> как демонстрационное направление. Это не фиксация всех языковых пар проекта.</li>
+</ol>
+<p>Фактическая основа группировки: готовые MLX-конверсии TranslateGemma, официальные GGUF Index, GGUF-конверсии остальных decoder-only моделей и архитектуры T5/Marian/M2M100. </p>
+<h2 id="macbook">Что выполнить на MacBook с нуля<a class="headerlink" href="#macbook" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Выполнять раздел по шагам, не копировать весь документ одной командой. </li>
+<li>Установка ПО и скачивание весов меняют локальную систему.</li>
+<li>Агент не должен выполнять их без разрешения владельца. </li>
+<li>Интернет нужен для установки и загрузки артефактов, но не для последующей генерации по локальным весам.</li>
+</ol>
+<h3 id="_2">Проверить среду и свободное место<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h3>
+<p>В Terminal:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>uname<span class="w"> </span>-m
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>sw_vers
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>system_profiler<span class="w"> </span>SPHardwareDataType<span class="w"> </span>SPDisplaysDataType
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>sysctl<span class="w"> </span>-n<span class="w"> </span>hw.memsize
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>df<span class="w"> </span>-h<span class="w"> </span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">"</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>xcode-select<span class="w"> </span>-p
+</code></pre></div>
+<p>Ожидаются следующие значения: 
+   - <code>arm64</code>,
+   - фактическая конфигурация <code>M5</code> и 64 GB памяти,
+   - не запускать Terminal/Python через <code>Rosetta</code>,
+   - надпись <code>Pro</code> в названии ноутбука не определяет вариант чипа: M5, M5 Pro и M5 Max не следует смешивать в результатах замеров.</p>
+<p>Для использования MLX-оптимизаций Neural Accelerators в GPU M5 Apple указывает macOS 26.2 или новее. Это требование именно к этому ускоренному пути, а не утверждение, что любой MLX вообще невозможно использовать на более ранней системе. Не нужно устанавливать beta-ОС ради этой инструкции.</p>
+<p>Предлагаемый резерв SSD:
+   - не менее <code>100 GB</code> для первых нескольких квантованных моделей и окружений,
+   - около <code>200 GB</code> для последовательного исследования всего списка без скачивания всех форматов. </p>
+<p>Это организационный бюджет, не сумма точно проверенных файлов. Перед каждой загрузкой смотреть её фактический объём. В отдельных GGUF-репозиториях лежат десятки квантов: никогда не скачивать весь репозиторий без фильтра. Например, каталог Unsloth Qwen в совокупности занимает около 507 GB, а один <code>Q4_K_M</code> — около 18.6 GB.</p>
+<h3 id="apple-homebrew">Установить инструменты Apple и Homebrew<a class="headerlink" href="#apple-homebrew" title="Permanent link">&para;</a></h3>
+<p>Если Command Line Tools отсутствуют:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>xcode-select<span class="w"> </span>--install
+</code></pre></div>
+<p>Дождаться окончания системной установки, затем повторить <code>xcode-select -p</code>. Apple включает Command Line Tools в требования к PyTorch/MPS.</p>
+<p>Если Homebrew ещё нет, сначала просмотреть установщик, затем выполнить его:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>curl<span class="w"> </span>-fsSL<span class="w"> </span>https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">  </span>-o<span class="w"> </span>/tmp/homebrew-install.sh
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>less<span class="w"> </span>/tmp/homebrew-install.sh
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>/bin/bash<span class="w"> </span>/tmp/homebrew-install.sh
+</code></pre></div>
+<p>Для стандартной arm64-установки подключить Homebrew к текущей оболочке:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="nb">eval</span><span class="w"> </span><span class="s2">"</span><span class="k">$(</span>/opt/homebrew/bin/brew<span class="w"> </span>shellenv<span class="k">)</span><span class="s2">"</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>brew<span class="w"> </span>--version
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>brew<span class="w"> </span>install<span class="w"> </span>python@3.12<span class="w"> </span>git<span class="w"> </span>cmake
+</code></pre></div>
+<p>Постоянную настройку PATH сделать по командам <code>Next steps</code>, которые выдаст установщик; не добавлять одинаковые строки повторно. Стандартный префикс Homebrew на Apple Silicon — <code>/opt/homebrew</code>.</p>
+<h3 id="_3">Создать отдельный локальный стенд<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h3>
+<p>Эта инструкция не изменяет существующий Git-репозиторий.</p>
+<p>Важно выполнять придерживаться следующих аспектов:
+   - <code>lab/env/local.sh</code> подключать в каждом новом терминале,
+   - <code>HF_HOME</code> содержит и кэш весов, и служебные данные HF: не добавлять его содержимое в Git,
+   - токены не записывать в скрипты, Markdown, логи или аргументы команд,
+   - <code>lab/env/local.sh</code> получить переименованием и заполнением <code>lab/env/local.sh.example</code>,
+   - тестовый текст расположен в <code>lab/fixtures/source.en.txt</code></p>
+<h3 id="runtime">Установить только нужные runtime<a class="headerlink" href="#runtime" title="Permanent link">&para;</a></h3>
+<p>Для MLX и лёгких клиентов GGUF:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="nb">cd</span><span class="w"> </span><span class="s2">"</span><span class="nv">$SCISDVIG_REPO</span><span class="s2">/lab"</span><span class="w"> </span><span class="c1"># уточнить расположение</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="nb">source</span><span class="w"> </span>env/local.sh
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="s2">"</span><span class="k">$(</span>brew<span class="w"> </span>--prefix<span class="w"> </span>python@3.12<span class="k">)</span><span class="s2">/bin/python3.12"</span><span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>.venv-mlx
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="nb">source</span><span class="w"> </span>.venv-mlx/bin/activate
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>--upgrade<span class="w"> </span>pip
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>--upgrade<span class="w"> </span>mlx-lm<span class="w"> </span>transformers<span class="w"> </span>huggingface_hub<span class="w"> </span>sentencepiece
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>python<span class="w"> </span>-c<span class="w"> </span><span class="s1">'import platform, mlx.core as mx; print(platform.machine()); print(mx.default_device())'</span>
+</code></pre></div>
+<p>MLX LM предоставляет Python API <code>load</code>/<code>generate</code> и работает с Apple Silicon. Наличие MLX-весов не означает совместимость произвольной архитектуры.</p>
+<p>Для llama.cpp, независимо от Python-окружения:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>brew<span class="w"> </span>install<span class="w"> </span>llama.cpp
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>llama-server<span class="w"> </span>--version
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>llama-server<span class="w"> </span>--help<span class="w"> </span>&gt;<span class="w"> </span>logs/llama-server-help.txt
+</code></pre></div>
+<p>На macOS llama.cpp поддерживает GPU через Metal – при сборке из исходников Metal включён по-умолчанию. В первых запусках ниже задаётся <code>-ngl 99</code>, но фактический GPU-offload обязательно проверять в логе.</p>
+<p>Если установленная версия не понимает <code>qwen35</code>, <code>Hunyuan</code> или флаги из инструкции: 
+ - сначала сохранить ошибку и версию, 
+ - затем обновить пакет с разрешения владельца. </p>
+<p>Сборка свежего исходного кода — отдельный диагностический шаг, не автоматическая смена среды:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="nb">cd</span><span class="w"> </span><span class="s2">"</span><span class="nv">$SCISDVIG_REPO</span><span class="s2">/lab"</span><span class="w"> </span><span class="c1"># уточнить расположение</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/ggml-org/llama.cpp.git
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="nb">cd</span><span class="w"> </span>llama.cpp
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>cmake<span class="w"> </span>-B<span class="w"> </span>build<span class="w"> </span>-DCMAKE_BUILD_TYPE<span class="o">=</span>Release<span class="w"> </span>-DGGML_METAL<span class="o">=</span>ON
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>cmake<span class="w"> </span>--build<span class="w"> </span>build<span class="w"> </span>--config<span class="w"> </span>Release<span class="w"> </span>-j<span class="w"> </span><span class="m">4</span><span class="w"> </span>--target<span class="w"> </span>llama-server<span class="w"> </span>llama-cli
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>./build/bin/llama-server<span class="w"> </span>--version
+<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>git<span class="w"> </span>rev-parse<span class="w"> </span>HEAD
+</code></pre></div>
+<p>После сборки использовать полный путь к выбранному бинарнику; не смешивать его с Homebrew-бинарником в одном протоколе испытаний. Команды CMake и Metal основаны на документации llama.cpp. </p>
+<p>Для Ollama — альтернативный, а не обязательный путь:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>brew<span class="w"> </span>install<span class="w"> </span>ollama
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>ollama<span class="w"> </span>--version
+</code></pre></div>
+<p>Не запускать одновременно приложение Ollama, фоновую службу и <code>ollama serve</code> из терминала. В этой инструкции применяется только ручной сервер:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="nv">OLLAMA_NO_CLOUD</span><span class="o">=</span><span class="m">1</span><span class="w"> </span><span class="nv">OLLAMA_HOST</span><span class="o">=</span><span class="m">127</span>.0.0.1:11434<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="nv">OLLAMA_MAX_LOADED_MODELS</span><span class="o">=</span><span class="m">1</span><span class="w"> </span><span class="nv">OLLAMA_NUM_PARALLEL</span><span class="o">=</span><span class="m">1</span><span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>ollama<span class="w"> </span>serve
+</code></pre></div>
+<p>Сервер оставить в отдельном терминале. <code>OLLAMA_NO_CLOUD</code> отключает облачные функции, но не загрузку локальных моделей из интернета. В macOS-приложении переменные задаются иначе — через <code>launchctl</code> с перезапуском приложения. Используется нативный запуск: Docker Desktop на macOS не даёт Ollama обычный GPU passthrough.</p>
+<h3 id="_4">Доступ к весам и лицензии<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h3>
+<p>В HF при необходимости принять условия исходной Gemma-модели под своей учётной записью. Затем в окружении:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>hf<span class="w"> </span>auth<span class="w"> </span>login
+</code></pre></div>
+<p>Токен вводить интерактивно. Для публичных ungated-конверсий вход может не понадобиться; 401/403 не обходить сменой прав или неизвестными зеркалами. Google явно требует согласия с условиями доступа к своим Gemma-весам.</p>
+<p>До применения вне личного эксперимента проверить лицензию исходной модели и конкретной конверсии. У <code>TowerInstruct v0.2</code> указаны CC-BY-NC-4.0 и условия базовой <code>Llama 2</code>. Это существенное ограничение для коммерческого проекта – конверсия в GGUF не отменяет исходную лицензию.</p>
+<h2 id="_5">Полная группировка моделей<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
+<p>Обозначения: </p>
+<ul>
+<li>«основной» — предлагаемый путь этой инструкции; </li>
+<li>«альтернатива» — отдельный путь с собственными весами и проверкой,</li>
+<li>«Не принят» не означает математическую невозможность портирования – это отсутствие проверенного здесь рецепта для заданного runtime.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Модель</th>
+<th>Точный исходный ID / выбранный артефакт</th>
+<th>Основной путь</th>
+<th>Альтернатива и особенности</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>translategemma-12b-it-8bit</td>
+<td><code>mlx-community/translategemma-12b-it-8bit</code>, исходная <code>google/translategemma-12b-it</code></td>
+<td>MLX, §3</td>
+<td>Ollama TranslateGemma, §5; другой формат и потенциально другой квант</td>
+</tr>
+<tr>
+<td>translategemma-4b-it-4bit</td>
+<td><code>mlx-community/translategemma-4b-it-4bit</code></td>
+<td>MLX, §3</td>
+<td>Ollama <code>translategemma:4b</code> не является побитно теми же MLX-весами</td>
+</tr>
+<tr>
+<td>Index-Translate-2B</td>
+<td><code>IndexTeam/Index-Translate-2B-GGUF</code></td>
+<td>llama.cpp Q4_K_M, §4</td>
+<td>Ollama HF GGUF; использовать thinking=false</td>
+</tr>
+<tr>
+<td>Index-Translate-9B</td>
+<td><code>IndexTeam/Index-Translate-9B-GGUF</code></td>
+<td>llama.cpp Q4_K_M, §4</td>
+<td>Официальная GGUF-конверсия; для сравнения можно отдельно Q8_0</td>
+</tr>
+<tr>
+<td>Hunyuan-MT-7B</td>
+<td>исходная <code>tencent/Hunyuan-MT-7B</code>; GGUF <code>olegshulyakov/Hunyuan-MT-7B-GGUF</code></td>
+<td>llama.cpp Q6_K, §4</td>
+<td>Сторонняя конверсия, также документирован запуск через Ollama</td>
+</tr>
+<tr>
+<td>Hunyuan-MT-Chimera-7B</td>
+<td>исходная <code>tencent/Hunyuan-MT-Chimera-7B</code>; GGUF <code>DevQuasar/tencent.Hunyuan-MT-Chimera-7B-GGUF</code></td>
+<td>llama.cpp Q4_K_M, §4</td>
+<td>Это объединение готовых переводов, а не обычный перевод одним входным текстом</td>
+</tr>
+<tr>
+<td>MADLAD400-3B</td>
+<td><code>google/madlad400-3b-mt</code></td>
+<td>Исключение: Transformers/T5, §6</td>
+<td>Не включён в принятые рецепты MLX LM / llama.cpp / Ollama. В карточке есть GGUF для Candle: сам формат GGUF не доказывает работу в llama.cpp</td>
+</tr>
+<tr>
+<td>OPUS-MT EN→RU</td>
+<td><code>Helsinki-NLP/opus-mt-en-ru</code></td>
+<td>Исключение: Transformers/Marian, §6</td>
+<td>Только EN→RU для этого ID; RU→EN требует другой модели</td>
+</tr>
+<tr>
+<td>M2M100-418M</td>
+<td><code>facebook/m2m100_418M</code></td>
+<td>Исключение: Transformers/M2M100, §6</td>
+<td>Нужны src_lang и forced_bos_token_id; не chat template</td>
+</tr>
+<tr>
+<td>translateGemma-27B-it</td>
+<td>исходная <code>google/translategemma-27b-it</code>; выбранная <code>mlx-community/translategemma-27b-it-4bit</code></td>
+<td>MLX 4-bit, §3</td>
+<td>Разрядность не была задана: 4-bit предлагается как начальный вариант; Ollama 27b — альтернатива</td>
+</tr>
+<tr>
+<td>TowerInstruct-7B-v0.2</td>
+<td>исходная <code>Unbabel/TowerInstruct-7B-v0.2</code>; GGUF <code>mradermacher/TowerInstruct-7B-v0.2-GGUF</code></td>
+<td>llama.cpp Q4_K_M, §4</td>
+<td>ChatML без system prompt; не подменять v0.2 на v0.1</td>
+</tr>
+<tr>
+<td>Qwen3-30B-A3B-Instruct-2507</td>
+<td>исходная <code>Qwen/Qwen3-30B-A3B-Instruct-2507</code>; GGUF <code>unsloth/Qwen3-30B-A3B-Instruct-2507-GGUF</code></td>
+<td>llama.cpp Q4_K_M, §4</td>
+<td>Возможны MLX-конверсии; здесь для уменьшения числа рецептов выбран GGUF. Не заменять модель на обычную <code>qwen3:30b</code>.</td>
+</tr>
+</tbody>
+</table>
+<p>Терминология инструментария:
+   - MLX — вычислительный фреймворк, 
+   - MLX LM — библиотека запуска LLM поверх MLX, 
+   - llama.cpp — движок,
+   - Ollama — средство управления моделями и API. </p>
+<p>В инструкции Ollama используется с GGUF; это не утверждение, что все версии Ollama всегда ограничены единственным внутренним backend. Сравнивать надо конкретные версии и конкретные артефакты, а не только названия runtime.</p>
+<h3 id="macbook_1">Ресурсы MacBook: что известно и что ещё измерить<a class="headerlink" href="#macbook_1" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Вариант</th>
+<th>Ориентир объёма весов</th>
+<th>Оценка для 64 GB</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TranslateGemma 4B MLX 4-bit</td>
+<td>Репозиторий около 2.22 GB</td>
+<td>Начальный smoke-test</td>
+</tr>
+<tr>
+<td>TranslateGemma 12B MLX 8-bit</td>
+<td>Порядок 12–15 GB, инженерная оценка, не измеренный RSS</td>
+<td>Кандидат на основной переводчик; качество на стандартах ещё не доказано</td>
+</tr>
+<tr>
+<td>TranslateGemma 27B MLX 4-bit</td>
+<td>Порядок 14–18 GB, инженерная оценка, не измеренный RSS</td>
+<td>Ожидается размещение одной модели при коротком контексте; проверить пик памяти</td>
+</tr>
+<tr>
+<td>Index 2B / 9B Q4_K_M</td>
+<td>Около 1.31 / 5.78 GB</td>
+<td>Файлы значительно меньше 64 GB; остаются кэши и рабочие буферы</td>
+</tr>
+<tr>
+<td>Hunyuan MT Q6_K</td>
+<td>Смотри фактический скачанный файл</td>
+<td>Не экстраполировать память из имени 7B</td>
+</tr>
+<tr>
+<td>Chimera Q4_K_M</td>
+<td>Около 4.62 GB</td>
+<td>Дополнительно нужен контекст с несколькими кандидатами</td>
+</tr>
+<tr>
+<td>Tower Q4_K_M</td>
+<td>Около 4.2 GB у выбранного конвертера</td>
+<td>Начинать с коротких сегментов</td>
+</tr>
+<tr>
+<td>Qwen Q4_K_M</td>
+<td>Около 18.6 GB</td>
+<td>Возможен как одиночный процесс при ограниченном контексте</td>
+</tr>
+<tr>
+<td>MADLAD FP32</td>
+<td>Около 12 GB только параметры, оценка по 3B × 4 байта</td>
+<td>Начать на CPU, затем отдельно проверить MPS</td>
+</tr>
+</tbody>
+</table>
+<p>Размер файла не равен памяти процесса. Общая память занята также macOS, GPU-буферами, активациями и KV-кэшем. Из 64 GB не следует доступность всех 64 GB для весов.</p>
+<p>У Qwen 30.5B полных и 3.3B активных параметров: MoE сокращает вычисления на токен, но не превращает объём всех весов в объём 3B-модели. Не начинать с BF16 и максимального заявленного контекста.</p>
+<p>Политика стенда, предлагаемая для начала: одна модель, один запрос, без изменения системных лимитов памяти; остановка при предупреждении OOM или заметном росте swap и Memory Pressure. Скорость в tok/s и время книги заранее не обещаются.</p>
+<h2 id="a-translategemma-mlx-lm">Группа A: TranslateGemma через MLX LM<a class="headerlink" href="#a-translategemma-mlx-lm" title="Permanent link">&para;</a></h2>
+<h3 id="_6">Важный формат запроса<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h3>
+<p>Официальный шаблон TranslateGemma требует <code>content</code> как список ровно из одного элемента, с <code>type</code>, <code>source_lang_code</code>, <code>target_lang_code</code> и <code>text</code>. Обычный пример чата с <code>content: "Hello"</code> на автосгенерированной странице не является надёжным переводческим примером. System role здесь не нужен. В карточке Google указано 2K входного контекста.</p>
+<p>Существует расхождение: Ollama показывает 128K окна в метаданных семейства, Google описывает вход 2K. В этом стенде применяем консервативный бюджет: <code>prompt + резерв ответа ≤ 2048 токенов</code>, а не считаем <code>128K</code> подтверждённым режимом качественного перевода.</p>
+<h3 id="_7">Скрипт первого перевода<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h3>
+<p>API загрузки/генерации и sampling основаны на MLX LM; структура сообщения — на карточке Google. Составленный и единожды отлаженный для стенда скрипт <code>scripts/translate_mlx.py</code>, который необходимо далее ещё раз проверить на данном Mac.</p>
+<h3 id="_8">Выполнить запуск каждой модели отдельно<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="nb">cd</span><span class="w"> </span><span class="s2">"</span><span class="nv">$SCISDVIG_REPO</span><span class="s2">/lab"</span><span class="w"> </span><span class="c1"># расположение уточнить</span>
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="nb">source</span><span class="w"> </span>env/local.sh
+<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="nb">source</span><span class="w"> </span>.venv-mlx/bin/activate
+<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>script<span class="w"> </span>-q<span class="w"> </span>-a<span class="w"> </span>logs/tg4.log<span class="w"> </span>/usr/bin/time<span class="w"> </span>-l<span class="w"> </span>python<span class="w"> </span>-u<span class="w"> </span>scripts/translate_mlx.py<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a><span class="w">  </span>--model<span class="w"> </span>mlx-community/translategemma-4b-it-4bit<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a><span class="w">  </span>--input<span class="w"> </span>fixtures/source.en.txt<span class="w"> </span>--output<span class="w"> </span>results/tg4.ru.txt
+<a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a>cat<span class="w"> </span>results/tg4.ru.txt
+</code></pre></div>
+<p>Следующий запуск — только после завершения предыдущего процесса:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>script<span class="w"> </span>-q<span class="w"> </span>-a<span class="w"> </span>logs/tg12.log<span class="w"> </span>/usr/bin/time<span class="w"> </span>-l<span class="w"> </span>python<span class="w"> </span>-u<span class="w"> </span>scripts/translate_mlx.py<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="w">  </span>--model<span class="w"> </span>mlx-community/translategemma-12b-it-8bit<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="w">  </span>--input<span class="w"> </span>fixtures/source.en.txt<span class="w"> </span>--output<span class="w"> </span>results/tg12.ru.txt
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>script<span class="w"> </span>-q<span class="w"> </span>-a<span class="w"> </span>logs/tg27.log<span class="w"> </span>/usr/bin/time<span class="w"> </span>-l<span class="w"> </span>python<span class="w"> </span>-u<span class="w"> </span>scripts/translate_mlx.py<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="w">  </span>--model<span class="w"> </span>mlx-community/translategemma-27b-it-4bit<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="w">  </span>--input<span class="w"> </span>fixtures/source.en.txt<span class="w"> </span>--output<span class="w"> </span>results/tg27.ru.txt
+</code></pre></div>
+<blockquote>
+<p>[!NOTE]</p>
+<p>Если при первом запросе возвращается сообщение "<code>warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.</code>", значит, что некоторые запросы к HF идут без токена, поэтому действуют лимиты на скачивание. Чтобы этого избежать, необходимо выполнить команду в терминале:</p>
+</blockquote>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="nb">cd</span><span class="w"> </span><span class="s2">"</span><span class="nv">$SCISDVIG_REPO</span><span class="s2">/lab"</span><span class="w"> </span><span class="c1"># расположение уточнить</span>
+<a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="nb">source</span><span class="w"> </span>env/local.sh
+<a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="nb">source</span><span class="w"> </span>.venv-mlx/bin/activate
+<a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a><span class="nb">unset</span><span class="w"> </span>HF_HUB_DISABLE_IMPLICIT_TOKEN
+<a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a>
+<a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a><span class="c1"># Передать Python-процессу уже сохранённый токен, не выводя его:</span>
+<a id="__codelineno-13-7" name="__codelineno-13-7" href="#__codelineno-13-7"></a><span class="nb">export</span><span class="w"> </span><span class="nv">HF_TOKEN</span><span class="o">=</span><span class="s2">"</span><span class="k">$(</span>python<span class="w"> </span>-c<span class="w"> </span><span class="s1">'from huggingface_hub import get_token; print(get_token() or "", end="")'</span><span class="k">)</span><span class="s2">"</span>
+<a id="__codelineno-13-8" name="__codelineno-13-8" href="#__codelineno-13-8"></a>
+<a id="__codelineno-13-9" name="__codelineno-13-9" href="#__codelineno-13-9"></a><span class="k">if</span><span class="w"> </span><span class="o">[</span><span class="w"> </span>-n<span class="w"> </span><span class="s2">"</span><span class="nv">$HF_TOKEN</span><span class="s2">"</span><span class="w"> </span><span class="o">]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<a id="__codelineno-13-10" name="__codelineno-13-10" href="#__codelineno-13-10"></a><span class="w">  </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"Токен найден"</span>
+<a id="__codelineno-13-11" name="__codelineno-13-11" href="#__codelineno-13-11"></a><span class="k">else</span>
+<a id="__codelineno-13-12" name="__codelineno-13-12" href="#__codelineno-13-12"></a><span class="w">  </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"Токен не найден в текущем окружении"</span>
+<a id="__codelineno-13-13" name="__codelineno-13-13" href="#__codelineno-13-13"></a><span class="k">fi</span>
+<a id="__codelineno-13-14" name="__codelineno-13-14" href="#__codelineno-13-14"></a>
+<a id="__codelineno-13-15" name="__codelineno-13-15" href="#__codelineno-13-15"></a><span class="c1"># если токен не найден, выполнить</span>
+<a id="__codelineno-13-16" name="__codelineno-13-16" href="#__codelineno-13-16"></a>hf<span class="w"> </span>auth<span class="w"> </span>login<span class="w"> </span>--force
+</code></pre></div>
+<p>Первый запуск включает скачивание весов (для оценки времени загрузки и генерации повторить после прогрева дискового кэша). Завершение отдельного Python-процесса освобождает принадлежащие ему модель и кэши. Пока не держать три модели в одном процессе.</p>
+<p>Если шаблон выдаёт ошибку структуры сообщения, не заменять его произвольной строкой: 
+   - сохранить <code>tokenizer_config.json</code>/шаблон, версию MLX LM и traceback,
+   - отдельно проверить точный ID и происхождение конверсии.</p>
+<p>Эти <code>MLX LM</code> рецепты — только text→text. Наличие у исходной TranslateGemma image-input не доказывает наличие vision-компонентов в конкретной MLX LM конверсии. Обработку PDF, OCR и сохранение вёрстки здесь не проверяем.</p>
+<h2 id="b-gguf-llamacpp">Группа B: GGUF через llama.cpp<a class="headerlink" href="#b-gguf-llamacpp" title="Permanent link">&para;</a></h2>
+<h3 id="_9">Запуск сервера: выбрать ОДНУ команду<a class="headerlink" href="#_9" title="Permanent link">&para;</a></h3>
+<p>Краткая аннотация:
+  - команды загружают выбранный квант, а не весь набор квантов,
+  - запуск <code>llama-server</code> выполняется в первом терминале,
+  - запрос выполняется из второго терминала, 
+  - <code>--no-mmproj</code> отключает автоматическую загрузку vision-projector – стенд проверяет только текстовый перевод,
+  - везде слушаем только loopback, порт 8080,
+  - при смене модели необходимо остановить сервер через Ctrl+C.</p>
+<h4 id="index">Index<a class="headerlink" href="#index" title="Permanent link">&para;</a></h4>
+<p>Официальные карточки Index приводят эти GGUF-репозитории, запуск llama.cpp, greedy decoding и <code>enable_thinking:false</code>. Для каждой из двух моделей указаны консервативные настройки и значения контекста и параллелизма.</p>
+<p>Index 2B:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>script<span class="w"> </span>-q<span class="w"> </span>logs/index2-server.log<span class="w"> </span>llama-server<span class="w"> </span>-hf<span class="w"> </span>IndexTeam/Index-Translate-2B-GGUF:Q4_K_M<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="w">  </span>-ngl<span class="w"> </span><span class="m">99</span><span class="w"> </span>--no-mmproj<span class="w"> </span>-c<span class="w"> </span><span class="m">4096</span><span class="w"> </span>--parallel<span class="w"> </span><span class="m">1</span><span class="w"> </span>--host<span class="w"> </span><span class="m">127</span>.0.0.1<span class="w"> </span>--port<span class="w"> </span><span class="m">8080</span><span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="w">  </span>--alias<span class="w"> </span>index2<span class="w"> </span>--jinja<span class="w"> </span>--chat-template-kwargs<span class="w"> </span><span class="s1">'{"enable_thinking":false}'</span>
+</code></pre></div>
+<p>Index 9B:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>script<span class="w"> </span>-q<span class="w"> </span>logs/index9-server.log<span class="w"> </span>llama-server<span class="w"> </span>-hf<span class="w"> </span>IndexTeam/Index-Translate-9B-GGUF:Q4_K_M<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a><span class="w">  </span>-ngl<span class="w"> </span><span class="m">99</span><span class="w"> </span>--no-mmproj<span class="w"> </span>-c<span class="w"> </span><span class="m">4096</span><span class="w"> </span>--parallel<span class="w"> </span><span class="m">1</span><span class="w"> </span>--host<span class="w"> </span><span class="m">127</span>.0.0.1<span class="w"> </span>--port<span class="w"> </span><span class="m">8080</span><span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a><span class="w">  </span>--alias<span class="w"> </span>index9<span class="w"> </span>--jinja<span class="w"> </span>--chat-template-kwargs<span class="w"> </span><span class="s1">'{"enable_thinking":false}'</span>
+</code></pre></div>
+<h4 id="tencent">Tencent<a class="headerlink" href="#tencent" title="Permanent link">&para;</a></h4>
+<p>Сторонние GGUF-конверсии соответствующих Tencent-моделей. Их наличие подтверждено. Фактическое качество кванта и работа данной сборки llama.cpp на M5 необходимо проверить. </p>
+<p>Hunyuan MT:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>hf<span class="w"> </span>download<span class="w"> </span>mradermacher/Hunyuan-MT-7B-GGUF<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span class="w">  </span>Hunyuan-MT-7B.Q6_K.gguf<span class="w"> </span>--local-dir<span class="w"> </span>lab/models/hunyuan<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a>script<span class="w"> </span>-q<span class="w"> </span>logs/hunyuan-server.log<span class="w"> </span>llama-server<span class="w"> </span>-m<span class="w"> </span>models/hunyuan/Hunyuan-MT-7B.Q6_K.gguf<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a><span class="w">  </span>-ngl<span class="w"> </span><span class="m">99</span><span class="w"> </span>--no-mmproj<span class="w"> </span>-c<span class="w"> </span><span class="m">4096</span><span class="w"> </span>--parallel<span class="w"> </span><span class="m">1</span><span class="w"> </span>--host<span class="w"> </span><span class="m">127</span>.0.0.1<span class="w"> </span>--port<span class="w"> </span><span class="m">8080</span><span class="w"> </span>--cors-origins<span class="w"> </span>localhost<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-16-5" name="__codelineno-16-5" href="#__codelineno-16-5"></a><span class="w">  </span>--alias<span class="w"> </span>hunyuan
+</code></pre></div>
+<p>Chimera:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>script<span class="w"> </span>-q<span class="w"> </span>logs/chimera-server.log<span class="w"> </span>llama-server<span class="w"> </span>-hf<span class="w"> </span>DevQuasar/tencent.Hunyuan-MT-Chimera-7B-GGUF:Q4_K_M<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a><span class="w">  </span>-ngl<span class="w"> </span><span class="m">99</span><span class="w"> </span>--no-mmproj<span class="w"> </span>-c<span class="w"> </span><span class="m">8192</span><span class="w"> </span>--parallel<span class="w"> </span><span class="m">1</span><span class="w"> </span>--host<span class="w"> </span><span class="m">127</span>.0.0.1<span class="w"> </span>--port<span class="w"> </span><span class="m">8080</span><span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a><span class="w">  </span>--alias<span class="w"> </span>chimera
+</code></pre></div>
+<p>Tower:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a>script<span class="w"> </span>-q<span class="w"> </span>logs/tower-server.log<span class="w"> </span>llama-server<span class="w"> </span>-hf<span class="w"> </span>mradermacher/TowerInstruct-7B-v0.2-GGUF:Q4_K_M<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a><span class="w">  </span>-ngl<span class="w"> </span><span class="m">99</span><span class="w"> </span>--no-mmproj<span class="w"> </span>-c<span class="w"> </span><span class="m">2048</span><span class="w"> </span>--parallel<span class="w"> </span><span class="m">1</span><span class="w"> </span>--host<span class="w"> </span><span class="m">127</span>.0.0.1<span class="w"> </span>--port<span class="w"> </span><span class="m">8080</span><span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a><span class="w">  </span>--alias<span class="w"> </span>tower
+</code></pre></div>
+<p>Квант опубликован; в оригинальной карточке Tower обучение ограничено <code>max_seq_length:2048</code>, используется ChatML. Потому первый тест ограничен 2048, независимо от того, какое большее окно может разрешить конфигурация. В карточке одновременно отмечено улучшение document-level поведения и сохранено предупреждение против использования как готового document-level переводчика: целые стандарты этим не считаются проверенными.</p>
+<p>Qwen:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>script<span class="w"> </span>-q<span class="w"> </span>logs/qwen-server.log<span class="w"> </span>llama-server<span class="w"> </span>-hf<span class="w"> </span>unsloth/Qwen3-30B-A3B-Instruct-2507-GGUF:Q4_K_M<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a><span class="w">  </span>-ngl<span class="w"> </span><span class="m">99</span><span class="w"> </span>--no-mmproj<span class="w"> </span>-c<span class="w"> </span><span class="m">4096</span><span class="w"> </span>--parallel<span class="w"> </span><span class="m">1</span><span class="w"> </span>--host<span class="w"> </span><span class="m">127</span>.0.0.1<span class="w"> </span>--port<span class="w"> </span><span class="m">8080</span><span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a><span class="w">  </span>--alias<span class="w"> </span>qwen2507
+</code></pre></div>
+<p>В выбранном репозитории есть ровно этот Q4_K_M; исходная модель — non-thinking Instruct-2507. Это универсальная instruct-модель, а не специализированная MT-модель. В качестве переводчика работает, в качестве верификатора требуется проверить.</p>
+<p>Проверить готовность:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a>curl<span class="w"> </span>--fail-with-body<span class="w"> </span>http://127.0.0.1:8080/health
+<a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a>curl<span class="w"> </span>--fail-with-body<span class="w"> </span>http://127.0.0.1:8080/v1/models
+</code></pre></div>
+<h3 id="-">Единый клиент с модельно-зависимыми шаблонами<a class="headerlink" href="#-" title="Permanent link">&para;</a></h3>
+<p>Чтобы не полагаться на автоматически выбранный <code>chat template</code> стороннего GGUF, клиент ниже берёт токенизатор исходной модели и передаёт готовые token IDs в нативный <code>/completion</code> llama.cpp. Шаблон применяется ровно один раз. Нативный API и параметры сервера описаны в документации llama.cpp.</p>
+<p>Исходный токенизатор должен соответствовать именно выбранному GGUF. Проверка соответствия — обязательная часть первого испытания. Не использовать этот клиент с произвольным другим файлом модели.</p>
+<p>Использовать <code>lab/scripts/translate_gguf.py</code></p>
+<p>Форматы запросов: 
+  - Index — официальный краткий шаблон,
+  - Hunyuan и Chimera — шаблоны Tencent, включая <code>add_generation_prompt=False</code>,
+  - Tower — карточка Unbabel,
+  - для Qwen сформулирован тестовый переводческий запрос. </p>
+<p>Sampling Hunyuan взят из карточки Tencent. Для остальных выбран <code>temperature=0</code> как стартовый режим сравнения – это не универсальная рекомендация авторов Qwen, которые приводят <code>temperature=0.7</code>.</p>
+<p>Перед первым запуском установить профиль в соответствие серверу. Клиент проверяет alias сервера, но alias — имя, заданное оператором, а не криптографическая проверка весов. В частности, нельзя запустить сервер Index 2B и отправить токены Index 9B. Идентификатор alias из <code>/v1/models</code>, команда запуска, лог архитектуры и ID токенизатора должны согласоваться. При расхождении остановиться.</p>
+<h3 id="_10">Первые запросы<a class="headerlink" href="#_10" title="Permanent link">&para;</a></h3>
+<p>Во втором терминале для каждой из моделей выполнить проверку:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a><span class="nb">cd</span><span class="w"> </span><span class="s2">"</span><span class="nv">$SCISDVIG_REPO</span><span class="s2">/lab"</span><span class="w"> </span><span class="c1"># расположение уточнить</span>
+<a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a><span class="nb">source</span><span class="w"> </span>env/local.sh
+<a id="__codelineno-21-3" name="__codelineno-21-3" href="#__codelineno-21-3"></a><span class="nb">source</span><span class="w"> </span>.venv-mlx/bin/activate
+<a id="__codelineno-21-4" name="__codelineno-21-4" href="#__codelineno-21-4"></a>python<span class="w"> </span>scripts/translate_gguf.py<span class="w"> </span>--profile<span class="w"> </span>index2<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-21-5" name="__codelineno-21-5" href="#__codelineno-21-5"></a><span class="w">  </span>--input<span class="w"> </span>fixtures/source.en.txt<span class="w"> </span>--output<span class="w"> </span>results/index2.ru.txt
+</code></pre></div>
+<p>После остановки сервера, выбора следующей модели и новой проверки <code>/health</code>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a>python<span class="w"> </span>scripts/translate_gguf.py<span class="w"> </span>--profile<span class="w"> </span>index9<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a><span class="w">  </span>--input<span class="w"> </span>fixtures/source.en.txt<span class="w"> </span>--output<span class="w"> </span>results/index9.ru.txt
+<a id="__codelineno-22-3" name="__codelineno-22-3" href="#__codelineno-22-3"></a>
+<a id="__codelineno-22-4" name="__codelineno-22-4" href="#__codelineno-22-4"></a>python<span class="w"> </span>scripts/translate_gguf.py<span class="w"> </span>--profile<span class="w"> </span>hunyuan<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-22-5" name="__codelineno-22-5" href="#__codelineno-22-5"></a><span class="w">  </span>--input<span class="w"> </span>fixtures/source.en.txt<span class="w"> </span>--output<span class="w"> </span>results/hunyuan.ru.txt
+<a id="__codelineno-22-6" name="__codelineno-22-6" href="#__codelineno-22-6"></a>
+<a id="__codelineno-22-7" name="__codelineno-22-7" href="#__codelineno-22-7"></a>python<span class="w"> </span>scripts/translate_gguf.py<span class="w"> </span>--profile<span class="w"> </span>tower<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-22-8" name="__codelineno-22-8" href="#__codelineno-22-8"></a><span class="w">  </span>--input<span class="w"> </span>fixtures/source.en.txt<span class="w"> </span>--output<span class="w"> </span>results/tower.ru.txt
+<a id="__codelineno-22-9" name="__codelineno-22-9" href="#__codelineno-22-9"></a>
+<a id="__codelineno-22-10" name="__codelineno-22-10" href="#__codelineno-22-10"></a>python<span class="w"> </span>scripts/translate_gguf.py<span class="w"> </span>--profile<span class="w"> </span>qwen2507<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-22-11" name="__codelineno-22-11" href="#__codelineno-22-11"></a><span class="w">  </span>--input<span class="w"> </span>fixtures/source.en.txt<span class="w"> </span>--output<span class="w"> </span>results/qwen2507.ru.txt
+</code></pre></div>
+<blockquote>
+<p>[!Note]</p>
+<p>Для каждого профиля весов проверка срабатывает успешно.</p>
+</blockquote>
+<h3 id="chimera">Отдельный сценарий Chimera<a class="headerlink" href="#chimera" title="Permanent link">&para;</a></h3>
+<p>Назначение Chimera — объединять несколько переводов. В официальном примере шесть кандидатов; это не доказательство, что любое другое число невозможно, но для первого воспроизводимого теста оставляем шесть. Увеличение качества не гарантируется.</p>
+<ol>
+<li>Запустить Hunyuan MT сервер.</li>
+<li>Выполнить шесть запросов с разными seed:
+<div class="highlight"><pre><span></span><code><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a><span class="o">(</span>
+<a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a><span class="nb">set</span><span class="w"> </span>-e
+<a id="__codelineno-23-3" name="__codelineno-23-3" href="#__codelineno-23-3"></a><span class="nb">export</span><span class="w"> </span>RUN_DIR
+<a id="__codelineno-23-4" name="__codelineno-23-4" href="#__codelineno-23-4"></a><span class="nv">RUN_DIR</span><span class="o">=</span><span class="k">$(</span>mktemp<span class="w"> </span>-d<span class="w"> </span><span class="s2">"</span><span class="nv">$PWD</span><span class="s2">/results/chimera-XXXXXX"</span><span class="k">)</span>
+<a id="__codelineno-23-5" name="__codelineno-23-5" href="#__codelineno-23-5"></a><span class="k">for</span><span class="w"> </span>seed<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="m">41</span><span class="w"> </span><span class="m">42</span><span class="w"> </span><span class="m">43</span><span class="w"> </span><span class="m">44</span><span class="w"> </span><span class="m">45</span><span class="w"> </span><span class="m">46</span><span class="p">;</span><span class="w"> </span><span class="k">do</span>
+<a id="__codelineno-23-6" name="__codelineno-23-6" href="#__codelineno-23-6"></a><span class="w">  </span>python<span class="w"> </span>scripts/translate_gguf.py<span class="w"> </span>--profile<span class="w"> </span>hunyuan<span class="w"> </span>--seed<span class="w"> </span><span class="s2">"</span><span class="nv">$seed</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-23-7" name="__codelineno-23-7" href="#__codelineno-23-7"></a><span class="w">    </span>--input<span class="w"> </span>lab/fixtures/source.en.txt<span class="w"> </span>--output<span class="w"> </span><span class="s2">"</span><span class="nv">$RUN_DIR</span><span class="s2">/candidate-</span><span class="nv">$seed</span><span class="s2">.txt"</span>
+<a id="__codelineno-23-8" name="__codelineno-23-8" href="#__codelineno-23-8"></a><span class="k">done</span>
+<a id="__codelineno-23-9" name="__codelineno-23-9" href="#__codelineno-23-9"></a>python<span class="w"> </span>-<span class="w"> </span><span class="s">&lt;&lt;'PY'</span>
+<a id="__codelineno-23-10" name="__codelineno-23-10" href="#__codelineno-23-10"></a><span class="s">import json</span>
+<a id="__codelineno-23-11" name="__codelineno-23-11" href="#__codelineno-23-11"></a><span class="s">import os</span>
+<a id="__codelineno-23-12" name="__codelineno-23-12" href="#__codelineno-23-12"></a><span class="s">from pathlib import Path</span>
+<a id="__codelineno-23-13" name="__codelineno-23-13" href="#__codelineno-23-13"></a><span class="s">root = Path(os.environ['RUN_DIR'])</span>
+<a id="__codelineno-23-14" name="__codelineno-23-14" href="#__codelineno-23-14"></a><span class="s">values = [root.joinpath(f'candidate-{s}.txt').read_text(encoding='utf-8').strip()</span>
+<a id="__codelineno-23-15" name="__codelineno-23-15" href="#__codelineno-23-15"></a><span class="s">          for s in range(41, 47)]</span>
+<a id="__codelineno-23-16" name="__codelineno-23-16" href="#__codelineno-23-16"></a><span class="s">assert all(values), 'Missing/empty candidate'</span>
+<a id="__codelineno-23-17" name="__codelineno-23-17" href="#__codelineno-23-17"></a><span class="s">Path('lab/fixtures/candidates.ru.json').write_text(</span>
+<a id="__codelineno-23-18" name="__codelineno-23-18" href="#__codelineno-23-18"></a><span class="s">    json.dumps(values, ensure_ascii=False, indent=2), encoding='utf-8')</span>
+<a id="__codelineno-23-19" name="__codelineno-23-19" href="#__codelineno-23-19"></a><span class="s">print('Unique candidates:', len(set(values)))</span>
+<a id="__codelineno-23-20" name="__codelineno-23-20" href="#__codelineno-23-20"></a><span class="s">PY</span>
+<a id="__codelineno-23-21" name="__codelineno-23-21" href="#__codelineno-23-21"></a><span class="o">)</span>
+</code></pre></div></li>
+</ol>
+<blockquote>
+<p>[!Note]
+Выполнена проверка на отсутствие ошибок и обрезаний во всех шести JSON-ответах; подоболочка останавливается при ошибке, а кандидаты каждого прогона создаются в новом каталоге.</p>
+</blockquote>
+<ol>
+<li>Остановить Hunyuan сервер; запустить Chimera сервер.</li>
+<li>Выполнить:</li>
+</ol>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a>python<span class="w"> </span>scripts/translate_gguf.py<span class="w"> </span>--profile<span class="w"> </span>chimera<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-24-2" name="__codelineno-24-2" href="#__codelineno-24-2"></a><span class="w">  </span>--input<span class="w"> </span>fixtures/source.en.txt<span class="w"> </span>--candidates<span class="w"> </span>fixtures/candidates.ru.json<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-24-3" name="__codelineno-24-3" href="#__codelineno-24-3"></a><span class="w">  </span>--output<span class="w"> </span>results/chimera.ru.txt
+</code></pre></div>
+<p>Получается шесть генераций кандидатов плюс одна генерация объединения. Сравнивать итог нужно с лучшим кандидатом, учитывая суммарную задержку. Последовательный запуск не требует держать обе модели в памяти одновременно.</p>
+<h2 id="ollama">Альтернатива: Ollama<a class="headerlink" href="#ollama" title="Permanent link">&para;</a></h2>
+<h3 id="gguf-hf">GGUF из HF<a class="headerlink" href="#gguf-hf" title="Permanent link">&para;</a></h3>
+<p>При запущенном локальном Ollama-сервере можно выбрать один артефакт:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a>ollama<span class="w"> </span>pull<span class="w"> </span>hf.co/IndexTeam/Index-Translate-2B-GGUF:Q4_K_M
+<a id="__codelineno-25-2" name="__codelineno-25-2" href="#__codelineno-25-2"></a>ollama<span class="w"> </span>run<span class="w"> </span>hf.co/IndexTeam/Index-Translate-2B-GGUF:Q4_K_M
+</code></pre></div>
+<p>Остальные GGUF-идентификаторы использовать аналогично только после проверки поддержки архитектуры установленной версией Ollama. Для Index и Hunyuan соответствующие HF/Ollama-команды документированы; это не заменяет проверку шаблона. </p>
+<p>Для автоматизации важнее API, чем интерактивный чат. Ниже пример для Index; после ответа сохранить полный JSON и проверить отсутствие thinking/служебного вывода:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a>curl<span class="w"> </span>--fail-with-body<span class="w"> </span>http://127.0.0.1:11434/api/chat<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-26-2" name="__codelineno-26-2" href="#__codelineno-26-2"></a><span class="w">  </span>-H<span class="w"> </span><span class="s1">'Content-Type: application/json'</span><span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-26-3" name="__codelineno-26-3" href="#__codelineno-26-3"></a><span class="w">  </span>-d<span class="w"> </span><span class="s1">'{</span>
+<a id="__codelineno-26-4" name="__codelineno-26-4" href="#__codelineno-26-4"></a><span class="s1">    "model":"hf.co/IndexTeam/Index-Translate-2B-GGUF:Q4_K_M",</span>
+<a id="__codelineno-26-5" name="__codelineno-26-5" href="#__codelineno-26-5"></a><span class="s1">    "messages":[{"role":"user","content":"请将以下文本翻译为俄语，直接输出翻译结果，不要进行任何解释。\n\nThe UE shall retain the session identifier for 30 seconds."}],</span>
+<a id="__codelineno-26-6" name="__codelineno-26-6" href="#__codelineno-26-6"></a><span class="s1">    "think":false,</span>
+<a id="__codelineno-26-7" name="__codelineno-26-7" href="#__codelineno-26-7"></a><span class="s1">    "stream":false,</span>
+<a id="__codelineno-26-8" name="__codelineno-26-8" href="#__codelineno-26-8"></a><span class="s1">    "keep_alive":0,</span>
+<a id="__codelineno-26-9" name="__codelineno-26-9" href="#__codelineno-26-9"></a><span class="s1">    "options":{"temperature":0,"num_ctx":4096,"num_predict":768}</span>
+<a id="__codelineno-26-10" name="__codelineno-26-10" href="#__codelineno-26-10"></a><span class="s1">  }'</span><span class="w"> </span>&gt;<span class="w"> </span>results/ollama-index2.json
+<a id="__codelineno-26-11" name="__codelineno-26-11" href="#__codelineno-26-11"></a>ollama<span class="w"> </span>ps
+</code></pre></div>
+<p>Ollama-путь для Index нужно считать принятым.</p>
+<p>В API Ollama <code>keep_alive:0</code> выгружает модель после запроса; <code>num_ctx</code> задаёт контекст; <code>ollama ps</code> показывает размещение модели. </p>
+<h3 id="translategemma-ollama">TranslateGemma в каталоге Ollama<a class="headerlink" href="#translategemma-ollama" title="Permanent link">&para;</a></h3>
+<p>Выполнять при включённом <code>vpn</code>, иначе ошибка <code>TLS handshake timeout</code>:
+<div class="highlight"><pre><span></span><code><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a>ollama<span class="w"> </span>pull<span class="w"> </span>translategemma:4b
+<a id="__codelineno-27-2" name="__codelineno-27-2" href="#__codelineno-27-2"></a>ollama<span class="w"> </span>show<span class="w"> </span>translategemma:4b
+</code></pre></div></p>
+<p>В семействе есть <code>4b</code>, <code>12b</code>, <code>27b</code>. Эти теги не фиксируют исходные пользовательские MLX 4-bit/8-bit артефакты; перед сравнением проверить quantization и digest. На странице Ollama ориентиры файлов: 4b — 3.3 GB, 12b — 8.1 GB, 27b — 17 GB.</p>
+<p>Запрос по опубликованному Ollama Prompt Guide для <code>4b</code> выполняется успешно:</p>
+<p><div class="highlight"><pre><span></span><code><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a>curl<span class="w"> </span>--fail-with-body<span class="w"> </span>http://127.0.0.1:11434/api/chat<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-28-2" name="__codelineno-28-2" href="#__codelineno-28-2"></a><span class="w">  </span>-H<span class="w"> </span><span class="s1">'Content-Type: application/json'</span><span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-28-3" name="__codelineno-28-3" href="#__codelineno-28-3"></a><span class="w">  </span>-d<span class="w"> </span><span class="s1">'{</span>
+<a id="__codelineno-28-4" name="__codelineno-28-4" href="#__codelineno-28-4"></a><span class="s1">    "model":"translategemma:4b",</span>
+<a id="__codelineno-28-5" name="__codelineno-28-5" href="#__codelineno-28-5"></a><span class="s1">    "stream":false,</span>
+<a id="__codelineno-28-6" name="__codelineno-28-6" href="#__codelineno-28-6"></a><span class="s1">    "keep_alive":0,</span>
+<a id="__codelineno-28-7" name="__codelineno-28-7" href="#__codelineno-28-7"></a><span class="s1">    "messages":[{"role":"user","content":"You are a professional English (en) to Russian (ru) translator. Your goal is to accurately convey the meaning and nuances of the original English text while adhering to Russian grammar, vocabulary, and cultural sensitivities.\nProduce only the Russian translation, without any additional explanations or commentary. Please translate the following English text into Russian:\n\nThe UE shall retain the session identifier for 30 seconds."}],</span>
+<a id="__codelineno-28-8" name="__codelineno-28-8" href="#__codelineno-28-8"></a><span class="s1">    "options":{"temperature":0,"num_ctx":2048,"num_predict":768}</span>
+<a id="__codelineno-28-9" name="__codelineno-28-9" href="#__codelineno-28-9"></a><span class="s1">  }'</span><span class="w"> </span>&gt;<span class="w"> </span>results/ollama-tg4.json
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a><span class="p">{</span>
+<a id="__codelineno-29-2" name="__codelineno-29-2" href="#__codelineno-29-2"></a><span class="w">  </span><span class="nt">"model"</span><span class="p">:</span><span class="s2">"translategemma:4b"</span><span class="p">,</span>
+<a id="__codelineno-29-3" name="__codelineno-29-3" href="#__codelineno-29-3"></a><span class="w">  </span><span class="nt">"created_at"</span><span class="p">:</span><span class="s2">"2026-11-22T16:50:08.093981Z"</span><span class="p">,</span>
+<a id="__codelineno-29-4" name="__codelineno-29-4" href="#__codelineno-29-4"></a><span class="w">  </span><span class="nt">"message"</span><span class="p">:{</span>
+<a id="__codelineno-29-5" name="__codelineno-29-5" href="#__codelineno-29-5"></a><span class="w">    </span><span class="nt">"role"</span><span class="p">:</span><span class="s2">"assistant"</span><span class="p">,</span>
+<a id="__codelineno-29-6" name="__codelineno-29-6" href="#__codelineno-29-6"></a><span class="w">    </span><span class="nt">"content"</span><span class="p">:</span><span class="s2">"UE должен хранить идентификатор сессии в течение 30 секунд."</span>
+<a id="__codelineno-29-7" name="__codelineno-29-7" href="#__codelineno-29-7"></a><span class="w">  </span><span class="p">},</span>
+<a id="__codelineno-29-8" name="__codelineno-29-8" href="#__codelineno-29-8"></a><span class="w">  </span><span class="nt">"done"</span><span class="p">:</span><span class="kc">true</span><span class="p">,</span>
+<a id="__codelineno-29-9" name="__codelineno-29-9" href="#__codelineno-29-9"></a><span class="w">  </span><span class="nt">"done_reason"</span><span class="p">:</span><span class="s2">"stop"</span><span class="p">,</span>
+<a id="__codelineno-29-10" name="__codelineno-29-10" href="#__codelineno-29-10"></a><span class="w">  </span><span class="nt">"total_duration"</span><span class="p">:</span><span class="mi">1087323250</span><span class="p">,</span>
+<a id="__codelineno-29-11" name="__codelineno-29-11" href="#__codelineno-29-11"></a><span class="w">  </span><span class="nt">"load_duration"</span><span class="p">:</span><span class="mi">843183292</span><span class="p">,</span>
+<a id="__codelineno-29-12" name="__codelineno-29-12" href="#__codelineno-29-12"></a><span class="w">  </span><span class="nt">"prompt_eval_count"</span><span class="p">:</span><span class="mi">89</span><span class="p">,</span>
+<a id="__codelineno-29-13" name="__codelineno-29-13" href="#__codelineno-29-13"></a><span class="w">  </span><span class="nt">"prompt_eval_cached_count"</span><span class="p">:</span><span class="mi">0</span><span class="p">,</span>
+<a id="__codelineno-29-14" name="__codelineno-29-14" href="#__codelineno-29-14"></a><span class="w">  </span><span class="nt">"prompt_eval_duration"</span><span class="p">:</span><span class="mi">68583000</span><span class="p">,</span>
+<a id="__codelineno-29-15" name="__codelineno-29-15" href="#__codelineno-29-15"></a><span class="w">  </span><span class="nt">"eval_count"</span><span class="p">:</span><span class="mi">16</span><span class="p">,</span>
+<a id="__codelineno-29-16" name="__codelineno-29-16" href="#__codelineno-29-16"></a><span class="w">  </span><span class="nt">"eval_duration"</span><span class="p">:</span><span class="mi">172760000</span>
+<a id="__codelineno-29-17" name="__codelineno-29-17" href="#__codelineno-29-17"></a><span class="p">}</span>
+</code></pre></div></p>
+<h3 id="gguf">Если модель уже скачана как локальный GGUF<a class="headerlink" href="#gguf" title="Permanent link">&para;</a></h3>
+<p>Можно создать локальный Modelfile с <code>FROM /absolute/path/model.gguf</code>, затем <code>ollama create</code>. Но архитектура и шаблон всё равно должны поддерживаться. Не импортировать MLX-квантизованные safetensors как будто это эквивалентный GGUF: формат, схема квантования и поддержка runtime различаются. Официальный путь импорта GGUF описан Ollama.</p>
+<p>Этот способ не является обязательным шагом инструкции: импорт и отдельные кэши могут занимать дополнительный SSD. Не скачивать одну модель во всех трёх форматах без задачи сравнения.</p>
+<h2 id="c-encoder-decoder">Группа C: encoder-decoder — отдельное исключение<a class="headerlink" href="#c-encoder-decoder" title="Permanent link">&para;</a></h2>
+<h3 id="_11">Область применения и текущий статус<a class="headerlink" href="#_11" title="Permanent link">&para;</a></h3>
+<p>Этот раздел описывает дополнительный путь через Transformers/PyTorch, не входящий в основной набор runtime: MLX, llama.cpp и Ollama.</p>
+<p>OPUS использует Marian, M2M100 — свою encoder-decoder архитектуру. Их интерфейс — подготовка входа и seq2seq <code>generate</code>, а не сообщения chat LLM.</p>
+<p>MADLAD400-3B использует T5, но его испытания поставлены на паузу. Модель не входит в активную последовательность запуска этого раздела.</p>
+<blockquote>
+<p>[!NOTE]
+Если допустимы только MLX, llama.cpp и Ollama, остановиться здесь.
+Для OPUS и M2M100 отметить <code>blocked: runtime outside approved set</code>.
+Для MADLAD сохранить статус <code>paused</code>.</p>
+<p>Следующие шаги требуют отдельного согласования Transformers/PyTorch.
+Наличие инструкции не означает согласование дополнительного runtime.</p>
+</blockquote>
+<p>Результаты испытаний на 2026-11-22:</p>
+<table>
+<thead>
+<tr>
+<th>Модель</th>
+<th>Статус</th>
+<th>Наблюдение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OPUS-MT EN→RU</td>
+<td>Проверка результата не завершена</td>
+<td>В изученном MPS-логе нет сообщений об ошибках. Полнота и смысл перевода отдельно не подтверждены</td>
+</tr>
+<tr>
+<td>M2M100-418M</td>
+<td>Проверка полноты не пройдена</td>
+<td>На CPU и MPS пропущено первое предложение тестового исходника — требование о сохранении идентификатора сессии на 30 секунд</td>
+</tr>
+<tr>
+<td>MADLAD400-3B</td>
+<td><code>paused</code></td>
+<td>На CPU и MPS получены английские повторы вместо русского перевода; генерация достигает лимита без EOS</td>
+</tr>
+</tbody>
+</table>
+<p>Успешное выполнение процесса не означает успешного перевода.
+Наличие выходного файла также не является достаточным критерием.</p>
+<h3 id="madlad">MADLAD: пауза испытаний<a class="headerlink" href="#madlad" title="Permanent link">&para;</a></h3>
+<p>Объект паузы: <code>google/madlad400-3b-mt</code> в текущем локальном Transformers/PyTorch-рецепте.</p>
+<p>Основания:</p>
+<ul>
+<li>На CPU и MPS получена некорректная генерация:
+  английский текст вместо русского перевода, повторы, пропуски и искажение смысла.</li>
+<li>Генерация достигала лимита 512 новых токенов без EOS.</li>
+<li>Fast- и Slow-токенизаторы на тестовом исходнике дали одинаковые ID;
+  исходный текст и префикс <code>&lt;2ru&gt;</code> сохранялись.</li>
+<li>В испытании с отключённым кэшем наблюдаемый результат не улучшился.</li>
+<li>Корректно выполненный CPU-прогон с <code>eager</code> attention также не исправил результат.</li>
+<li>Первопричина не установлена. Не доказаны ни дефект самой модели,
+  ни повреждение весов, ни конкретная несовместимость библиотек.</li>
+</ul>
+<p>Промежуточный диагностический запуск, в котором MADLAD ошибочно загружался через <code>M2M100ForConditionalGeneration</code>, не является валидным испытанием MADLAD или <code>eager</code> attention.</p>
+<p>Зафиксированное окружение:</p>
+<table>
+<thead>
+<tr>
+<th>Компонент</th>
+<th>Версия</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Python</td>
+<td>3.12.16</td>
+</tr>
+<tr>
+<td>torch</td>
+<td>2.15.0</td>
+</tr>
+<tr>
+<td>transformers</td>
+<td>4.57.6</td>
+</tr>
+<tr>
+<td>tokenizers</td>
+<td>0.22.2</td>
+</tr>
+<tr>
+<td>sentencepiece</td>
+<td>0.2.3</td>
+</tr>
+<tr>
+<td>huggingface-hub</td>
+<td>0.36.2</td>
+</tr>
+<tr>
+<td>safetensors</td>
+<td>0.8.0</td>
+</tr>
+</tbody>
+</table>
+<p>Эти версии описывают исследованное окружение, а не рекомендуемый или подтверждённо совместимый lockfile.</p>
+<p>Правила на время паузы:</p>
+<ul>
+<li>не запускать MADLAD в рамках штатного smoke-test.</li>
+<li>не включать полученные результаты в сравнение качества или скорости как валидные переводы.</li>
+<li>не продолжать подбор параметров и переустановку зависимостей без отдельной задачи владельца проекта.</li>
+<li>сохранить имеющиеся логи, результаты и диагностические скрипты.</li>
+<li>не удалять веса и окружение без отдельного решения.</li>
+</ul>
+<p>Возобновление — только по отдельному решению владельца проекта.
+Первая задача при возобновлении: минимальный воспроизводимый пример с фиксацией revision модели, зависимостей, сведений загрузки весов и полного результата генерации.</p>
+<h3 id="_12">Отдельное окружение<a class="headerlink" href="#_12" title="Permanent link">&para;</a></h3>
+<p>Для нового окружения:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-30-1" name="__codelineno-30-1" href="#__codelineno-30-1"></a><span class="nb">cd</span><span class="w"> </span><span class="s2">"</span><span class="nv">$SCISDVIG_REPO</span><span class="s2">/lab"</span>
+<a id="__codelineno-30-2" name="__codelineno-30-2" href="#__codelineno-30-2"></a><span class="nb">source</span><span class="w"> </span>env/local.sh
+<a id="__codelineno-30-3" name="__codelineno-30-3" href="#__codelineno-30-3"></a>
+<a id="__codelineno-30-4" name="__codelineno-30-4" href="#__codelineno-30-4"></a><span class="s2">"</span><span class="k">$(</span>brew<span class="w"> </span>--prefix<span class="w"> </span>python@3.12<span class="k">)</span><span class="s2">/bin/python3.12"</span><span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-30-5" name="__codelineno-30-5" href="#__codelineno-30-5"></a><span class="w">  </span>-m<span class="w"> </span>venv<span class="w"> </span>.venv-seq2seq
+<a id="__codelineno-30-6" name="__codelineno-30-6" href="#__codelineno-30-6"></a>
+<a id="__codelineno-30-7" name="__codelineno-30-7" href="#__codelineno-30-7"></a><span class="nb">source</span><span class="w"> </span>.venv-seq2seq/bin/activate
+<a id="__codelineno-30-8" name="__codelineno-30-8" href="#__codelineno-30-8"></a>
+<a id="__codelineno-30-9" name="__codelineno-30-9" href="#__codelineno-30-9"></a>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>--upgrade<span class="w"> </span>pip
+<a id="__codelineno-30-10" name="__codelineno-30-10" href="#__codelineno-30-10"></a>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-30-11" name="__codelineno-30-11" href="#__codelineno-30-11"></a><span class="w">  </span><span class="s1">'torch&gt;=2.6'</span><span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-30-12" name="__codelineno-30-12" href="#__codelineno-30-12"></a><span class="w">  </span><span class="s1">'transformers&gt;=4.56,&lt;5'</span><span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-30-13" name="__codelineno-30-13" href="#__codelineno-30-13"></a><span class="w">  </span>sentencepiece<span class="w"> </span>sacremoses<span class="w"> </span>huggingface_hub<span class="w"> </span>protobuf
+<a id="__codelineno-30-14" name="__codelineno-30-14" href="#__codelineno-30-14"></a>
+<a id="__codelineno-30-15" name="__codelineno-30-15" href="#__codelineno-30-15"></a>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>check
+<a id="__codelineno-30-16" name="__codelineno-30-16" href="#__codelineno-30-16"></a>
+<a id="__codelineno-30-17" name="__codelineno-30-17" href="#__codelineno-30-17"></a>python<span class="w"> </span>-c<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-30-18" name="__codelineno-30-18" href="#__codelineno-30-18"></a><span class="w">  </span><span class="s1">'import torch; print(torch.__version__); print("MPS:", torch.backends.mps.is_available())'</span>
+</code></pre></div>
+<p>Если окружение уже существует, для обычного запуска достаточно:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-31-1" name="__codelineno-31-1" href="#__codelineno-31-1"></a><span class="nb">cd</span><span class="w"> </span><span class="s2">"</span><span class="nv">$SCISDVIG_REPO</span><span class="s2">/lab"</span>
+<a id="__codelineno-31-2" name="__codelineno-31-2" href="#__codelineno-31-2"></a><span class="nb">source</span><span class="w"> </span>env/local.sh
+<a id="__codelineno-31-3" name="__codelineno-31-3" href="#__codelineno-31-3"></a><span class="nb">source</span><span class="w"> </span>.venv-seq2seq/bin/activate
+</code></pre></div>
+<p>Не переустанавливать зависимости существующего окружения только ради повторного прогона.</p>
+<p>Указанные диапазоны — стартовая конфигурация, не испытанный lockfile.
+Точные версии фиксируются после проверки работоспособности и результата.</p>
+<h3 id="opus-m2m100">Скрипт для OPUS и M2M100<a class="headerlink" href="#opus-m2m100" title="Permanent link">&para;</a></h3>
+<p>Путь: <code>lab/scripts/translate_seq2seq.py</code>.</p>
+<p>Назначение: короткий EN→RU smoke-test через Transformers/PyTorch. MADLAD намеренно отсутствует в допустимых профилях.</p>
+<p>При замене существующего скрипта сохранить диагностические материалы предыдущих испытаний.</p>
+<p>Особенности:</p>
+<ul>
+<li>OPUS EN→RU не требует чат-промпта или языкового префикса.</li>
+<li>Для M2M100 задаются исходный язык <code>en</code> и целевой BOS для <code>ru</code>.</li>
+<li>Параметры генерации сохранены относительно исходного smoke-test <code>max_new_tokens=512</code>, <code>do_sample=False</code>, <code>num_beams=1</code>.</li>
+<li>Известное предупреждение M2M100 об <code>early_stopping</code> не устранено изменением режима генерации: это отдельная диагностическая задача.</li>
+</ul>
+<blockquote>
+<p>[!TIP]
+Лимит 512 входных токенов — политика короткого smoke-test, а не заявление о максимальном контексте обеих архитектур.</p>
+</blockquote>
+<h3 id="cpu">Первые запуски: сначала CPU<a class="headerlink" href="#cpu" title="Permanent link">&para;</a></h3>
+<p>Следующие команды нужны для нового прогона или проверки после изменений, а не для автоматического повторения уже выполненных испытаний.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-32-1" name="__codelineno-32-1" href="#__codelineno-32-1"></a><span class="nb">cd</span><span class="w"> </span><span class="s2">"</span><span class="nv">$SCISDVIG_REPO</span><span class="s2">/lab"</span><span class="w"> </span><span class="c1"># расположение уточнить</span>
+<a id="__codelineno-32-2" name="__codelineno-32-2" href="#__codelineno-32-2"></a>
+<a id="__codelineno-32-3" name="__codelineno-32-3" href="#__codelineno-32-3"></a><span class="nb">source</span><span class="w"> </span>.venv-seq2seq/bin/activate
+<a id="__codelineno-32-4" name="__codelineno-32-4" href="#__codelineno-32-4"></a>mkdir<span class="w"> </span>-p<span class="w"> </span>logs<span class="w"> </span>results
+<a id="__codelineno-32-5" name="__codelineno-32-5" href="#__codelineno-32-5"></a>
+<a id="__codelineno-32-6" name="__codelineno-32-6" href="#__codelineno-32-6"></a>python<span class="w"> </span>-m<span class="w"> </span>py_compile<span class="w"> </span>scripts/translate_seq2seq.py
+</code></pre></div>
+<p>При ошибке синтаксической проверки остановиться.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-33-1" name="__codelineno-33-1" href="#__codelineno-33-1"></a><span class="k">for</span><span class="w"> </span>profile<span class="w"> </span><span class="k">in</span><span class="w"> </span>opus<span class="w"> </span>m2m100<span class="p">;</span><span class="w"> </span><span class="k">do</span>
+<a id="__codelineno-33-2" name="__codelineno-33-2" href="#__codelineno-33-2"></a><span class="w">  </span>/usr/bin/time<span class="w"> </span>-l<span class="w"> </span>python<span class="w"> </span>-u<span class="w"> </span>scripts/translate_seq2seq.py<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-33-3" name="__codelineno-33-3" href="#__codelineno-33-3"></a><span class="w">    </span>--profile<span class="w"> </span><span class="s2">"</span><span class="nv">$profile</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-33-4" name="__codelineno-33-4" href="#__codelineno-33-4"></a><span class="w">    </span>--input<span class="w"> </span>lab/fixtures/source.en.txt<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-33-5" name="__codelineno-33-5" href="#__codelineno-33-5"></a><span class="w">    </span>--output<span class="w"> </span><span class="s2">"results/</span><span class="nv">$profile</span><span class="s2">.cpu.ru.txt"</span><span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-33-6" name="__codelineno-33-6" href="#__codelineno-33-6"></a><span class="w">    </span>--device<span class="w"> </span>cpu<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-33-7" name="__codelineno-33-7" href="#__codelineno-33-7"></a><span class="w">    </span>&gt;<span class="w"> </span><span class="s2">"logs/</span><span class="nv">$profile</span><span class="s2">.cpu.stdout.log"</span><span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-33-8" name="__codelineno-33-8" href="#__codelineno-33-8"></a><span class="w">    </span><span class="m">2</span>&gt;<span class="w"> </span><span class="s2">"logs/</span><span class="nv">$profile</span><span class="s2">.cpu.log"</span>
+<a id="__codelineno-33-9" name="__codelineno-33-9" href="#__codelineno-33-9"></a>
+<a id="__codelineno-33-10" name="__codelineno-33-10" href="#__codelineno-33-10"></a><span class="w">  </span><span class="nv">rc</span><span class="o">=</span><span class="nv">$?</span>
+<a id="__codelineno-33-11" name="__codelineno-33-11" href="#__codelineno-33-11"></a><span class="w">  </span><span class="nb">printf</span><span class="w"> </span><span class="s1">'\nexit_code=%s\n'</span><span class="w"> </span><span class="s2">"</span><span class="nv">$rc</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-33-12" name="__codelineno-33-12" href="#__codelineno-33-12"></a><span class="w">    </span>&gt;&gt;<span class="w"> </span><span class="s2">"logs/</span><span class="nv">$profile</span><span class="s2">.cpu.log"</span>
+<a id="__codelineno-33-13" name="__codelineno-33-13" href="#__codelineno-33-13"></a><span class="k">done</span>
+</code></pre></div>
+<p>Команды перезаписывают одноимённые результаты и логи.
+Перед повторным запуском сохранить материалы, нужные для сравнения.</p>
+<p>CPU — контрольный путь, не обещание приемлемой скорости.</p>
+<h3 id="mps">Проверка результата перед переходом на MPS<a class="headerlink" href="#mps" title="Permanent link">&para;</a></h3>
+<p>Для исходника <code>lab/fixtures/source.en.txt</code>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-34-1" name="__codelineno-34-1" href="#__codelineno-34-1"></a>The UE shall retain the session identifier for 30 seconds.
+<a id="__codelineno-34-2" name="__codelineno-34-2" href="#__codelineno-34-2"></a>If the request is rejected, the server MUST NOT modify the configuration.
+<a id="__codelineno-34-3" name="__codelineno-34-3" href="#__codelineno-34-3"></a>See RFC 2119 and 3GPP TS 23.501, clause 5.6.
+</code></pre></div>
+<p>Проверить:</p>
+<ol>
+<li>Процесс завершился с <code>exit_code=0</code>.</li>
+<li>Перевод существует и не пуст.</li>
+<li>Передано требование о сохранении идентификатора сессии на 30 секунд.</li>
+<li>При отклонении запроса именно сервер не должен менять конфигурацию.</li>
+<li>Сохранены <code>RFC 2119</code>, <code>3GPP TS 23.501</code> и пункт <code>5.6</code>.</li>
+<li>Нет повторов, обрыва текста и непереведённых предложений, кроме сохраняемых идентификаторов и обозначений.</li>
+</ol>
+<p>Пункт 1 необходим, но недостаточен.</p>
+<p>M2M100 в текущих испытаниях не прошёл пункт 3.
+До устранения или отдельного решения владельца его результат не считается принятым переводом.</p>
+<h3 id="mps_1">Проверка на MPS<a class="headerlink" href="#mps_1" title="Permanent link">&para;</a></h3>
+<p>Выполнять для профиля, прошедшего CPU-проверку, либо как отдельный диагностический эксперимент с явной фиксацией этого статуса.</p>
+<p>Пример для OPUS, только после проверки CPU-перевода:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-35-1" name="__codelineno-35-1" href="#__codelineno-35-1"></a><span class="nb">cd</span><span class="w"> </span><span class="s2">"</span><span class="nv">$SCISDVIG_REPO</span><span class="s2">/lab"</span><span class="w"> </span><span class="c1"># расположение уточнить</span>
+<a id="__codelineno-35-2" name="__codelineno-35-2" href="#__codelineno-35-2"></a>
+<a id="__codelineno-35-3" name="__codelineno-35-3" href="#__codelineno-35-3"></a><span class="nb">source</span><span class="w"> </span>.venv-seq2seq/bin/activate
+<a id="__codelineno-35-4" name="__codelineno-35-4" href="#__codelineno-35-4"></a>mkdir<span class="w"> </span>-p<span class="w"> </span>logs<span class="w"> </span>results
+<a id="__codelineno-35-5" name="__codelineno-35-5" href="#__codelineno-35-5"></a>
+<a id="__codelineno-35-6" name="__codelineno-35-6" href="#__codelineno-35-6"></a>/usr/bin/time<span class="w"> </span>-l<span class="w"> </span>python<span class="w"> </span>-u<span class="w"> </span>scripts/translate_seq2seq.py<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-35-7" name="__codelineno-35-7" href="#__codelineno-35-7"></a><span class="w">  </span>--profile<span class="w"> </span>opus<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-35-8" name="__codelineno-35-8" href="#__codelineno-35-8"></a><span class="w">  </span>--input<span class="w"> </span>fixtures/source.en.txt<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-35-9" name="__codelineno-35-9" href="#__codelineno-35-9"></a><span class="w">  </span>--output<span class="w"> </span>results/opus.mps.ru.txt<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-35-10" name="__codelineno-35-10" href="#__codelineno-35-10"></a><span class="w">  </span>--device<span class="w"> </span>mps<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-35-11" name="__codelineno-35-11" href="#__codelineno-35-11"></a><span class="w">  </span>&gt;<span class="w"> </span>logs/opus.mps.stdout.log<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-35-12" name="__codelineno-35-12" href="#__codelineno-35-12"></a><span class="w">  </span><span class="m">2</span>&gt;<span class="w"> </span>logs/opus.mps.log
+<a id="__codelineno-35-13" name="__codelineno-35-13" href="#__codelineno-35-13"></a>
+<a id="__codelineno-35-14" name="__codelineno-35-14" href="#__codelineno-35-14"></a><span class="nv">rc</span><span class="o">=</span><span class="nv">$?</span>
+<a id="__codelineno-35-15" name="__codelineno-35-15" href="#__codelineno-35-15"></a><span class="nb">printf</span><span class="w"> </span><span class="s1">'\nexit_code=%s\n'</span><span class="w"> </span><span class="s2">"</span><span class="nv">$rc</span><span class="s2">"</span><span class="w"> </span>&gt;&gt;<span class="w"> </span>logs/opus.mps.log
+</code></pre></div>
+<p>Для M2M100 аналогичный прогон выполняется только при соблюдении условий выше, с заменой профиля и имён файлов.</p>
+<p>При ошибке MPS сохранить журнал. Не включать незаметный переход на CPU в рамках того же замера.</p>
+<p>Скрипт явно переносит модель и входы на выбранное устройство.
+Это не является доказательством исполнения каждой операции на GPU: fallback отдельных операций отдельно не протоколируется.</p>
+<p>FP32 — исходная конфигурация проверки, не утверждение об оптимальном производственном режиме.</p>
+<h3 id="coding-">Правила для coding-агента<a class="headerlink" href="#coding-" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Активные профили этого раздела: <code>opus</code>, <code>m2m100</code>.</li>
+<li>Не возвращать <code>madlad</code> в рабочий скрипт и команды без отдельной задачи владельца.</li>
+<li>Не интерпретировать паузу MADLAD как доказательство непригодности модели во всех окружениях.</li>
+<li>Не менять зависимости и параметры генерации одновременно с исправлением документации.</li>
+<li>Сохранять отдельные логи и результаты каждого эксперимента.</li>
+<li>Не считать код завершения <code>0</code> автоматической приёмкой перевода.</li>
+<li>Не удалять ранее собранные диагностические материалы.</li>
+</ul>
+<h2 id="_13">Проверка, фиксация версий и локальность<a class="headerlink" href="#_13" title="Permanent link">&para;</a></h2>
+<h3 id="_14">Минимальные критерии успешного запуска<a class="headerlink" href="#_14" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Требование</th>
+<th>Решение</th>
+<th>Задача</th>
+<th>Проверка</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Генерация локальна</td>
+<td>Локальные веса, loopback API</td>
+<td>Загрузить артефакты, затем тест без сети</td>
+<td>При отключённом интернете повторный запрос завершается; в логах нет внешнего inference API</td>
+</tr>
+<tr>
+<td>Нет тихой потери входа</td>
+<td><code>truncation=False</code>, явные бюджеты</td>
+<td>Отправить заведомо слишком длинный текст</td>
+<td>Клиент отказывает до генерации, а не обрезает исходник</td>
+</tr>
+<tr>
+<td>Используется нужная модель</td>
+<td>Полный ID + квант + revision/digest</td>
+<td>Зафиксировать манифест</td>
+<td>Совпадают source ID, GGUF provenance, токенизатор и сервер</td>
+</tr>
+<tr>
+<td>Перевод завершён</td>
+<td>Лимит ответа + контроль окончания</td>
+<td>Проверить JSON/текст и исходные предложения</td>
+<td>Нет остановки по лимиту и отсутствующих предложений</td>
+</tr>
+<tr>
+<td>Технические инварианты сохранены</td>
+<td>Короткий эталонный вход</td>
+<td>Сверить числа и ссылки</td>
+<td><code>30</code>, <code>UE</code>, <code>RFC 2119</code>, <code>3GPP TS 23.501</code>, <code>5.6</code> не потеряны и не искажены</td>
+</tr>
+<tr>
+<td>Нормативный смысл сохранён</td>
+<td>Ручная проверка</td>
+<td>Сверить shall / MUST NOT</td>
+<td>Сохранены обязательность и отрицание; это не просто проверка наличия английских слов</td>
+</tr>
+<tr>
+<td>Ресурсы приемлемы</td>
+<td>Одна модель/запрос</td>
+<td>Прогон после загрузки весов</td>
+<td>Зафиксированы время, пик памяти, swap, отсутствие OOM</td>
+</tr>
+</tbody>
+</table>
+<p>Эти проверки подтверждают запуск и минимальную целостность, но не достаточное качество перевода стандартов. Для выбора основной модели нужен отдельный одинаковый набор фрагментов и ручная оценка терминологии, отрицаний, условий и нормативных требований. Роль «быстрый предпросмотр» для 4B и «основная» для 12B пока является предложением владельца, а не доказанным превосходством.</p>
+<h3 id="_15">Сохранить фактическую среду<a class="headerlink" href="#_15" title="Permanent link">&para;</a></h3>
+<p>В каждом Python-окружении отдельно:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-36-1" name="__codelineno-36-1" href="#__codelineno-36-1"></a>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>freeze<span class="w"> </span>&gt;<span class="w"> </span>results/requirements-current.lock.txt
+</code></pre></div>
+<p>Переименовать файлы по окружениям, например <code>requirements-mlx.lock.txt</code> и <code>requirements-seq2seq.lock.txt</code>, не перезаписывать один другим.</p>
+<p>Для runtime и аппаратуры:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-37-1" name="__codelineno-37-1" href="#__codelineno-37-1"></a>sw_vers<span class="w"> </span>&gt;<span class="w"> </span>results/macos.txt
+<a id="__codelineno-37-2" name="__codelineno-37-2" href="#__codelineno-37-2"></a>system_profiler<span class="w"> </span>SPHardwareDataType<span class="w"> </span>SPDisplaysDataType<span class="w"> </span>&gt;<span class="w"> </span>results/hardware.txt
+<a id="__codelineno-37-3" name="__codelineno-37-3" href="#__codelineno-37-3"></a>brew<span class="w"> </span>list<span class="w"> </span>--versions<span class="w"> </span>&gt;<span class="w"> </span>results/brew-versions.txt
+<a id="__codelineno-37-4" name="__codelineno-37-4" href="#__codelineno-37-4"></a>llama-server<span class="w"> </span>--version<span class="w"> </span>&gt;<span class="w"> </span>results/llama-version.txt<span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span>
+<a id="__codelineno-37-5" name="__codelineno-37-5" href="#__codelineno-37-5"></a>ollama<span class="w"> </span>--version<span class="w"> </span>&gt;<span class="w"> </span>results/ollama-version.txt<span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span>
+<a id="__codelineno-37-6" name="__codelineno-37-6" href="#__codelineno-37-6"></a>sysctl<span class="w"> </span>vm.swapusage
+</code></pre></div>
+<p>Перед публикацией hardware.txt удалить серийные номера/UUID. Эти команды сбора необязательного runtime выполнять только если он установлен. <code>pip freeze</code> фиксирует среду, но сам по себе не является полностью воспроизводимым lockfile с хешами и описанием платформы.</p>
+<p>Первый bootstrap использует текущие доступные версии; это сознательное ограничение инструкции, не полностью детерминированная сборка. После smoke-test записать для каждого запуска:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-38-1" name="__codelineno-38-1" href="#__codelineno-38-1"></a><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">tested-or-failed</span>
+<a id="__codelineno-38-2" name="__codelineno-38-2" href="#__codelineno-38-2"></a><span class="nt">source_model</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">exact-owner/exact-model</span>
+<a id="__codelineno-38-3" name="__codelineno-38-3" href="#__codelineno-38-3"></a><span class="nt">artifact_repo</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">exact-owner/exact-conversion</span>
+<a id="__codelineno-38-4" name="__codelineno-38-4" href="#__codelineno-38-4"></a><span class="nt">artifact_revision</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">commit-sha-from-hugging-face</span>
+<a id="__codelineno-38-5" name="__codelineno-38-5" href="#__codelineno-38-5"></a><span class="nt">artifact_file</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">exact-file-or-shard-list</span>
+<a id="__codelineno-38-6" name="__codelineno-38-6" href="#__codelineno-38-6"></a><span class="nt">artifact_sha256</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">checksum-per-file</span>
+<a id="__codelineno-38-7" name="__codelineno-38-7" href="#__codelineno-38-7"></a><span class="nt">quantization</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">exact-value</span>
+<a id="__codelineno-38-8" name="__codelineno-38-8" href="#__codelineno-38-8"></a><span class="nt">runtime</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">exact-runtime</span>
+<a id="__codelineno-38-9" name="__codelineno-38-9" href="#__codelineno-38-9"></a><span class="nt">runtime_version</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">exact-version-or-git-commit</span>
+<a id="__codelineno-38-10" name="__codelineno-38-10" href="#__codelineno-38-10"></a><span class="nt">tokenizer_revision</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">commit-sha</span>
+<a id="__codelineno-38-11" name="__codelineno-38-11" href="#__codelineno-38-11"></a><span class="nt">os</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">exact-macos-version</span>
+<a id="__codelineno-38-12" name="__codelineno-38-12" href="#__codelineno-38-12"></a><span class="nt">hardware</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">exact-chip-and-memory</span>
+<a id="__codelineno-38-13" name="__codelineno-38-13" href="#__codelineno-38-13"></a><span class="nt">source_lang</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">en</span>
+<a id="__codelineno-38-14" name="__codelineno-38-14" href="#__codelineno-38-14"></a><span class="nt">target_lang</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ru</span>
+<a id="__codelineno-38-15" name="__codelineno-38-15" href="#__codelineno-38-15"></a><span class="nt">context_tokens</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">actual-value</span>
+<a id="__codelineno-38-16" name="__codelineno-38-16" href="#__codelineno-38-16"></a><span class="nt">max_output_tokens</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">actual-value</span>
+<a id="__codelineno-38-17" name="__codelineno-38-17" href="#__codelineno-38-17"></a><span class="nt">sampling</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">exact-parameters</span>
+<a id="__codelineno-38-18" name="__codelineno-38-18" href="#__codelineno-38-18"></a><span class="nt">result_file</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">relative-path</span>
+</code></pre></div>
+<p>Это схема полей, не готовый валидный манифест запуска: placeholders нельзя оставлять в отчёте со статусом tested. HF snapshot-кэш содержит каталоги commit SHA; у Ollama записывать digest через локальный API <code>/api/tags</code> и сведения <code>ollama show</code>.</p>
+<p>Для повторного скачивания HF после фиксации SHA использовать:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-39-1" name="__codelineno-39-1" href="#__codelineno-39-1"></a>hf<span class="w"> </span>download<span class="w"> </span>OWNER/REPO<span class="w"> </span>EXACT_FILE<span class="w"> </span>--revision<span class="w"> </span>EXACT_COMMIT_SHA<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-39-2" name="__codelineno-39-2" href="#__codelineno-39-2"></a><span class="w">  </span>--local-dir<span class="w"> </span>models/pinned-example
+<a id="__codelineno-39-3" name="__codelineno-39-3" href="#__codelineno-39-3"></a>shasum<span class="w"> </span>-a<span class="w"> </span><span class="m">256</span><span class="w"> </span>models/pinned-example/EXACT_FILE
+</code></pre></div>
+<p>Для MLX snapshot скачивать все необходимые шардированные веса, конфигурации, токенизатор и шаблоны одной revision и передавать в <code>--model</code> локальный каталог. Для GGUF — только выбранный квант и все его шарды; запускать <code>llama-server -m /absolute/path/model.gguf ...</code>. Для клиента §4 отдельно сохранить токенизатор исходной модели на конкретной revision и заменить ID в профиле на локальный каталог. Не делать checksum терабайтного кэша целиком.</p>
+<h3 id="_16">Проверить работу без сети<a class="headerlink" href="#_16" title="Permanent link">&para;</a></h3>
+<p>После первого успешного запуска и загрузки токенизаторов:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-40-1" name="__codelineno-40-1" href="#__codelineno-40-1"></a><span class="nb">export</span><span class="w"> </span><span class="nv">HF_HUB_OFFLINE</span><span class="o">=</span><span class="m">1</span>
+<a id="__codelineno-40-2" name="__codelineno-40-2" href="#__codelineno-40-2"></a><span class="nb">export</span><span class="w"> </span><span class="nv">TRANSFORMERS_OFFLINE</span><span class="o">=</span><span class="m">1</span>
+</code></pre></div>
+<p>Повторить запрос с локальными весами и локальным токенизатором. Для llama.cpp на offline-проверке использовать <code>-m</code>, а не рассчитывать на разрешение <code>-hf</code> через сеть. Для строгого теста отключить интернет на Mac, оставив loopback. Отсутствие cloud inference не равно отсутствию любых сетевых запросов при установке и проверке обновлений.</p>
+<p>Остановить серверы Ctrl+C; в Ollama при необходимости:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-41-1" name="__codelineno-41-1" href="#__codelineno-41-1"></a>ollama<span class="w"> </span>ps
+<a id="__codelineno-41-2" name="__codelineno-41-2" href="#__codelineno-41-2"></a>ollama<span class="w"> </span>stop<span class="w"> </span>translategemma:4b
+</code></pre></div>
+<p>Не удалять файлы весов и кэши автоматически. В Ollama освобождение модели и управление <code>keep_alive</code> документированы отдельно.</p>
+<h3 id="_17">Типовые сбои и корректная реакция<a class="headerlink" href="#_17" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Симптом</th>
+<th>Что проверить</th>
+<th>Чего не делать</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ошибка архитектуры qwen35/hunyuan</td>
+<td>Версия бинарника, происхождение GGUF, лог загрузки</td>
+<td>Не переименовывать архитектуру в config вручную</td>
+</tr>
+<tr>
+<td>Ошибка TranslateGemma template</td>
+<td>Структура content и языковые коды, точная конверсия</td>
+<td>Не заменять на универсальный system prompt</td>
+</tr>
+<tr>
+<td>GGUF найден, но не загружается</td>
+<td>Поддержка модели именно runtime, шардирование, checksum</td>
+<td>Не считать любое расширение .gguf гарантией совместимости</td>
+</tr>
+<tr>
+<td>Мусор/служебные токены</td>
+<td>Соответствие токенизатора и весов, BOS/EOS и template</td>
+<td>Не выдавать обрезку регулярным выражением за исправление</td>
+</tr>
+<tr>
+<td>Ответ обрывается</td>
+<td>stopped_limit, бюджет ответа, длина исходника</td>
+<td>Не засчитывать частичный текст как успешный перевод</td>
+</tr>
+<tr>
+<td>OOM / красный Memory Pressure</td>
+<td>Другие процессы, размер кванта, контекст, параллелизм</td>
+<td>Не повышать системные GPU/wired лимиты автоматически</td>
+</tr>
+<tr>
+<td>MPS not implemented</td>
+<td>Отдельный CPU-контроль и полный traceback</td>
+<td>Не скрывать fallback при замерах</td>
+</tr>
+<tr>
+<td>401/403 HF</td>
+<td>Учётная запись, принятие условий, токен</td>
+<td>Не скачивать неизвестное зеркало для обхода условий</td>
+</tr>
+<tr>
+<td>Порт занят</td>
+<td>Какой сервер уже работает на 8080/11434</td>
+<td>Не завершать все Python-процессы командой killall</td>
+</tr>
+</tbody>
+</table>
+<h2 id="-_1">Контракт для ИИ-агента<a class="headerlink" href="#-_1" title="Permanent link">&para;</a></h2>
+<p>Цель первой задачи: подтвердить один маршрут TranslateGemma 4B/MLX на коротком EN→RU фрагменте. Не устанавливать всё и не запускать все модели одной задачей.</p>
+<p>Контекст: этот runbook, MacBook Pro M5/64 GB, локальная обработка. Код проекта и базовая ветка в данном исследовании не изучались. Ничего в GitHub не изменялось.</p>
+<p>Предлагаемая рабочая ветка после согласования базы: <code>chore/local-inference-smoke-test</code>. Если базовая ветка неизвестна, агент должен её уточнить, а не предполагать <code>main</code>.</p>
+<p>Затрагиваемые файлы после разрешения: один скрипт <code>scripts/translate_mlx.py</code>, проверенные зависимости выбранного окружения, один отчёт о smoke-test и этот runbook при необходимости исправлений. Пути предварительно сверить со структурой репозитория; не создавать параллельную иерархию без нужды.</p>
+<p>Ограничения:</p>
+<ul>
+<li>Перед установкой пакетов, загрузкой больших весов и записью в репозиторий получить соответствующее разрешение.</li>
+<li>Не переключаться на облачный API, другую модель, квант, runtime или зеркала без согласования.</li>
+<li>Не менять системные лимиты памяти, firewall, глобальный Python и настройки безопасности.</li>
+<li>Не включать trust_remote_code автоматически.</li>
+<li>Не добавлять LangGraph, UI, PDF/OCR, RAG или сервисную архитектуру в smoke-test.</li>
+<li>Не считать каждый узел агентом и не назначать моделям production-роли по факту успешной загрузки.</li>
+<li>Не коммитить веса, токены, реальные конфиденциальные тексты, машинные UUID и большие логи.</li>
+</ul>
+<p>Критерии приёмки:</p>
+<ol>
+<li>Зафиксированы фактические чип, память, macOS, runtime, библиотеки, revision модели и токенизатора.</li>
+<li>Один короткий запрос завершён; непустой перевод сохранён.</li>
+<li>Вход, параметры и результат позволяют повторить эксперимент.</li>
+<li>Проверены ссылки, числа, отрицание и полнота всех предложений.</li>
+<li>Выполнен повторный тест без сети.</li>
+<li>Отдельно отмечены непроверенные утверждения, предупреждения и причины отказа.</li>
+<li>Синтаксис кода проверен, но статическая проверка не выдана за реальный запуск модели.</li>
+</ol>
+<p>Что не трогать: существующие графы LangGraph, обработку документов, хранение, UI, CI/CD, настройки GitHub и чужие файлы вне согласованного состава изменений.</p>
+<p>Следующие маленькие задачи — отдельно: TranslateGemma 12B/MLX; Index 2B/llama.cpp; затем остальные профили; MPS для seq2seq; Ollama как отдельное сравнение. До этих замеров архитектурный выбор и роли моделей остаются предложениями.</p>
+<h2 id="_18">Итог и открытые решения<a class="headerlink" href="#_18" title="Permanent link">&para;</a></h2>
+<p>Группировка выполнена по реальному интерфейсу запуска: MLX-текстовая генерация; decoder-only GGUF; отдельные seq2seq-модели. Chimera использует тот же тип runtime, что Hunyuan MT, но другой контракт входа и многошаговый сценарий.</p>
+<p>Для заданных 64 GB 27B в 4-bit — обоснованный кандидат на одиночный тест, но не подтверждённая скорость и не гарантия выигрыша на 3GPP/RFC. Начальный порядок: 4B MLX → 12B MLX → Index 2B/9B GGUF → остальные модели по одной. </p>
+<blockquote>
+<p>[!Note]
+Это предложение, не принятое ADR.</p>
+</blockquote>
+<p>Открытые решения владельца:</p>
+<ol>
+<li>Разрешён ли Transformers/PyTorch как отдельный runtime для ~~MADLAD,~~ OPUS и M2M100, или строго остаёмся в MLX/llama.cpp/Ollama?<blockquote>
+<p>Transformers/PyTorch разрешён</p>
+</blockquote>
+</li>
+<li>Какова фактическая версия macOS? Это влияет на использование оптимизаций M5.<blockquote>
+<p>26.5: с перспективой обновления до 26.7 и далее до 27.2</p>
+</blockquote>
+</li>
+<li>Есть ли коммерческое применение? Это существенно, в частности, для TowerInstruct.<blockquote>
+<p>коммерческое применение исключено.</p>
+</blockquote>
+</li>
+</ol>
+<p>Форматы входных документов, OCR, сохранение вёрстки, остальные языковые пары и целевая производительность не заданы и этой инструкцией не фиксируются.</p>
+
+
+
+
+
+
+
+  
+    
+  
+  
+
+
+  <aside class="md-source-file">
+    
+      
+  <span class="md-source-file__fact">
+    <span class="md-icon" title="Последнее обновление">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
+    </span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="6 декабря 2026 г. 15:40:17 UTC">6 декабря 2026 г.</span>
+  </span>
+
+    
+    
+    
+    
+  </aside>
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  К началу
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "navigation.footer", "search.suggest", "search.highlight", "content.code.copy", "toc.follow"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u0421\u043a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u043d\u043e \u0432 \u0431\u0443\u0444\u0435\u0440", "clipboard.copy": "\u041a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u0442\u044c \u0432 \u0431\u0443\u0444\u0435\u0440", "search.result.more.one": "\u0415\u0449\u0451 1 \u043d\u0430 \u044d\u0442\u043e\u0439 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0435", "search.result.more.other": "\u0415\u0449\u0451 # \u043d\u0430 \u044d\u0442\u043e\u0439 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0435", "search.result.none": "\u0421\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0439 \u043d\u0435 \u043d\u0430\u0439\u0434\u0435\u043d\u043e", "search.result.one": "\u041d\u0430\u0439\u0434\u0435\u043d\u043e 1 \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0435", "search.result.other": "\u041d\u0430\u0439\u0434\u0435\u043d\u043e \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0439: #", "search.result.placeholder": "\u041d\u0430\u0447\u043d\u0438\u0442\u0435 \u043f\u0435\u0447\u0430\u0442\u0430\u0442\u044c \u0434\u043b\u044f \u043f\u043e\u0438\u0441\u043a\u0430", "search.result.term.missing": "\u041e\u0442\u0441\u0443\u0442\u0441\u0442\u0432\u0443\u0435\u0442", "select.version": "\u0412\u044b\u0431\u0435\u0440\u0438\u0442\u0435 \u0432\u0435\u0440\u0441\u0438\u044e"}, "version": {"default": "latest", "provider": "mike"}}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
