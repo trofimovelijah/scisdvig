@@ -1,0 +1,5 @@
+mkdocs-material
+mike
+mkdocs-macros-plugin
+mkdocs-include-markdown-plugin
+mkdocs-git-revision-date-localized-plugin
