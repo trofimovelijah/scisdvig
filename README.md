@@ -18,6 +18,8 @@
 ## Структура репозитория
 
 ```tree
+├── .github                     # github actions pipeline
+├── .gitignore
 ├── CONTRIBUTING.md
 ├── LICENSE
 ├── README.md

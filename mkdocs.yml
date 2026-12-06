@@ -1,0 +1,107 @@
+site_name: scisdvig
+site_description: Локальный переводчик технической литературы — документация проекта
+site_url: https://trofimovelijah.github.io/scisdvig/
+repo_url: https://github.com/trofimovelijah/scisdvig
+repo_name: trofimovelijah/scisdvig
+edit_uri: ""
+
+theme:
+  name: material
+  language: ru
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: indigo
+      accent: blue
+      toggle:
+        icon: material/weather-sunny
+        name: Переключить на тёмную тему
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: indigo
+      accent: blue
+      toggle:
+        icon: material/weather-night
+        name: Переключить на светлую тему
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - toc.follow
+
+extra:
+  version:
+    provider: mike
+    default: latest
+
+plugins:
+  - search:
+      lang: ru
+  - git-revision-date-localized:
+      type: date
+      fallback_to_build_date: true
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - def_list
+  - footnotes
+  - tables
+  - toc:
+      permalink: true
+      title: Содержание
+      toc_depth: 2
+  - pymdownx.details
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.tasklist:
+      custom_checkbox: true
+
+# Управление строгостью сборки
+use_directory_urls: true
+strict: false  # временно: разрешаем предупреждения о битых якорях и конфликте имён
+
+# Исключаем README.md из корня, чтобы не конфликтовал с docs/index.md
+exclude_docs: |
+  README.md
+  CONTRIBUTING.md
+
+# Дополнительные настройки валидации (уже есть в конфиге, оставляем):
+validation:
+  nav:
+    omitted_files: info
+  links:
+    not_found: info
+    absolute_links: info
+    unrecognized_links: info
+  anchors: info
+
+nav:
+  - Главная: index.md
+  - Архитектура: architecture.md
+  - Требования:
+      - Обзор: requirements/README.md
+      - Бизнес-требования: requirements/business.md
+      - Пользовательские: requirements/user.md
+      - Функциональные: requirements/functional.md
+      - Нефункциональные: requirements/non-functional.md
+      - Ограничения: requirements/constraints.md
+      - Технические истории: requirements/technical-stories.md
+      - Учёт токенов LLM: requirements/llm-usage-accounting.md
+  - ADR:
+      - Статусы и правила: adr/README.md
+      - ADR-001. Локальный workflow: adr/ADR-001-local-workflow.md
+      - ADR-002. Возобновление: adr/ADR-002-resume.md
+      - ADR-003. Модели: adr/ADR-003-models.md
+      - ADR-004. Жизненный цикл задач: adr/ADR-004-task-lifecycle.md
+      - ADR-005. Сайт документации: adr/ADR-005-docs-site.md
+  - Список работ: backlog.md
