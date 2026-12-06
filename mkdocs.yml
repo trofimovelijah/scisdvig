@@ -66,8 +66,16 @@ markdown_extensions:
   - pymdownx.tasklist:
       custom_checkbox: true
 
-# Ссылки на файлы вне docs/ (например, ../../README.md) не должны ронять сборку.
-# Ужесточить после приведения ссылок к единому виду.
+# Управление строгостью сборки
+use_directory_urls: true
+strict: false  # временно: разрешаем предупреждения о битых якорях и конфликте имён
+
+# Исключаем README.md из корня, чтобы не конфликтовал с docs/index.md
+exclude_docs: |
+  README.md
+  CONTRIBUTING.md
+
+# Дополнительные настройки валидации (уже есть в конфиге, оставляем):
 validation:
   nav:
     omitted_files: info
