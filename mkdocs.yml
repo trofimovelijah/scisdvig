@@ -13,12 +13,12 @@ exclude_docs: |
   .markdownlint-cli2.jsonc
   CONTRIBUTING.md
   LICENSE
-  backlog.md
   lab/
   src/
   scripts/
   tests/
   requirements-docs.txt
+  # README.md и backlog.md НЕ исключаем
 
 theme:
   name: material
@@ -103,4 +103,4 @@ nav:
       - ADR-003. Модели: adr/ADR-003-models.md
       - ADR-004. Жизненный цикл задач: adr/ADR-004-task-lifecycle.md
       - ADR-005. Сайт документации: adr/ADR-005-docs-site.md
-  - Список работ: backlog.md
+  - Список работ: backlog.md   # теперь он не в exclude_docs и попадёт в сайт
