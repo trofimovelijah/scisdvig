@@ -18,7 +18,7 @@ exclude_docs: |
   scripts/
   tests/
   requirements-docs.txt
-  # README.md и backlog.md НЕ исключаем
+  /README.md
 
 theme:
   name: material
