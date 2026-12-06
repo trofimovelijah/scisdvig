@@ -30,3 +30,13 @@ jobs:
         with:
           python-version: '3.12'
       - run: python scripts/req_lint.py docs/requirements/
+
+  req-lint-tests:              # unit-тесты валидатора требований
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pytest
+      - run: pytest tests/
