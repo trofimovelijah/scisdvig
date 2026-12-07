@@ -3,6 +3,7 @@
 
 Использование: python scripts/req_lint.py docs/requirements/
 Код возврата: 0 - ошибок нет (предупреждения допустимы), 1 - есть ошибки.
+Логика парсинга — scripts/req_parse.py (общая с генератором реестра).
 """
 from __future__ import annotations
 
@@ -11,55 +12,22 @@ import sys
 from dataclasses import dataclass, field
 from pathlib import Path
 
-SKIP_FILES = {"README.md", "template_req.md"}
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-FAMILIES = {
-    "B-REQ": r"\d{2,}",
-    "U-REQ": r"\d{2,}",
-    "F-REQ": r"\d{2,}",
-    "NF-REQ": r"\d{2,}",
-    "CON": r"\d{2,3}",
-    "TS": r"\d{2,}",
-    "REQ-TOKEN": r"\d{2}",
-}
-STATUSES = {"draft", "accepted", "deferred", "retired"}
-SCOPES = {"MVP", "later", "unassigned"}
-
-# Каноничный порядок ###-секций (ADR-005, template_req.md).
-SECTIONS = [
-    "Формулировка",
-    "Сценарии использования",
-    "Критерии приёмки",
-    "Проверка",
-    "Активности",
-    "Состояния",
-    "Связанные материалы",
-    "Примечания",
-]
-REQUIRED = {"B-REQ": ["Формулировка"]}
-REQUIRED_DEFAULT = ["Формулировка", "Критерии приёмки", "Проверка"]
-
-# Известный долг: записи, которые владелец проекта заполнит позже.
-# Нарушения в них понижаются до предупреждений. Удалять ID по мере заполнения.
-BASELINE_IDS = {"CON-01", "CON-02", "CON-03", "CON-04", "CON-05"}
-
-RECORD_RE = re.compile(r"^##\s+([A-Z]+(?:-[A-Z]+)*)-(\d+)\.\s*(.*)$")
-H3_RE = re.compile(r"^###\s+(.+?)\s*$")
-FENCE_RE = re.compile(r"^\s*(```|~~~)")
-
-
-@dataclass
-class Record:
-    path: Path
-    line: int
-    family: str
-    number: str
-    title: str
-    body: list[tuple[int, str]] = field(default_factory=list)
-
-    @property
-    def rid(self) -> str:
-        return f"{self.family}-{self.number}"
+from req_parse import (  # noqa: E402
+    BASELINE_IDS,
+    FAMILIES,
+    REQUIRED,
+    REQUIRED_DEFAULT,
+    SCOPES,
+    SECTIONS,
+    STATUSES,
+    Record,
+    metadata_value,
+    parse_file,
+    sections,
+    SKIP_FILES,
+)
 
 
 @dataclass
@@ -73,56 +41,6 @@ class Report:
             self.errors.append(text)
         else:
             self.warnings.append(text)
-
-
-def parse_file(path: Path) -> list[Record]:
-    records: list[Record] = []
-    current: Record | None = None
-    in_fence = False
-    for no, raw in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
-        if FENCE_RE.match(raw):
-            in_fence = not in_fence
-        m = None if in_fence else RECORD_RE.match(raw)
-        if m:
-            current = Record(path, no, m.group(1), m.group(2), m.group(3).strip())
-            records.append(current)
-        elif current is not None:
-            current.body.append((no, raw))
-    return records
-
-
-def metadata_value(rec: Record, key: str) -> tuple[int, str | None]:
-    """Значение метаданных до первой ###-секции; нормализация: пробелы, `, завершающая точка."""
-    lines = []
-    for no, raw in rec.body:
-        if H3_RE.match(raw):
-            break
-        lines.append((no, raw))
-    for i, (no, raw) in enumerate(lines):
-        m = re.match(rf"^{re.escape(key)}:\s*(.*)$", raw)
-        if not m:
-            continue
-        value = m.group(1).strip()
-        if not value:  # устаревшая форма: значение списком на следующей строке
-            for _, nxt in lines[i + 1:]:
-                if nxt.strip():
-                    value = nxt.strip().lstrip("-").strip()
-                    break
-        return no, value.strip("`. ").strip("`").strip()
-    return rec.line, None
-
-
-def sections(rec: Record) -> list[tuple[int, str]]:
-    result = []
-    in_fence = False
-    for no, raw in rec.body:
-        if FENCE_RE.match(raw):
-            in_fence = not in_fence
-        if not in_fence:
-            m = H3_RE.match(raw)
-            if m:
-                result.append((no, m.group(1)))
-    return result
 
 
 def check_record(rec: Record, report: Report) -> None:
