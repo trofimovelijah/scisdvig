@@ -145,7 +145,7 @@ def test_baseline_downgrades_to_warning(tmp_path):
 
 
 def test_readme_and_template_are_skipped(tmp_path):
-    r = run(tmp_path, {"functional.md": VALID_F, "README.md": "## F-REQ-01. Дубль\n", "template_req.md": "## REQ-00N. X\n"})
+    r = run(tmp_path, {"functional.md": VALID_F, "README.md": "## F-REQ-01. Дубль\n", "template_req.md": "## REQ-00N. X\n", "registry.md": "# Реестр\n"})
     assert r.errors == []
 
 

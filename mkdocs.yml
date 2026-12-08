@@ -59,6 +59,8 @@ plugins:
   - git-revision-date-localized:
       type: date
       fallback_to_build_date: true
+  - macros:
+      module_name: main
 
 markdown_extensions:
   - admonition
@@ -89,6 +91,7 @@ nav:
   - Архитектура: architecture.md
   - Требования:
       - Обзор: requirements/README.md
+      - Реестр: requirements/registry.md
       - Бизнес-требования: requirements/business.md
       - Пользовательские: requirements/user.md
       - Функциональные: requirements/functional.md
@@ -103,4 +106,4 @@ nav:
       - ADR-003. Модели: adr/ADR-003-models.md
       - ADR-004. Жизненный цикл задач: adr/ADR-004-task-lifecycle.md
       - ADR-005. Сайт документации: adr/ADR-005-docs-site.md
-  - Список работ: backlog.md   # теперь он не в exclude_docs и попадёт в сайт
+  - Список работ: backlog.md
