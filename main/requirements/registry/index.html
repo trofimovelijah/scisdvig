@@ -1,0 +1,2047 @@
+
+<!doctype html>
+<html lang="ru" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Локальный переводчик технической литературы — документация проекта">
+      
+      
+      
+        <link rel="canonical" href="https://trofimovelijah.github.io/scisdvig/main/requirements/registry/">
+      
+      
+        <link rel="prev" href="../">
+      
+      
+        <link rel="next" href="../business/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Реестр - scisdvig</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="blue">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#_1" class="md-skip">
+          Перейти к содержанию
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Верхний колонтитул">
+    <a href="../.." title="scisdvig" class="md-header__button md-logo" aria-label="scisdvig" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            scisdvig
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Реестр
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="blue"  aria-label="Переключить на тёмную тему"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Переключить на тёмную тему" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="blue"  aria-label="Переключить на светлую тему"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Переключить на светлую тему" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Поиск" placeholder="Поиск" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Поиск">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Очистить" aria-label="Очистить" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Инициализация поиска
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/trofimovelijah/scisdvig" title="Перейти к репозиторию" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    trofimovelijah/scisdvig
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Вкладки" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Главная
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../architecture/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Архитектура
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+  Требования
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../adr/" class="md-tabs__link">
+          
+  
+  
+  ADR
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../backlog/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Список работ
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Навигация" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="scisdvig" class="md-nav__button md-logo" aria-label="scisdvig" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    scisdvig
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/trofimovelijah/scisdvig" title="Перейти к репозиторию" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    trofimovelijah/scisdvig
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Главная
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Архитектура
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Требования
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Требования
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Обзор
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Реестр
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Реестр
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+  
+
+<nav class="md-nav md-nav--secondary" aria-label="Содержание">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Содержание
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Сводка
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#-b-req" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Бизнес-требования (B-REQ)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#u-req" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Пользовательские требования (U-REQ)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#f-req" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Функциональные требования (F-REQ)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#nf-req" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Нефункциональные требования (NF-REQ)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#con" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Технические ограничения (CON)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Технические истории (TS)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#llm-req-token" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Учёт токенов LLM (REQ-TOKEN)
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../business/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Бизнес-требования
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../user/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Пользовательские
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../functional/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Функциональные
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../non-functional/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Нефункциональные
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../constraints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ограничения
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../technical-stories/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Технические истории
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../llm-usage-accounting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Учёт токенов LLM
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ADR
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../adr/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Статусы и правила
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../adr/ADR-001-local-workflow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-001. Локальный workflow
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../adr/ADR-002-resume/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-002. Возобновление
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../adr/ADR-003-models/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-003. Модели
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../adr/ADR-004-task-lifecycle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-004. Жизненный цикл задач
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../adr/ADR-005-docs-site/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-005. Сайт документации
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../backlog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Список работ
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+  
+
+<nav class="md-nav md-nav--secondary" aria-label="Содержание">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Содержание
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Сводка
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#-b-req" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Бизнес-требования (B-REQ)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#u-req" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Пользовательские требования (U-REQ)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#f-req" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Функциональные требования (F-REQ)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#nf-req" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Нефункциональные требования (NF-REQ)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#con" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Технические ограничения (CON)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Технические истории (TS)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#llm-req-token" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Учёт токенов LLM (REQ-TOKEN)
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="_1">Реестр требований<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h1>
+<p>Страница генерируется автоматически при сборке сайта из файлов этого каталога
+(см. <a href="../../adr/ADR-005-docs-site/">ADR-005</a>). Редактировать её вручную не нужно:
+статус и область поставки меняются в самой записи требования.</p>
+<h2 id="_2">Сводка<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Область \ Статус</th>
+<th>accepted</th>
+<th>draft</th>
+<th>deferred</th>
+<th>retired</th>
+<th>Всего</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MVP</td>
+<td>0</td>
+<td>57</td>
+<td>0</td>
+<td>0</td>
+<td>57</td>
+</tr>
+<tr>
+<td>later</td>
+<td>0</td>
+<td>11</td>
+<td>0</td>
+<td>0</td>
+<td>11</td>
+</tr>
+<tr>
+<td>unassigned</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Всего</td>
+<td>0</td>
+<td>68</td>
+<td>0</td>
+<td>0</td>
+<td>68</td>
+</tr>
+</tbody>
+</table>
+<h2 id="-b-req">Бизнес-требования (B-REQ)<a class="headerlink" href="#-b-req" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Название</th>
+<th>Статус</th>
+<th>Область поставки</th>
+<th>Связанные записи</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../business/#b-req-01-инженерам-необходим-инструмент-переводчик-для-возможности-оперативной-работы-с-технической-документации">B-REQ-01</a></td>
+<td>Инженерам необходим инструмент-переводчик для возможности оперативной работы с технической документации</td>
+<td><code>draft</code></td>
+<td><code>MVP</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="../business/#b-req-02-пользователи-не-должны-зависеть-от-внешних-условий-при-работе-с-технической-информацией">B-REQ-02</a></td>
+<td>Пользователи не должны зависеть от внешних условий при работе с технической информацией</td>
+<td><code>draft</code></td>
+<td><code>MVP</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="../business/#b-req-03-пользователи-не-должны-ожидать-официального-перевода-научно-технических-изданий">B-REQ-03</a></td>
+<td>Пользователи не должны ожидать официального перевода научно-технических изданий</td>
+<td><code>draft</code></td>
+<td><code>MVP</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="../business/#b-req-04-пользователи-могут-использовать-собственное-железо-чтобы-осуществить-перевод-в-ограниченных-условиях">B-REQ-04</a></td>
+<td>Пользователи могут использовать собственное "железо", чтобы осуществить перевод в ограниченных условиях</td>
+<td><code>draft</code></td>
+<td><code>MVP</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="../business/#b-req-05-при-отсутствии-возможностей-по-ресурсам-добиваться-перевода-с-помощью-доступа-по-api">B-REQ-05</a></td>
+<td>При отсутствии возможностей по ресурсам добиваться перевода с помощью доступа по API</td>
+<td><code>draft</code></td>
+<td><code>MVP</code></td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h2 id="u-req">Пользовательские требования (U-REQ)<a class="headerlink" href="#u-req" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Название</th>
+<th>Статус</th>
+<th>Область поставки</th>
+<th>Связанные записи</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../user/#u-req-01-пользователь-должен-иметь-возможность-загружать-документ-через-веб-интерфейс">U-REQ-01</a></td>
+<td>Пользователь должен иметь возможность загружать документ через веб-интерфейс</td>
+<td><code>draft</code></td>
+<td><code>MVP</code></td>
+<td><a href="../user/#u-req-02-при-невозможности-загрузить-документ-пользователю-должна-возвращаться-удобочитаемая-информация-о-причине-отсутствия-возможности-загрузки">U-REQ-02</a>, <a href="../user/#u-req-03-допустимый-размер-загружаемого-документа-ограничен-200-mb">U-REQ-03</a>, <a href="../functional/#f-req-02-перевод-осуществляется-для-документов-в-формате-pdf">F-REQ-02</a>, <a href="../functional/#f-req-13-приложение-должно-извлекать-и-сохранять-содержимое-и-структуру-pdf-до-очистки-и-перевода">F-REQ-13</a></td>
+</tr>
+<tr>
+<td><a href="../user/#u-req-02-при-невозможности-загрузить-документ-пользователю-должна-возвращаться-удобочитаемая-информация-о-причине-отсутствия-возможности-загрузки">U-REQ-02</a></td>
+<td>При невозможности загрузить документ пользователю должна возвращаться удобочитаемая информация о причине отсутствия возможности загрузки</td>
+<td><code>draft</code></td>
+<td><code>MVP</code></td>
+<td><a href="../user/#u-req-03-допустимый-размер-загружаемого-документа-ограничен-200-mb">U-REQ-03</a>, <a href="../functional/#f-req-02-перевод-осуществляется-для-документов-в-формате-pdf">F-REQ-02</a>, <a href="../user/#u-req-05-пользователю-возвращается-сообщение-при-ошибке-выполнения-этапов-перевода-документа">U-REQ-05</a></td>
+</tr>
+<tr>
+<td><a href="../user/#u-req-03-допустимый-размер-загружаемого-документа-ограничен-200-mb">U-REQ-03</a></td>
+<td>Допустимый размер загружаемого документа ограничен <code>200 Mb</code></td>
+<td><code>draft</code></td>
+<td><code>MVP</code></td>
+<td><a href="../user/#u-req-01-пользователь-должен-иметь-возможность-загружать-документ-через-веб-интерфейс">U-REQ-01</a>, <a href="../user/#u-req-02-при-невозможности-загрузить-документ-пользователю-должна-возвращаться-удобочитаемая-информация-о-причине-отсутствия-возможности-загрузки">U-REQ-02</a></td>
+</tr>
+<tr>
+<td><a href="../user/#u-req-04-пользователь-должен-видеть-прогресс-выполнения-обработки-документа">U-REQ-04</a></td>
+<td>Пользователь должен видеть прогресс выполнения обработки документа</td>
+<td><code>draft</code></td>
+<td><code>MVP</code></td>
+<td><a href="../functional/#f-req-06-каждый-этап-выполнения-перевода-должен-отображаться-в-ui">F-REQ-06</a>, <a href="../user/#u-req-05-пользователю-возвращается-сообщение-при-ошибке-выполнения-этапов-перевода-документа">U-REQ-05</a>, <a href="../user/#u-req-09-пользователь-может-отменить-перевод-документа-в-любой-момент-после-его-загрузки">U-REQ-09</a></td>
+</tr>
+<tr>
+<td><a href="../user/#u-req-05-пользователю-возвращается-сообщение-при-ошибке-выполнения-этапов-перевода-документа">U-REQ-05</a></td>
+<td>Пользователю возвращается сообщение при ошибке выполнения этапов перевода документа</td>
+<td><code>draft</code></td>
+<td><code>MVP</code></td>
+<td><a href="../functional/#f-req-06-каждый-этап-выполнения-перевода-должен-отображаться-в-ui">F-REQ-06</a>, <a href="../user/#u-req-04-пользователь-должен-видеть-прогресс-выполнения-обработки-документа">U-REQ-04</a>, <a href="../user/#u-req-09-пользователь-может-отменить-перевод-документа-в-любой-момент-после-его-загрузки">U-REQ-09</a>, <a href="../functional/#f-req-20-обеспечение-учёта-содержания-оригинального-документа-от-извлечения-до-результата">F-REQ-20</a>, <a href="../technical-stories/#ts-06-когда-появляется-событие-задания-оно-должно-записываться-в-структурированный-лог-с-идентификатором-задания">TS-06</a>, <a href="../functional/#f-req-21-приложение-должно-позволять-повторить-сбойный-этап-без-перезапуска-всего-перевода">F-REQ-21</a></td>
+</tr>
+<tr>
+<td><a href="../user/#u-req-06-пользователь-перед-переводом-выбирает-из-выпадающего-списка-предметную-областьтематику-перевода">U-REQ-06</a></td>
+<td>Пользователь перед переводом выбирает из выпадающего списка предметную область/тематику перевода</td>
+<td><code>draft</code></td>
+<td><code>MVP</code></td>
+<td><a href="../technical-stories/#ts-04-когда-тематика-выбрана-в-dropdown-модель-должна-подниматься-в-фоне">TS-04</a>, <a href="../technical-stories/#ts-05-когда-пользователь-выбрал-тематику-перевода-отображается-надпись-модель-готова">TS-05</a>, <a href="../non-functional/#nf-req-06-допустимо-ожидание-при-переключении-модели">NF-REQ-06</a>, <a href="../functional/#f-req-05-приложение-ориентировано-на-перевод-технической-документации-на-русский-язык">F-REQ-05</a></td>
+</tr>
+<tr>
+<td><a href="../user/#u-req-07-пользователь-может-запрашивать-превью-перевода">U-REQ-07</a></td>
+<td>Пользователь может запрашивать превью перевода</td>
+<td><code>draft</code></td>
+<td><code>later</code></td>
+<td><a href="../functional/#f-req-12-для-локального-инференса-должны-использоваться-доступные-модели">F-REQ-12</a>, <a href="../user/#u-req-04-пользователь-должен-видеть-прогресс-выполнения-обработки-документа">U-REQ-04</a></td>
+</tr>
+<tr>
+<td><a href="../user/#u-req-08-пользователь-видит-расход-токенов-по-этапам-перевода">U-REQ-08</a></td>
+<td>Пользователь видит расход токенов по этапам перевода</td>
+<td><code>draft</code></td>
+<td><code>MVP</code></td>
+<td><a href="../llm-usage-accounting/#req-token-01-привязка-вызовов-llm-к-этапам-перевода">REQ-TOKEN-01</a>, <a href="../functional/#f-req-21-приложение-должно-позволять-повторить-сбойный-этап-без-перезапуска-всего-перевода">F-REQ-21</a></td>
+</tr>
+<tr>
+<td><a href="../user/#u-req-09-пользователь-может-отменить-перевод-документа-в-любой-момент-после-его-загрузки">U-REQ-09</a></td>
+<td>Пользователь может отменить перевод документа в любой момент после его загрузки</td>
+<td><code>draft</code></td>
+<td><code>MVP</code></td>
+<td><a href="../functional/#f-req-08-пользователь-должен-иметь-возможность-проверить-изменить-и-принять-сформированный-глоссарий">F-REQ-08</a>, <a href="../functional/#f-req-19-приложение-должно-запрашивать-решение-пользователя-при-обнаружении-признаков-prompt-injection">F-REQ-19</a>, <a href="../functional/#f-req-11-llm-в-ходе-выполнения-перевода-должны-функционировать-по-принципу-rot">F-REQ-11</a>, <a href="../functional/#f-req-20-обеспечение-учёта-содержания-оригинального-документа-от-извлечения-до-результата">F-REQ-20</a>, <a href="../technical-stories/#ts-08-когда-пользователь-отменил-перевод-результат-отмены-отображается-в-ui">TS-08</a>, <code>ADR-002</code></td>
+</tr>
+<tr>
+<td><a href="../user/#u-req-10-документы-именуются-по-шаблону-при-скачивании-экспорте">U-REQ-10</a></td>
+<td>Документы именуются по шаблону при скачивании (экспорте)</td>
+<td><code>draft</code></td>
+<td><code>MVP</code></td>
+<td><a href="../non-functional/#nf-req-08-переведённые-документы-хранятся-локально-на-сервере-запуска-приложения">NF-REQ-08</a>, <a href="../functional/#f-req-14-приложение-должно-экспортировать-результат-с-сохранением-содержания-и-связей">F-REQ-14</a></td>
+</tr>
+<tr>
+<td><a href="../user/#u-req-11-пользователь-может-просматривать-и-скачивать-отчёт-обработки-документа">U-REQ-11</a></td>
+<td>Пользователь может просматривать и скачивать отчёт обработки документа</td>
+<td><code>draft</code></td>
+<td><code>later</code></td>
+<td><a href="../functional/#f-req-20-обеспечение-учёта-содержания-оригинального-документа-от-извлечения-до-результата">F-REQ-20</a>, <a href="../functional/#f-req-14-приложение-должно-экспортировать-результат-с-сохранением-содержания-и-связей">F-REQ-14</a>, <a href="../functional/#f-req-19-приложение-должно-запрашивать-решение-пользователя-при-обнаружении-признаков-prompt-injection">F-REQ-19</a>, <a href="../user/#u-req-05-пользователю-возвращается-сообщение-при-ошибке-выполнения-этапов-перевода-документа">U-REQ-05</a>, <a href="../user/#u-req-10-документы-именуются-по-шаблону-при-скачивании-экспорте">U-REQ-10</a>, <a href="../non-functional/#nf-req-08-переведённые-документы-хранятся-локально-на-сервере-запуска-приложения">NF-REQ-08</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="f-req">Функциональные требования (F-REQ)<a class="headerlink" href="#f-req" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Название</th>
+<th>Статус</th>
+<th>Область поставки</th>
+<th>Связанные записи</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../functional/#f-req-00-приложение-должно-переводить-загруженный-документ-на-выбранный-язык">F-REQ-00</a></td>
+<td>Приложение должно переводить загруженный документ на выбранный язык</td>
+<td><code>draft</code></td>
+<td><code>MVP</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="../functional/#f-req-01-приложение-должно-распознавать-текстовый-документ-для-дальнейшего-перевода">F-REQ-01</a></td>
+<td>Приложение должно распознавать текстовый документ для дальнейшего перевода</td>
+<td><code>draft</code></td>
+<td><code>MVP</code></td>
+<td><a href="../functional/#f-req-02-перевод-осуществляется-для-документов-в-формате-pdf">F-REQ-02</a>, <a href="../functional/#f-req-13-приложение-должно-извлекать-и-сохранять-содержимое-и-структуру-pdf-до-очистки-и-перевода">F-REQ-13</a>, <a href="../user/#u-req-02-при-невозможности-загрузить-документ-пользователю-должна-возвращаться-удобочитаемая-информация-о-причине-отсутствия-возможности-загрузки">U-REQ-02</a></td>
+</tr>
+<tr>
+<td><a href="../functional/#f-req-02-перевод-осуществляется-для-документов-в-формате-pdf">F-REQ-02</a></td>
+<td>Перевод осуществляется для документов в формате <code>pdf</code></td>
+<td><code>draft</code></td>
+<td><code>MVP</code></td>
+<td><a href="../user/#u-req-01-пользователь-должен-иметь-возможность-загружать-документ-через-веб-интерфейс">U-REQ-01</a>, <a href="../user/#u-req-03-допустимый-размер-загружаемого-документа-ограничен-200-mb">U-REQ-03</a>, <a href="../functional/#f-req-13-приложение-должно-извлекать-и-сохранять-содержимое-и-структуру-pdf-до-очистки-и-перевода">F-REQ-13</a></td>
+</tr>
+<tr>
+<td><a href="../functional/#f-req-03-перевод-осуществляется-для-документов-в-текстовом-формате">F-REQ-03</a></td>
+<td>Перевод осуществляется для документов в текстовом формате</td>
+<td><code>draft</code></td>
+<td><code>later</code></td>
+<td><a href="../functional/#f-req-02-перевод-осуществляется-для-документов-в-формате-pdf">F-REQ-02</a>, <a href="../functional/#f-req-15-приложение-должно-разделять-переводимый-текст-и-защищённое-содержимое">F-REQ-15</a></td>
+</tr>
+<tr>
+<td><a href="../functional/#f-req-04-перевод-осуществляется-с-помощью-llm">F-REQ-04</a></td>
+<td>Перевод осуществляется с помощью LLM</td>
+<td><code>draft</code></td>
+<td><code>MVP</code></td>
+<td><a href="../non-functional/#nf-req-02-для-оркестрации-процесса-перевода-используется-langgraph">NF-REQ-02</a>, <a href="../functional/#f-req-12-для-локального-инференса-должны-использоваться-доступные-модели">F-REQ-12</a>, <code>ADR-001</code></td>
+</tr>
+<tr>
+<td><a href="../functional/#f-req-05-приложение-ориентировано-на-перевод-технической-документации-на-русский-язык">F-REQ-05</a></td>
+<td>Приложение ориентировано на перевод технической документации на русский язык</td>
+<td><code>draft</code></td>
+<td><code>MVP</code></td>
+<td><a href="../functional/#f-req-00-приложение-должно-переводить-загруженный-документ-на-выбранный-язык">F-REQ-00</a>, <a href="../functional/#f-req-07-перед-выполнением-перевода-должен-формироваться-глоссарий-документа">F-REQ-07</a>, <a href="../functional/#f-req-08-пользователь-должен-иметь-возможность-проверить-изменить-и-принять-сформированный-глоссарий">F-REQ-08</a>, <a href="../user/#u-req-06-пользователь-перед-переводом-выбирает-из-выпадающего-списка-предметную-областьтематику-перевода">U-REQ-06</a></td>
+</tr>
+<tr>
+<td><a href="../functional/#f-req-06-каждый-этап-выполнения-перевода-должен-отображаться-в-ui">F-REQ-06</a></td>
+<td>Каждый этап выполнения перевода должен отображаться в UI</td>
+<td><code>draft</code></td>
+<td><code>MVP</code></td>
+<td><a href="../user/#u-req-04-пользователь-должен-видеть-прогресс-выполнения-обработки-документа">U-REQ-04</a>, <a href="../user/#u-req-05-пользователю-возвращается-сообщение-при-ошибке-выполнения-этапов-перевода-документа">U-REQ-05</a>, <a href="../non-functional/#nf-req-02-для-оркестрации-процесса-перевода-используется-langgraph">NF-REQ-02</a>, <a href="../non-functional/#nf-req-07-каждый-state-в-langgraph-должен-использовать-согласно-pep8-snake_case-с-упоминанием-функционального-назначения-из-требований">NF-REQ-07</a></td>
+</tr>
+<tr>
+<td><a href="../functional/#f-req-07-перед-выполнением-перевода-должен-формироваться-глоссарий-документа">F-REQ-07</a></td>
+<td>Перед выполнением перевода должен формироваться глоссарий документа</td>
+<td><code>draft</code></td>
+<td><code>MVP</code></td>
+<td><a href="../functional/#f-req-08-пользователь-должен-иметь-возможность-проверить-изменить-и-принять-сформированный-глоссарий">F-REQ-08</a></td>
+</tr>
+<tr>
+<td><a href="../functional/#f-req-08-пользователь-должен-иметь-возможность-проверить-изменить-и-принять-сформированный-глоссарий">F-REQ-08</a></td>
+<td>Пользователь должен иметь возможность проверить, изменить и принять сформированный глоссарий</td>
+<td><code>draft</code></td>
+<td><code>MVP</code></td>
+<td><a href="../functional/#f-req-07-перед-выполнением-перевода-должен-формироваться-глоссарий-документа">F-REQ-07</a></td>
+</tr>
+<tr>
+<td><a href="../functional/#f-req-09-приложение-должно-выполнять-постобработку-для-вычитки-и-улучшения-стиля">F-REQ-09</a></td>
+<td>Приложение должно выполнять постобработку для вычитки и улучшения стиля</td>
+<td><code>draft</code></td>
+<td><code>MVP</code></td>
+<td><a href="../functional/#f-req-11-llm-в-ходе-выполнения-перевода-должны-функционировать-по-принципу-rot">F-REQ-11</a>, <a href="../functional/#f-req-12-для-локального-инференса-должны-использоваться-доступные-модели">F-REQ-12</a>, <a href="../functional/#f-req-15-приложение-должно-разделять-переводимый-текст-и-защищённое-содержимое">F-REQ-15</a>, <a href="../functional/#f-req-20-обеспечение-учёта-содержания-оригинального-документа-от-извлечения-до-результата">F-REQ-20</a></td>
+</tr>
+<tr>
+<td><a href="../functional/#f-req-10-приложение-должно-выполнять-недеструктивную-очистку-представления-документа-от-служебных-элементов">F-REQ-10</a></td>
+<td>Приложение должно выполнять недеструктивную очистку представления документа от служебных элементов</td>
+<td><code>draft</code></td>
+<td><code>MVP</code></td>
+<td><a href="../functional/#f-req-13-приложение-должно-извлекать-и-сохранять-содержимое-и-структуру-pdf-до-очистки-и-перевода">F-REQ-13</a>, <a href="../functional/#f-req-15-приложение-должно-разделять-переводимый-текст-и-защищённое-содержимое">F-REQ-15</a>, <a href="../functional/#f-req-18-приложение-должно-локально-проверять-извлечённое-содержимое-на-признаки-prompt-injection-до-очистки-и-перевода">F-REQ-18</a>, <a href="../functional/#f-req-19-приложение-должно-запрашивать-решение-пользователя-при-обнаружении-признаков-prompt-injection">F-REQ-19</a>, <a href="../functional/#f-req-20-обеспечение-учёта-содержания-оригинального-документа-от-извлечения-до-результата">F-REQ-20</a></td>
+</tr>
+<tr>
+<td><a href="../functional/#f-req-11-llm-в-ходе-выполнения-перевода-должны-функционировать-по-принципу-rot">F-REQ-11</a></td>
+<td>LLM в ходе выполнения перевода должны функционировать по принципу <code>RoT</code></td>
+<td><code>draft</code></td>
+<td><code>later</code></td>
+<td><a href="../non-functional/#nf-req-04-запуск-приложения-должен-осуществляться-с-одной-рабочей-станции">NF-REQ-04</a>, <a href="../non-functional/#nf-req-06-допустимо-ожидание-при-переключении-модели">NF-REQ-06</a>, <a href="../technical-stories/#ts-01-глоссарий-хранится-в-формате-jsonjsonl">TS-01</a>, <a href="../technical-stories/#ts-04-когда-тематика-выбрана-в-dropdown-модель-должна-подниматься-в-фоне">TS-04</a>, <a href="../technical-stories/#ts-05-когда-пользователь-выбрал-тематику-перевода-отображается-надпись-модель-готова">TS-05</a></td>
+</tr>
+<tr>
+<td><a href="../functional/#f-req-12-для-локального-инференса-должны-использоваться-доступные-модели">F-REQ-12</a></td>
+<td>Для локального инференса должны использоваться доступные модели</td>
+<td><code>draft</code></td>
+<td><code>later</code></td>
+<td><a href="../non-functional/#nf-req-01-допускается-возможность-запуска-моделей-либо-локально-либо-по-api">NF-REQ-01</a>, <a href="../non-functional/#nf-req-04-запуск-приложения-должен-осуществляться-с-одной-рабочей-станции">NF-REQ-04</a>, <a href="../non-functional/#nf-req-05-llm-используемые-локально-должны-обладать-подходящими-лицензиями-для-работы-без-ограничений-и-с-открытыми-весами">NF-REQ-05</a>, <code>ADR-001</code>, <code>ADR-003</code></td>
+</tr>
+<tr>
+<td><a href="../functional/#f-req-13-приложение-должно-извлекать-и-сохранять-содержимое-и-структуру-pdf-до-очистки-и-перевода">F-REQ-13</a></td>
+<td>Приложение должно извлекать и сохранять содержимое и структуру PDF до очистки и перевода</td>
+<td><code>draft</code></td>
+<td><code>MVP</code></td>
+<td><a href="../functional/#f-req-10-приложение-должно-выполнять-недеструктивную-очистку-представления-документа-от-служебных-элементов">F-REQ-10</a>, <a href="../functional/#f-req-15-приложение-должно-разделять-переводимый-текст-и-защищённое-содержимое">F-REQ-15</a>, <a href="../functional/#f-req-16-приложение-должно-извлекать-изображения-как-есть-и-возвращать-их-в-переведённый-документ">F-REQ-16</a>, <a href="../functional/#f-req-18-приложение-должно-локально-проверять-извлечённое-содержимое-на-признаки-prompt-injection-до-очистки-и-перевода">F-REQ-18</a>, <a href="../functional/#f-req-20-обеспечение-учёта-содержания-оригинального-документа-от-извлечения-до-результата">F-REQ-20</a>, <a href="../functional/#f-req-23-приложение-должно-ограничивать-и-учитывать-применение-ocr">F-REQ-23</a></td>
+</tr>
+<tr>
+<td><a href="../functional/#f-req-14-приложение-должно-экспортировать-результат-с-сохранением-содержания-и-связей">F-REQ-14</a></td>
+<td>Приложение должно экспортировать результат с сохранением содержания и связей</td>
+<td><code>draft</code></td>
+<td><code>MVP</code></td>
+<td><a href="../functional/#f-req-00-приложение-должно-переводить-загруженный-документ-на-выбранный-язык">F-REQ-00</a>, <a href="../functional/#f-req-10-приложение-должно-выполнять-недеструктивную-очистку-представления-документа-от-служебных-элементов">F-REQ-10</a>, <a href="../functional/#f-req-13-приложение-должно-извлекать-и-сохранять-содержимое-и-структуру-pdf-до-очистки-и-перевода">F-REQ-13</a>, <a href="../functional/#f-req-15-приложение-должно-разделять-переводимый-текст-и-защищённое-содержимое">F-REQ-15</a>, <a href="../functional/#f-req-16-приложение-должно-извлекать-изображения-как-есть-и-возвращать-их-в-переведённый-документ">F-REQ-16</a>, <a href="../functional/#f-req-20-обеспечение-учёта-содержания-оригинального-документа-от-извлечения-до-результата">F-REQ-20</a></td>
+</tr>
+<tr>
+<td><a href="../functional/#f-req-15-приложение-должно-разделять-переводимый-текст-и-защищённое-содержимое">F-REQ-15</a></td>
+<td>Приложение должно разделять переводимый текст и защищённое содержимое</td>
+<td><code>draft</code></td>
+<td><code>MVP</code></td>
+<td><a href="../functional/#f-req-10-приложение-должно-выполнять-недеструктивную-очистку-представления-документа-от-служебных-элементов">F-REQ-10</a>, <a href="../functional/#f-req-13-приложение-должно-извлекать-и-сохранять-содержимое-и-структуру-pdf-до-очистки-и-перевода">F-REQ-13</a>, <a href="../functional/#f-req-14-приложение-должно-экспортировать-результат-с-сохранением-содержания-и-связей">F-REQ-14</a>, <a href="../functional/#f-req-16-приложение-должно-извлекать-изображения-как-есть-и-возвращать-их-в-переведённый-документ">F-REQ-16</a>, <a href="../functional/#f-req-20-обеспечение-учёта-содержания-оригинального-документа-от-извлечения-до-результата">F-REQ-20</a></td>
+</tr>
+<tr>
+<td><a href="../functional/#f-req-16-приложение-должно-извлекать-изображения-как-есть-и-возвращать-их-в-переведённый-документ">F-REQ-16</a></td>
+<td>Приложение должно извлекать изображения "как есть" и возвращать их в переведённый документ</td>
+<td><code>draft</code></td>
+<td><code>MVP</code></td>
+<td><a href="../functional/#f-req-13-приложение-должно-извлекать-и-сохранять-содержимое-и-структуру-pdf-до-очистки-и-перевода">F-REQ-13</a>, <a href="../functional/#f-req-14-приложение-должно-экспортировать-результат-с-сохранением-содержания-и-связей">F-REQ-14</a>, <a href="../functional/#f-req-15-приложение-должно-разделять-переводимый-текст-и-защищённое-содержимое">F-REQ-15</a>, <a href="../functional/#f-req-20-обеспечение-учёта-содержания-оригинального-документа-от-извлечения-до-результата">F-REQ-20</a></td>
+</tr>
+<tr>
+<td><a href="../functional/#f-req-17-приложение-должно-использовать-отдельный-глоссарий-для-перевода-под-выбранную-тематику">F-REQ-17</a></td>
+<td>Приложение должно использовать отдельный глоссарий для перевода под выбранную тематику</td>
+<td><code>draft</code></td>
+<td><code>later</code></td>
+<td><a href="../functional/#f-req-07-перед-выполнением-перевода-должен-формироваться-глоссарий-документа">F-REQ-07</a>, <a href="../functional/#f-req-08-пользователь-должен-иметь-возможность-проверить-изменить-и-принять-сформированный-глоссарий">F-REQ-08</a>, <a href="../user/#u-req-06-пользователь-перед-переводом-выбирает-из-выпадающего-списка-предметную-областьтематику-перевода">U-REQ-06</a></td>
+</tr>
+<tr>
+<td><a href="../functional/#f-req-18-приложение-должно-локально-проверять-извлечённое-содержимое-на-признаки-prompt-injection-до-очистки-и-перевода">F-REQ-18</a></td>
+<td>Приложение должно локально проверять извлечённое содержимое на признаки <code>prompt injection</code> до очистки и перевода</td>
+<td><code>draft</code></td>
+<td><code>MVP</code></td>
+<td><a href="../functional/#f-req-10-приложение-должно-выполнять-недеструктивную-очистку-представления-документа-от-служебных-элементов">F-REQ-10</a>, <a href="../functional/#f-req-13-приложение-должно-извлекать-и-сохранять-содержимое-и-структуру-pdf-до-очистки-и-перевода">F-REQ-13</a>, <a href="../functional/#f-req-19-приложение-должно-запрашивать-решение-пользователя-при-обнаружении-признаков-prompt-injection">F-REQ-19</a>, <a href="../functional/#f-req-20-обеспечение-учёта-содержания-оригинального-документа-от-извлечения-до-результата">F-REQ-20</a></td>
+</tr>
+<tr>
+<td><a href="../functional/#f-req-19-приложение-должно-запрашивать-решение-пользователя-при-обнаружении-признаков-prompt-injection">F-REQ-19</a></td>
+<td>Приложение должно запрашивать решение пользователя при обнаружении признаков <code>prompt injection</code></td>
+<td><code>draft</code></td>
+<td><code>later</code></td>
+<td><a href="../functional/#f-req-10-приложение-должно-выполнять-недеструктивную-очистку-представления-документа-от-служебных-элементов">F-REQ-10</a>, <a href="../functional/#f-req-18-приложение-должно-локально-проверять-извлечённое-содержимое-на-признаки-prompt-injection-до-очистки-и-перевода">F-REQ-18</a>, <a href="../functional/#f-req-20-обеспечение-учёта-содержания-оригинального-документа-от-извлечения-до-результата">F-REQ-20</a></td>
+</tr>
+<tr>
+<td><a href="../functional/#f-req-20-обеспечение-учёта-содержания-оригинального-документа-от-извлечения-до-результата">F-REQ-20</a></td>
+<td>Обеспечение учёта содержания оригинального документа от извлечения до результата</td>
+<td><code>draft</code></td>
+<td><code>later</code></td>
+<td><a href="../functional/#f-req-00-приложение-должно-переводить-загруженный-документ-на-выбранный-язык">F-REQ-00</a>, <a href="../functional/#f-req-10-приложение-должно-выполнять-недеструктивную-очистку-представления-документа-от-служебных-элементов">F-REQ-10</a>, <a href="../functional/#f-req-13-приложение-должно-извлекать-и-сохранять-содержимое-и-структуру-pdf-до-очистки-и-перевода">F-REQ-13</a>, <a href="../functional/#f-req-14-приложение-должно-экспортировать-результат-с-сохранением-содержания-и-связей">F-REQ-14</a>, <a href="../functional/#f-req-15-приложение-должно-разделять-переводимый-текст-и-защищённое-содержимое">F-REQ-15</a>, <a href="../functional/#f-req-16-приложение-должно-извлекать-изображения-как-есть-и-возвращать-их-в-переведённый-документ">F-REQ-16</a>, <a href="../functional/#f-req-18-приложение-должно-локально-проверять-извлечённое-содержимое-на-признаки-prompt-injection-до-очистки-и-перевода">F-REQ-18</a>, <a href="../functional/#f-req-19-приложение-должно-запрашивать-решение-пользователя-при-обнаружении-признаков-prompt-injection">F-REQ-19</a>, <a href="../user/#u-req-11-пользователь-может-просматривать-и-скачивать-отчёт-обработки-документа">U-REQ-11</a></td>
+</tr>
+<tr>
+<td><a href="../functional/#f-req-21-приложение-должно-позволять-повторить-сбойный-этап-без-перезапуска-всего-перевода">F-REQ-21</a></td>
+<td>Приложение должно позволять повторить сбойный этап без перезапуска всего перевода</td>
+<td><code>draft</code></td>
+<td><code>MVP</code></td>
+<td><a href="../user/#u-req-05-пользователю-возвращается-сообщение-при-ошибке-выполнения-этапов-перевода-документа">U-REQ-05</a>, <a href="../user/#u-req-09-пользователь-может-отменить-перевод-документа-в-любой-момент-после-его-загрузки">U-REQ-09</a>, <a href="../functional/#f-req-08-пользователь-должен-иметь-возможность-проверить-изменить-и-принять-сформированный-глоссарий">F-REQ-08</a>, <a href="../functional/#f-req-19-приложение-должно-запрашивать-решение-пользователя-при-обнаружении-признаков-prompt-injection">F-REQ-19</a>, <a href="../functional/#f-req-20-обеспечение-учёта-содержания-оригинального-документа-от-извлечения-до-результата">F-REQ-20</a></td>
+</tr>
+<tr>
+<td><a href="../functional/#f-req-22-качество-перевода-должно-оцениваться-на-контрольном-наборе-отдельно-от-полноты-учёта">F-REQ-22</a></td>
+<td>Качество перевода должно оцениваться на контрольном наборе отдельно от полноты учёта</td>
+<td><code>draft</code></td>
+<td><code>later</code></td>
+<td><a href="../functional/#f-req-20-обеспечение-учёта-содержания-оригинального-документа-от-извлечения-до-результата">F-REQ-20</a>, <a href="../functional/#f-req-07-перед-выполнением-перевода-должен-формироваться-глоссарий-документа">F-REQ-07</a>, <a href="../functional/#f-req-08-пользователь-должен-иметь-возможность-проверить-изменить-и-принять-сформированный-глоссарий">F-REQ-08</a>, <a href="../technical-stories/#ts-02-когда-используется-модель-translategemma-должен-применяться-строгий-шаблон-промпта">TS-02</a>, <a href="../technical-stories/#ts-03-когда-выполняется-чанкование-текста-из-pdf-размер-одного-чанка-не-должен-превышать-2000-символов">TS-03</a>, <a href="../non-functional/#nf-req-09-конфигурация-и-шаблоны-промптов-должны-храниться-в-контроле-версий">NF-REQ-09</a>, <code>ADR-003</code></td>
+</tr>
+<tr>
+<td><a href="../functional/#f-req-23-приложение-должно-ограничивать-и-учитывать-применение-ocr">F-REQ-23</a></td>
+<td>Приложение должно ограничивать и учитывать применение OCR</td>
+<td><code>draft</code></td>
+<td><code>later</code></td>
+<td><a href="../functional/#f-req-13-приложение-должно-извлекать-и-сохранять-содержимое-и-структуру-pdf-до-очистки-и-перевода">F-REQ-13</a>, <a href="../functional/#f-req-18-приложение-должно-локально-проверять-извлечённое-содержимое-на-признаки-prompt-injection-до-очистки-и-перевода">F-REQ-18</a>, <a href="../functional/#f-req-20-обеспечение-учёта-содержания-оригинального-документа-от-извлечения-до-результата">F-REQ-20</a>, <a href="../user/#u-req-11-пользователь-может-просматривать-и-скачивать-отчёт-обработки-документа">U-REQ-11</a>, <a href="../user/#u-req-04-пользователь-должен-видеть-прогресс-выполнения-обработки-документа">U-REQ-04</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="nf-req">Нефункциональные требования (NF-REQ)<a class="headerlink" href="#nf-req" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Название</th>
+<th>Статус</th>
+<th>Область поставки</th>
+<th>Связанные записи</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../non-functional/#nf-req-01-допускается-возможность-запуска-моделей-либо-локально-либо-по-api">NF-REQ-01</a></td>
+<td>Допускается возможность запуска моделей либо локально, либо по API</td>
+<td><code>draft</code></td>
+<td><code>MVP</code></td>
+<td><a href="../functional/#f-req-12-для-локального-инференса-должны-использоваться-доступные-модели">F-REQ-12</a>, <code>ADR-001</code></td>
+</tr>
+<tr>
+<td><a href="../non-functional/#nf-req-02-для-оркестрации-процесса-перевода-используется-langgraph">NF-REQ-02</a></td>
+<td>Для оркестрации процесса перевода используется LangGraph</td>
+<td><code>draft</code></td>
+<td><code>MVP</code></td>
+<td><a href="../functional/#f-req-06-каждый-этап-выполнения-перевода-должен-отображаться-в-ui">F-REQ-06</a>, <code>ADR-001</code></td>
+</tr>
+<tr>
+<td><a href="../non-functional/#nf-req-03-для-функционирования-приложения-должны-использоваться-только-библиотеки-и-пакеты-с-открытыми-исходными-текстами">NF-REQ-03</a></td>
+<td>Для функционирования приложения должны использоваться только библиотеки и пакеты с открытыми исходными текстами</td>
+<td><code>draft</code></td>
+<td><code>MVP</code></td>
+<td><a href="../non-functional/#nf-req-05-llm-используемые-локально-должны-обладать-подходящими-лицензиями-для-работы-без-ограничений-и-с-открытыми-весами">NF-REQ-05</a></td>
+</tr>
+<tr>
+<td><a href="../non-functional/#nf-req-04-запуск-приложения-должен-осуществляться-с-одной-рабочей-станции">NF-REQ-04</a></td>
+<td>Запуск приложения должен осуществляться с одной рабочей станции</td>
+<td><code>draft</code></td>
+<td><code>MVP</code></td>
+<td><a href="../functional/#f-req-11-llm-в-ходе-выполнения-перевода-должны-функционировать-по-принципу-rot">F-REQ-11</a></td>
+</tr>
+<tr>
+<td><a href="../non-functional/#nf-req-05-llm-используемые-локально-должны-обладать-подходящими-лицензиями-для-работы-без-ограничений-и-с-открытыми-весами">NF-REQ-05</a></td>
+<td>LLM, используемые локально, должны обладать подходящими лицензиями для работы без ограничений и с открытыми весами</td>
+<td><code>draft</code></td>
+<td><code>MVP</code></td>
+<td><a href="../functional/#f-req-12-для-локального-инференса-должны-использоваться-доступные-модели">F-REQ-12</a>, <a href="../non-functional/#nf-req-03-для-функционирования-приложения-должны-использоваться-только-библиотеки-и-пакеты-с-открытыми-исходными-текстами">NF-REQ-03</a>, <code>ADR-003</code></td>
+</tr>
+<tr>
+<td><a href="../non-functional/#nf-req-06-допустимо-ожидание-при-переключении-модели">NF-REQ-06</a></td>
+<td>Допустимо ожидание при переключении модели</td>
+<td><code>draft</code></td>
+<td><code>MVP</code></td>
+<td><a href="../technical-stories/#ts-04-когда-тематика-выбрана-в-dropdown-модель-должна-подниматься-в-фоне">TS-04</a>, <a href="../technical-stories/#ts-05-когда-пользователь-выбрал-тематику-перевода-отображается-надпись-модель-готова">TS-05</a>, <a href="../functional/#f-req-11-llm-в-ходе-выполнения-перевода-должны-функционировать-по-принципу-rot">F-REQ-11</a></td>
+</tr>
+<tr>
+<td><a href="../non-functional/#nf-req-07-каждый-state-в-langgraph-должен-использовать-согласно-pep8-snake_case-с-упоминанием-функционального-назначения-из-требований">NF-REQ-07</a></td>
+<td>Каждый <code>State</code> в LangGraph должен использовать согласно <code>PEP8</code> snake_case с упоминанием функционального назначения из требований</td>
+<td><code>draft</code></td>
+<td><code>MVP</code></td>
+<td><a href="../non-functional/#nf-req-02-для-оркестрации-процесса-перевода-используется-langgraph">NF-REQ-02</a>, <a href="../functional/#f-req-06-каждый-этап-выполнения-перевода-должен-отображаться-в-ui">F-REQ-06</a></td>
+</tr>
+<tr>
+<td><a href="../non-functional/#nf-req-08-переведённые-документы-хранятся-локально-на-сервере-запуска-приложения">NF-REQ-08</a></td>
+<td>Переведённые документы хранятся локально на сервере запуска приложения</td>
+<td><code>draft</code></td>
+<td><code>MVP</code></td>
+<td><a href="../user/#u-req-10-документы-именуются-по-шаблону-при-скачивании-экспорте">U-REQ-10</a>, <a href="../functional/#f-req-14-приложение-должно-экспортировать-результат-с-сохранением-содержания-и-связей">F-REQ-14</a></td>
+</tr>
+<tr>
+<td><a href="../non-functional/#nf-req-09-конфигурация-и-шаблоны-промптов-должны-храниться-в-контроле-версий">NF-REQ-09</a></td>
+<td>Конфигурация и шаблоны промптов должны храниться в контроле версий</td>
+<td><code>draft</code></td>
+<td><code>MVP</code></td>
+<td><a href="../technical-stories/#ts-02-когда-используется-модель-translategemma-должен-применяться-строгий-шаблон-промпта">TS-02</a>, <a href="../technical-stories/#ts-03-когда-выполняется-чанкование-текста-из-pdf-размер-одного-чанка-не-должен-превышать-2000-символов">TS-03</a>, <a href="../technical-stories/#ts-05-когда-пользователь-выбрал-тематику-перевода-отображается-надпись-модель-готова">TS-05</a>, <a href="../technical-stories/#ts-06-когда-появляется-событие-задания-оно-должно-записываться-в-структурированный-лог-с-идентификатором-задания">TS-06</a>, <a href="../non-functional/#nf-req-03-для-функционирования-приложения-должны-использоваться-только-библиотеки-и-пакеты-с-открытыми-исходными-текстами">NF-REQ-03</a>, <code>ADR-001</code></td>
+</tr>
+<tr>
+<td><a href="../non-functional/#nf-req-10-для-этапов-и-перевода-в-целом-задаются-бюджеты-времени-обработки">NF-REQ-10</a></td>
+<td>Для этапов и перевода в целом задаются бюджеты времени обработки</td>
+<td><code>draft</code></td>
+<td><code>later</code></td>
+<td><a href="../non-functional/#nf-req-04-запуск-приложения-должен-осуществляться-с-одной-рабочей-станции">NF-REQ-04</a>, <a href="../non-functional/#nf-req-06-допустимо-ожидание-при-переключении-модели">NF-REQ-06</a>, <a href="../user/#u-req-04-пользователь-должен-видеть-прогресс-выполнения-обработки-документа">U-REQ-04</a>, <a href="../user/#u-req-11-пользователь-может-просматривать-и-скачивать-отчёт-обработки-документа">U-REQ-11</a>, <a href="../technical-stories/#ts-06-когда-появляется-событие-задания-оно-должно-записываться-в-структурированный-лог-с-идентификатором-задания">TS-06</a></td>
+</tr>
+<tr>
+<td><a href="../non-functional/#nf-req-11-в-качестве-ui-основы-должен-использоваться-сервис-с-наиболее-простой-реализацией">NF-REQ-11</a></td>
+<td>В качестве UI-основы должен использоваться сервис с наиболее простой реализацией</td>
+<td><code>draft</code></td>
+<td><code>MVP</code></td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h2 id="con">Технические ограничения (CON)<a class="headerlink" href="#con" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Название</th>
+<th>Статус</th>
+<th>Область поставки</th>
+<th>Связанные записи</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../constraints/#con-01-mvp-должен-ориентироваться-на-локальный-запуск-на-целевом-оборудовании">CON-01</a></td>
+<td>MVP должен ориентироваться на локальный запуск на целевом оборудовании</td>
+<td><code>draft</code></td>
+<td><code>—</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="../constraints/#con-02-при-отладке-допускается-и-вполне-себе-рекомендуется-использовать-модели-по-api">CON-02</a></td>
+<td>При отладке допускается и вполне себе рекомендуется использовать модели по API</td>
+<td><code>draft</code></td>
+<td><code>—</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="../constraints/#con-03-не-менять-несвязанные-модули">CON-03</a></td>
+<td>Не менять несвязанные модули</td>
+<td><code>—</code></td>
+<td><code>—</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="../constraints/#con-04-не-добавлять-облачную-обработку">CON-04</a></td>
+<td>Не добавлять облачную обработку</td>
+<td><code>—</code></td>
+<td><code>—</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="../constraints/#con-05-не-менять-согласованные-требования-без-отдельного-согласования">CON-05</a></td>
+<td>Не менять согласованные требования без отдельного согласования</td>
+<td><code>—</code></td>
+<td><code>—</code></td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h2 id="ts">Технические истории (TS)<a class="headerlink" href="#ts" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Название</th>
+<th>Статус</th>
+<th>Область поставки</th>
+<th>Связанные записи</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../technical-stories/#ts-01-глоссарий-хранится-в-формате-jsonjsonl">TS-01</a></td>
+<td>Глоссарий хранится в формате <code>JSON</code>(<code>JSONL</code>)</td>
+<td><code>draft</code></td>
+<td><code>MVP</code></td>
+<td><a href="../functional/#f-req-07-перед-выполнением-перевода-должен-формироваться-глоссарий-документа">F-REQ-07</a>, <a href="../functional/#f-req-11-llm-в-ходе-выполнения-перевода-должны-функционировать-по-принципу-rot">F-REQ-11</a></td>
+</tr>
+<tr>
+<td><a href="../technical-stories/#ts-02-когда-используется-модель-translategemma-должен-применяться-строгий-шаблон-промпта">TS-02</a></td>
+<td>Когда используется модель <code>TranslateGemma</code>, должен применяться строгий шаблон промпта</td>
+<td><code>draft</code></td>
+<td><code>MVP</code></td>
+<td><a href="../functional/#f-req-12-для-локального-инференса-должны-использоваться-доступные-модели">F-REQ-12</a>, <a href="../technical-stories/#ts-03-когда-выполняется-чанкование-текста-из-pdf-размер-одного-чанка-не-должен-превышать-2000-символов">TS-03</a></td>
+</tr>
+<tr>
+<td><a href="../technical-stories/#ts-03-когда-выполняется-чанкование-текста-из-pdf-размер-одного-чанка-не-должен-превышать-2000-символов">TS-03</a></td>
+<td>Когда выполняется чанкование текста из pdf, размер одного чанка не должен превышать 2000 символов</td>
+<td><code>draft</code></td>
+<td><code>MVP</code></td>
+<td><a href="../functional/#f-req-15-приложение-должно-разделять-переводимый-текст-и-защищённое-содержимое">F-REQ-15</a>, <a href="../functional/#f-req-20-обеспечение-учёта-содержания-оригинального-документа-от-извлечения-до-результата">F-REQ-20</a></td>
+</tr>
+<tr>
+<td><a href="../technical-stories/#ts-04-когда-тематика-выбрана-в-dropdown-модель-должна-подниматься-в-фоне">TS-04</a></td>
+<td>Когда тематика выбрана в <code>dropdown</code>, модель должна подниматься в фоне</td>
+<td><code>draft</code></td>
+<td><code>MVP</code></td>
+<td><a href="../user/#u-req-06-пользователь-перед-переводом-выбирает-из-выпадающего-списка-предметную-областьтематику-перевода">U-REQ-06</a>, <a href="../technical-stories/#ts-05-когда-пользователь-выбрал-тематику-перевода-отображается-надпись-модель-готова">TS-05</a>, <a href="../non-functional/#nf-req-06-допустимо-ожидание-при-переключении-модели">NF-REQ-06</a>, <a href="../functional/#f-req-11-llm-в-ходе-выполнения-перевода-должны-функционировать-по-принципу-rot">F-REQ-11</a></td>
+</tr>
+<tr>
+<td><a href="../technical-stories/#ts-05-когда-пользователь-выбрал-тематику-перевода-отображается-надпись-модель-готова">TS-05</a></td>
+<td>Когда пользователь выбрал тематику перевода, отображается надпись "модель готова"</td>
+<td><code>draft</code></td>
+<td><code>MVP</code></td>
+<td><a href="../non-functional/#nf-req-06-допустимо-ожидание-при-переключении-модели">NF-REQ-06</a>, <a href="../user/#u-req-06-пользователь-перед-переводом-выбирает-из-выпадающего-списка-предметную-областьтематику-перевода">U-REQ-06</a>, <a href="../technical-stories/#ts-04-когда-тематика-выбрана-в-dropdown-модель-должна-подниматься-в-фоне">TS-04</a></td>
+</tr>
+<tr>
+<td><a href="../technical-stories/#ts-06-когда-появляется-событие-задания-оно-должно-записываться-в-структурированный-лог-с-идентификатором-задания">TS-06</a></td>
+<td>Когда появляется событие задания, оно должно записываться в структурированный лог с идентификатором задания</td>
+<td><code>draft</code></td>
+<td><code>MVP</code></td>
+<td><a href="../user/#u-req-05-пользователю-возвращается-сообщение-при-ошибке-выполнения-этапов-перевода-документа">U-REQ-05</a>, <a href="../non-functional/#nf-req-07-каждый-state-в-langgraph-должен-использовать-согласно-pep8-snake_case-с-упоминанием-функционального-назначения-из-требований">NF-REQ-07</a>, <a href="../functional/#f-req-20-обеспечение-учёта-содержания-оригинального-документа-от-извлечения-до-результата">F-REQ-20</a></td>
+</tr>
+<tr>
+<td><a href="../technical-stories/#ts-07-когда-пользователь-успешно-загружает-файл-в-ui-должна-отображаться-запись-об-этом">TS-07</a></td>
+<td>Когда пользователь успешно загружает файл, в UI должна отображаться запись об этом</td>
+<td><code>draft</code></td>
+<td><code>MVP</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="../technical-stories/#ts-08-когда-пользователь-отменил-перевод-результат-отмены-отображается-в-ui">TS-08</a></td>
+<td>Когда пользователь отменил перевод, результат отмены отображается в UI</td>
+<td><code>draft</code></td>
+<td><code>MVP</code></td>
+<td><a href="../user/#u-req-09-пользователь-может-отменить-перевод-документа-в-любой-момент-после-его-загрузки">U-REQ-09</a></td>
+</tr>
+<tr>
+<td><a href="../technical-stories/#ts-09-когда-выполняется-перевод-пользователь-может-наблюдать-прогресс-его-выполнения">TS-09</a></td>
+<td>Когда выполняется перевод, пользователь может наблюдать прогресс его выполнения</td>
+<td><code>draft</code></td>
+<td><code>MVP</code></td>
+<td><a href="../user/#u-req-04-пользователь-должен-видеть-прогресс-выполнения-обработки-документа">U-REQ-04</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="llm-req-token">Учёт токенов LLM (REQ-TOKEN)<a class="headerlink" href="#llm-req-token" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Название</th>
+<th>Статус</th>
+<th>Область поставки</th>
+<th>Связанные записи</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../llm-usage-accounting/#req-token-01-привязка-вызовов-llm-к-этапам-перевода">REQ-TOKEN-01</a></td>
+<td>Привязка вызовов LLM к этапам перевода</td>
+<td><code>draft</code></td>
+<td><code>MVP</code></td>
+<td><a href="../user/#u-req-08-пользователь-видит-расход-токенов-по-этапам-перевода">U-REQ-08</a></td>
+</tr>
+<tr>
+<td><a href="../llm-usage-accounting/#req-token-02-получение-счётчиков-токенов">REQ-TOKEN-02</a></td>
+<td>Получение счётчиков токенов</td>
+<td><code>draft</code></td>
+<td><code>MVP</code></td>
+<td><a href="../user/#u-req-08-пользователь-видит-расход-токенов-по-этапам-перевода">U-REQ-08</a>, <a href="../llm-usage-accounting/#req-token-01-привязка-вызовов-llm-к-этапам-перевода">REQ-TOKEN-01</a></td>
+</tr>
+<tr>
+<td><a href="../llm-usage-accounting/#req-token-03-учёт-недоступных-счётчиков">REQ-TOKEN-03</a></td>
+<td>Учёт недоступных счётчиков</td>
+<td><code>draft</code></td>
+<td><code>MVP</code></td>
+<td><a href="../user/#u-req-08-пользователь-видит-расход-токенов-по-этапам-перевода">U-REQ-08</a>, <a href="../llm-usage-accounting/#req-token-02-получение-счётчиков-токенов">REQ-TOKEN-02</a></td>
+</tr>
+<tr>
+<td><a href="../llm-usage-accounting/#req-token-04-учёт-повторных-вызовов-без-дублирования">REQ-TOKEN-04</a></td>
+<td>Учёт повторных вызовов без дублирования</td>
+<td><code>draft</code></td>
+<td><code>MVP</code></td>
+<td><a href="../user/#u-req-08-пользователь-видит-расход-токенов-по-этапам-перевода">U-REQ-08</a>, <a href="../llm-usage-accounting/#req-token-01-привязка-вызовов-llm-к-этапам-перевода">REQ-TOKEN-01</a>, <a href="../llm-usage-accounting/#req-token-03-учёт-недоступных-счётчиков">REQ-TOKEN-03</a></td>
+</tr>
+<tr>
+<td><a href="../llm-usage-accounting/#req-token-05-учёт-потоковых-вызовов">REQ-TOKEN-05</a></td>
+<td>Учёт потоковых вызовов</td>
+<td><code>draft</code></td>
+<td><code>MVP</code></td>
+<td><a href="../user/#u-req-08-пользователь-видит-расход-токенов-по-этапам-перевода">U-REQ-08</a>, <a href="../llm-usage-accounting/#req-token-02-получение-счётчиков-токенов">REQ-TOKEN-02</a>, <a href="../llm-usage-accounting/#req-token-03-учёт-недоступных-счётчиков">REQ-TOKEN-03</a>, <a href="../llm-usage-accounting/#req-token-04-учёт-повторных-вызовов-без-дублирования">REQ-TOKEN-04</a></td>
+</tr>
+<tr>
+<td><a href="../llm-usage-accounting/#req-token-06-агрегация-расхода-токенов">REQ-TOKEN-06</a></td>
+<td>Агрегация расхода токенов</td>
+<td><code>draft</code></td>
+<td><code>MVP</code></td>
+<td><a href="../user/#u-req-08-пользователь-видит-расход-токенов-по-этапам-перевода">U-REQ-08</a>, <a href="../llm-usage-accounting/#req-token-01-привязка-вызовов-llm-к-этапам-перевода">REQ-TOKEN-01</a>, <a href="../llm-usage-accounting/#req-token-03-учёт-недоступных-счётчиков">REQ-TOKEN-03</a>, <a href="../llm-usage-accounting/#req-token-04-учёт-повторных-вызовов-без-дублирования">REQ-TOKEN-04</a></td>
+</tr>
+<tr>
+<td><a href="../llm-usage-accounting/#req-token-07-отображение-расхода-по-завершённым-этапам">REQ-TOKEN-07</a></td>
+<td>Отображение расхода по завершённым этапам</td>
+<td><code>draft</code></td>
+<td><code>MVP</code></td>
+<td><a href="../user/#u-req-08-пользователь-видит-расход-токенов-по-этапам-перевода">U-REQ-08</a>, <a href="../llm-usage-accounting/#req-token-06-агрегация-расхода-токенов">REQ-TOKEN-06</a></td>
+</tr>
+<tr>
+<td><a href="../llm-usage-accounting/#req-token-08-отображение-общего-расхода-за-запуск">REQ-TOKEN-08</a></td>
+<td>Отображение общего расхода за запуск</td>
+<td><code>draft</code></td>
+<td><code>MVP</code></td>
+<td><a href="../user/#u-req-08-пользователь-видит-расход-токенов-по-этапам-перевода">U-REQ-08</a>, <a href="../llm-usage-accounting/#req-token-06-агрегация-расхода-токенов">REQ-TOKEN-06</a>, <a href="../llm-usage-accounting/#req-token-07-отображение-расхода-по-завершённым-этапам">REQ-TOKEN-07</a></td>
+</tr>
+</tbody>
+</table>
+
+
+
+
+
+
+
+  
+    
+  
+  
+
+
+  <aside class="md-source-file">
+    
+      
+  <span class="md-source-file__fact">
+    <span class="md-icon" title="Последнее обновление">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
+    </span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="7 декабря 2026 г. 20:38:19 UTC">7 декабря 2026 г.</span>
+  </span>
+
+    
+    
+    
+    
+  </aside>
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  К началу
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Нижний колонтитул" >
+        
+          
+          <a href="../" class="md-footer__link md-footer__link--prev" aria-label="Назад: Обзор">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Назад
+              </span>
+              <div class="md-ellipsis">
+                Обзор
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../business/" class="md-footer__link md-footer__link--next" aria-label="Вперед: Бизнес-требования">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Вперед
+              </span>
+              <div class="md-ellipsis">
+                Бизнес-требования
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "navigation.footer", "search.suggest", "search.highlight", "content.code.copy", "toc.follow"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u0421\u043a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u043d\u043e \u0432 \u0431\u0443\u0444\u0435\u0440", "clipboard.copy": "\u041a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u0442\u044c \u0432 \u0431\u0443\u0444\u0435\u0440", "search.result.more.one": "\u0415\u0449\u0451 1 \u043d\u0430 \u044d\u0442\u043e\u0439 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0435", "search.result.more.other": "\u0415\u0449\u0451 # \u043d\u0430 \u044d\u0442\u043e\u0439 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0435", "search.result.none": "\u0421\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0439 \u043d\u0435 \u043d\u0430\u0439\u0434\u0435\u043d\u043e", "search.result.one": "\u041d\u0430\u0439\u0434\u0435\u043d\u043e 1 \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0435", "search.result.other": "\u041d\u0430\u0439\u0434\u0435\u043d\u043e \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0439: #", "search.result.placeholder": "\u041d\u0430\u0447\u043d\u0438\u0442\u0435 \u043f\u0435\u0447\u0430\u0442\u0430\u0442\u044c \u0434\u043b\u044f \u043f\u043e\u0438\u0441\u043a\u0430", "search.result.term.missing": "\u041e\u0442\u0441\u0443\u0442\u0441\u0442\u0432\u0443\u0435\u0442", "select.version": "\u0412\u044b\u0431\u0435\u0440\u0438\u0442\u0435 \u0432\u0435\u0440\u0441\u0438\u044e"}, "version": {"default": "latest", "provider": "mike"}}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
