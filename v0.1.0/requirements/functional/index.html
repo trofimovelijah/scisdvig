@@ -1,0 +1,2755 @@
+
+<!doctype html>
+<html lang="ru" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Локальный переводчик технической литературы — документация проекта">
+      
+      
+      
+        <link rel="canonical" href="https://trofimovelijah.github.io/scisdvig/v0.1.0/requirements/functional/">
+      
+      
+        <link rel="prev" href="../user/">
+      
+      
+        <link rel="next" href="../non-functional/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Функциональные - scisdvig</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="blue">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#_1" class="md-skip">
+          Перейти к содержанию
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Верхний колонтитул">
+    <a href="../.." title="scisdvig" class="md-header__button md-logo" aria-label="scisdvig" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            scisdvig
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Функциональные
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="blue"  aria-label="Переключить на тёмную тему"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Переключить на тёмную тему" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="blue"  aria-label="Переключить на светлую тему"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Переключить на светлую тему" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Поиск" placeholder="Поиск" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Поиск">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Очистить" aria-label="Очистить" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Инициализация поиска
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/trofimovelijah/scisdvig" title="Перейти к репозиторию" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    trofimovelijah/scisdvig
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Вкладки" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Главная
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../architecture/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Архитектура
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+  Требования
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../adr/" class="md-tabs__link">
+          
+  
+  
+  ADR
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../backlog/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Список работ
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Навигация" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="scisdvig" class="md-nav__button md-logo" aria-label="scisdvig" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    scisdvig
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/trofimovelijah/scisdvig" title="Перейти к репозиторию" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    trofimovelijah/scisdvig
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Главная
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Архитектура
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Требования
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Требования
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Обзор
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../registry/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Реестр
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../business/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Бизнес-требования
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../user/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Пользовательские
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Функциональные
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Функциональные
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+  
+
+<nav class="md-nav md-nav--secondary" aria-label="Содержание">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Содержание
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#f-req-00" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        F-REQ-00. Приложение должно переводить загруженный документ на выбранный язык
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#f-req-01" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        F-REQ-01. Приложение должно распознавать текстовый документ для дальнейшего перевода
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#f-req-02-pdf" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        F-REQ-02. Перевод осуществляется для документов в формате pdf
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#f-req-03" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        F-REQ-03. Перевод осуществляется для документов в текстовом формате
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#f-req-04-llm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        F-REQ-04. Перевод осуществляется с помощью LLM
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#f-req-05" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        F-REQ-05. Приложение ориентировано на перевод технической документации на русский язык
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#f-req-06-ui" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        F-REQ-06. Каждый этап выполнения перевода должен отображаться в UI
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#f-req-07" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        F-REQ-07. Перед выполнением перевода должен формироваться глоссарий документа
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#f-req-08" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        F-REQ-08. Пользователь должен иметь возможность проверить, изменить и принять сформированный глоссарий
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#f-req-09" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        F-REQ-09. Приложение должно выполнять постобработку для вычитки и улучшения стиля
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#f-req-10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        F-REQ-10. Приложение должно выполнять недеструктивную очистку представления документа от служебных элементов
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#f-req-11-llm-rot" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        F-REQ-11. LLM в ходе выполнения перевода должны функционировать по принципу RoT
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#f-req-12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        F-REQ-12. Для локального инференса должны использоваться доступные модели
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#f-req-13-pdf" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        F-REQ-13. Приложение должно извлекать и сохранять содержимое и структуру PDF до очистки и перевода
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#f-req-14" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        F-REQ-14. Приложение должно экспортировать результат с сохранением содержания и связей
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#f-req-15" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        F-REQ-15. Приложение должно разделять переводимый текст и защищённое содержимое
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#f-req-16" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        F-REQ-16. Приложение должно извлекать изображения "как есть" и возвращать их в переведённый документ
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#f-req-17" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        F-REQ-17. Приложение должно использовать отдельный глоссарий для перевода под выбранную тематику
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#f-req-18-prompt-injection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        F-REQ-18. Приложение должно локально проверять извлечённое содержимое на признаки prompt injection до очистки и перевода
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#f-req-19-prompt-injection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        F-REQ-19. Приложение должно запрашивать решение пользователя при обнаружении признаков prompt injection
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#f-req-20" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        F-REQ-20. Обеспечение учёта содержания оригинального документа от извлечения до результата
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#f-req-21" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        F-REQ-21. Приложение должно позволять повторить сбойный этап без перезапуска всего перевода
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#f-req-22" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        F-REQ-22. Качество перевода должно оцениваться на контрольном наборе отдельно от полноты учёта
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#f-req-23-ocr" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        F-REQ-23. Приложение должно ограничивать и учитывать применение OCR
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../non-functional/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Нефункциональные
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../constraints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ограничения
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../technical-stories/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Технические истории
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../llm-usage-accounting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Учёт токенов LLM
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ADR
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../adr/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Статусы и правила
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../adr/ADR-001-local-workflow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-001. Локальный workflow
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../adr/ADR-002-resume/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-002. Возобновление
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../adr/ADR-003-models/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-003. Модели
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../adr/ADR-004-task-lifecycle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-004. Жизненный цикл задач
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../adr/ADR-005-docs-site/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-005. Сайт документации
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../backlog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Список работ
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+  
+
+<nav class="md-nav md-nav--secondary" aria-label="Содержание">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Содержание
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#f-req-00" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        F-REQ-00. Приложение должно переводить загруженный документ на выбранный язык
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#f-req-01" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        F-REQ-01. Приложение должно распознавать текстовый документ для дальнейшего перевода
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#f-req-02-pdf" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        F-REQ-02. Перевод осуществляется для документов в формате pdf
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#f-req-03" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        F-REQ-03. Перевод осуществляется для документов в текстовом формате
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#f-req-04-llm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        F-REQ-04. Перевод осуществляется с помощью LLM
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#f-req-05" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        F-REQ-05. Приложение ориентировано на перевод технической документации на русский язык
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#f-req-06-ui" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        F-REQ-06. Каждый этап выполнения перевода должен отображаться в UI
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#f-req-07" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        F-REQ-07. Перед выполнением перевода должен формироваться глоссарий документа
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#f-req-08" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        F-REQ-08. Пользователь должен иметь возможность проверить, изменить и принять сформированный глоссарий
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#f-req-09" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        F-REQ-09. Приложение должно выполнять постобработку для вычитки и улучшения стиля
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#f-req-10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        F-REQ-10. Приложение должно выполнять недеструктивную очистку представления документа от служебных элементов
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#f-req-11-llm-rot" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        F-REQ-11. LLM в ходе выполнения перевода должны функционировать по принципу RoT
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#f-req-12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        F-REQ-12. Для локального инференса должны использоваться доступные модели
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#f-req-13-pdf" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        F-REQ-13. Приложение должно извлекать и сохранять содержимое и структуру PDF до очистки и перевода
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#f-req-14" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        F-REQ-14. Приложение должно экспортировать результат с сохранением содержания и связей
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#f-req-15" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        F-REQ-15. Приложение должно разделять переводимый текст и защищённое содержимое
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#f-req-16" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        F-REQ-16. Приложение должно извлекать изображения "как есть" и возвращать их в переведённый документ
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#f-req-17" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        F-REQ-17. Приложение должно использовать отдельный глоссарий для перевода под выбранную тематику
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#f-req-18-prompt-injection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        F-REQ-18. Приложение должно локально проверять извлечённое содержимое на признаки prompt injection до очистки и перевода
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#f-req-19-prompt-injection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        F-REQ-19. Приложение должно запрашивать решение пользователя при обнаружении признаков prompt injection
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#f-req-20" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        F-REQ-20. Обеспечение учёта содержания оригинального документа от извлечения до результата
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#f-req-21" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        F-REQ-21. Приложение должно позволять повторить сбойный этап без перезапуска всего перевода
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#f-req-22" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        F-REQ-22. Качество перевода должно оцениваться на контрольном наборе отдельно от полноты учёта
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#f-req-23-ocr" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        F-REQ-23. Приложение должно ограничивать и учитывать применение OCR
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="_1">Функциональные требования<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h1>
+<h2 id="f-req-00">F-REQ-00. Приложение должно переводить загруженный документ на выбранный язык<a class="headerlink" href="#f-req-00" title="Permanent link">&para;</a></h2>
+<p>Статус: <code>draft</code>
+Область поставки: <code>MVP</code>.</p>
+<h3 id="_2">Формулировка<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h3>
+<blockquote>
+<p>Приложение должно переводить загруженный документ на выбранный язык из доступного списка.</p>
+<p>Основной язык для перевода - русский.</p>
+<p>По-умолчанию в списке не выбран ни один язык.</p>
+<p>Для каждого фрагмента, выбранного для перевода, система сохраняет <code>fragment_id</code> и итог: перевод либо явную ошибку.</p>
+</blockquote>
+<h3 id="_3">Сценарии использования<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h3>
+<p>А. Выбор языка перевода
+    1. Пользователь загрузил документ
+    2. Из выпадающего списка выбран язык перевода
+    3. Активна кнопка "<strong>Начать перевод</strong>"
+    4. В ходе выполнения перевода отображается запись "<em>Идёт перевод на N-язык</em>"</p>
+<p>Б. Выбор языка оригинала документа
+  1. Пользователь загрузил документ
+  2. Из выпадающего списка выбран язык оригинала документа
+  3. Отображается запись "<em>Выбран N язык оригинала</em>"</p>
+<p>В. Проверка соответствия языка оригинала фактическому содержимому документа
+  1. Выбран язык оригинала документа
+  2. Активна кнопка "<strong>Начать перевод</strong>"
+  3. Через некоторое время после начала перевода появляется запись "<em>Язык перевода соответствует языку оригинала. Перевод нерационален</em>"
+  4. Доступен выпадающий список языков для перевода
+  5. Кнопка "<strong>Начать перевод</strong>" неактивна</p>
+<p>В. Язык не выбран в выпадающем списке
+  1. Пользователь загрузил документ
+  2. В выпадающем списке не выбран язык для перевода
+  3. Кнопка "<strong>Начать перевод</strong>" неактивна</p>
+<h3 id="_4">Критерии приёмки<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Каждый входной <code>fragment_id</code> присутствует в отчёте обработки.</li>
+<li>Для каждого <code>fragment_id</code> указан один итоговый статус.</li>
+<li>Потеря обязательного фрагмента исключает общий статус успеха.</li>
+<li>Сбой экспорта не уничтожает готовый результат перевода.</li>
+<li>Доступен выпадающий список языков для перевода</li>
+<li>В выпадающем списке не отображается по-умолчанию ни один язык</li>
+<li>В выпадающем списке присутствует русский язык на следующей позиции после позиции по-умолчанию</li>
+<li>После выбора языка становится активной кнопка "<strong>Начать перевод</strong>"</li>
+<li>После нажатия кнопки "<strong>Начать перевод</strong>" начинается процедура перевода</li>
+</ul>
+<h3 id="_5">Проверка<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Интеграционный тест с успешным и ошибочным фрагментами</li>
+<li>Отдельные проверки отсутствующего результата и ошибки экспорта.</li>
+</ol>
+<h3 id="_6">Связанные материалы<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h3>
+<h2 id="f-req-01">F-REQ-01. Приложение должно распознавать текстовый документ для дальнейшего перевода<a class="headerlink" href="#f-req-01" title="Permanent link">&para;</a></h2>
+<p>Статус: <code>draft</code>
+Область поставки: <code>MVP</code>.</p>
+<h3 id="_7">Формулировка<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h3>
+<blockquote>
+<p>Приложение должно распознавать текстовый документ для дальнейшего перевода</p>
+</blockquote>
+<h3 id="_8">Критерии приёмки<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h3>
+<ul>
+<li>По загруженному документу определяются формат и тип содержимого: цифровой, сканированный или гибридный.</li>
+<li>Выбранный способ извлечения (текстовый слой, OCR, смешанный) соответствует определённому типу и фиксируется в отчёте.</li>
+<li>Документ неподдерживаемого формата отклоняется с сообщением по <code>U-REQ-02</code>, без запуска обработки.</li>
+<li>Невозможность определить тип содержимого фиксируется явно и не подменяется молчаливым выбором.</li>
+</ul>
+<h3 id="_9">Проверка<a class="headerlink" href="#_9" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Модульные тесты определения формата и типа содержимого на контрольном наборе (цифровой, скан, гибрид).</li>
+<li>Тест отклонения неподдерживаемого формата с корректным сообщением.</li>
+</ul>
+<h3 id="_10">Связанные материалы<a class="headerlink" href="#_10" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>F-REQ-02</code> — входной формат <code>pdf</code>.</li>
+<li><code>F-REQ-13</code> — последующее извлечение содержимого и структуры выбранным способом.</li>
+<li><code>U-REQ-02</code> — сообщения о невозможности загрузки.</li>
+</ul>
+<h3 id="_11">Примечания<a class="headerlink" href="#_11" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Распознавание определяет пригодность документа и способ обработки; само извлечение содержимого выполняется по <code>F-REQ-13</code>.</li>
+</ul>
+<h2 id="f-req-02-pdf">F-REQ-02. Перевод осуществляется для документов в формате <code>pdf</code><a class="headerlink" href="#f-req-02-pdf" title="Permanent link">&para;</a></h2>
+<p>Статус: <code>draft</code>
+Область поставки: <code>MVP</code>.</p>
+<h3 id="_12">Формулировка<a class="headerlink" href="#_12" title="Permanent link">&para;</a></h3>
+<blockquote>
+<p>Перевод осуществляется для документов в формате <code>pdf</code>.</p>
+</blockquote>
+<h3 id="_13">Критерии приёмки<a class="headerlink" href="#_13" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Документ в формате <code>pdf</code> принимается и передаётся в обработку.</li>
+<li>Документ иного формата отклоняется с сообщением по <code>U-REQ-02</code> до начала обработки.</li>
+<li>Повреждённый или зашифрованный <code>pdf</code> приводит к явной ошибке загрузки, а не к молчаливому пустому результату.</li>
+</ul>
+<h3 id="_14">Проверка<a class="headerlink" href="#_14" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Тесты загрузки валидного <code>pdf</code>, файла иного формата, повреждённого и зашифрованного <code>pdf</code>.</li>
+</ul>
+<h3 id="_15">Связанные материалы<a class="headerlink" href="#_15" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>U-REQ-01</code> — загрузка через веб-интерфейс.</li>
+<li><code>U-REQ-03</code> — ограничение размера.</li>
+<li><code>F-REQ-13</code> — извлечение содержимого из <code>pdf</code>.</li>
+</ul>
+<h2 id="f-req-03">F-REQ-03. Перевод осуществляется для документов в текстовом формате<a class="headerlink" href="#f-req-03" title="Permanent link">&para;</a></h2>
+<p>Статус: <code>draft</code>
+Область поставки: <code>later</code>.</p>
+<h3 id="_16">Формулировка<a class="headerlink" href="#_16" title="Permanent link">&para;</a></h3>
+<blockquote>
+<p>Перевод осуществляется для документов в текстовом формате.</p>
+</blockquote>
+<h3 id="_17">Критерии приёмки<a class="headerlink" href="#_17" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Документы <code>txt</code>, <code>md</code> и <code>ascii</code> принимаются и передаются в обработку.</li>
+<li>Правила защищённого содержимого по <code>F-REQ-15</code> и учёта по <code>F-REQ-20</code> применяются к текстовым форматам так же, как к <code>pdf</code>.</li>
+</ul>
+<h3 id="_18">Проверка<a class="headerlink" href="#_18" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Интеграционный тест перевода документа <code>md</code> с размеченными защищёнными элементами.</li>
+</ul>
+<h3 id="_19">Связанные материалы<a class="headerlink" href="#_19" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>F-REQ-02</code> — основной формат MVP.</li>
+<li><code>F-REQ-15</code> — защищённое содержимое.</li>
+</ul>
+<h3 id="_20">Примечания<a class="headerlink" href="#_20" title="Permanent link">&para;</a></h3>
+<ul>
+<li>В рамках <code>MVP</code> не реализуется</li>
+<li>К текстовым форматам относятся <code>txt</code>, <code>md</code>, <code>ascii</code></li>
+</ul>
+<h2 id="f-req-04-llm">F-REQ-04. Перевод осуществляется с помощью LLM<a class="headerlink" href="#f-req-04-llm" title="Permanent link">&para;</a></h2>
+<p>Статус: <code>draft</code>
+Область поставки: <code>MVP</code>.</p>
+<h3 id="_21">Формулировка<a class="headerlink" href="#_21" title="Permanent link">&para;</a></h3>
+<blockquote>
+<p>Перевод осуществляется с помощью LLM. Реализация переводчика основана на базе экосистемы LangChain/LangGraph</p>
+</blockquote>
+<h3 id="_22">Критерии приёмки<a class="headerlink" href="#_22" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Все вызовы моделей выполняются только через адаптер модели; UI и обработка документов не вызывают runtime инференса напрямую.</li>
+<li>Этапы обработки оркестрируются графом LangGraph; логика перевода и обработки документов находится вне графа.</li>
+<li>Workflow проходит контрольный сценарий с адаптером-заглушкой без реальной LLM.</li>
+</ul>
+<h3 id="_23">Проверка<a class="headerlink" href="#_23" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Интеграционный тест контрольного сценария с заглушкой модели.</li>
+<li>Статическая проверка/ревью: отсутствие прямых обращений к библиотеке инференса вне адаптера.</li>
+</ul>
+<h3 id="_24">Связанные материалы<a class="headerlink" href="#_24" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>NF-REQ-02</code> — LangGraph как средство оркестрации.</li>
+<li><code>F-REQ-12</code> — модели локального инференса.</li>
+<li><code>docs/adr/ADR-001-local-workflow.md</code> — границы компонентов.</li>
+</ul>
+<h2 id="f-req-05">F-REQ-05. Приложение ориентировано на перевод технической документации на русский язык<a class="headerlink" href="#f-req-05" title="Permanent link">&para;</a></h2>
+<p>Статус: <code>draft</code>
+Область поставки: <code>MVP</code>.</p>
+<h3 id="_25">Формулировка<a class="headerlink" href="#_25" title="Permanent link">&para;</a></h3>
+<blockquote>
+<p>Приложение ориентировано на перевод технической документации на русский язык.</p>
+</blockquote>
+<h3 id="_26">Критерии приёмки<a class="headerlink" href="#_26" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Контрольный технический документ (стандарт/регламент) переводится EN→RU с применением принятого глоссария по <code>F-REQ-08</code>.</li>
+<li>Термины из принятого глоссария в переводе соответствуют зафиксированным переводам.</li>
+<li>Перевод на языки, отличные от русского, не входит в приёмку <code>MVP</code>.</li>
+</ul>
+<h3 id="_27">Проверка<a class="headerlink" href="#_27" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Интеграционный тест на контрольном техническом документе с эталонным глоссарием.</li>
+<li>Сопоставление переводов терминов с принятой версией глоссария.</li>
+</ul>
+<h3 id="_28">Связанные материалы<a class="headerlink" href="#_28" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>F-REQ-00</code> — выбор языка перевода.</li>
+<li><code>F-REQ-07</code>, <code>F-REQ-08</code> — глоссарий и его принятие.</li>
+<li><code>U-REQ-06</code> — выбор тематики перевода.</li>
+</ul>
+<h3 id="_29">Примечания<a class="headerlink" href="#_29" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Предположительно в большинстве случаев язык оригинала документа - английский.</li>
+<li>Перевод на другие языки допускается. К таковым относятся: немецкий, белорусский.</li>
+<li>Отладка перевода на другие языки, кроме русского, в рамках <code>MVP</code> не реализуется.</li>
+</ul>
+<h2 id="f-req-06-ui">F-REQ-06. Каждый этап выполнения перевода должен отображаться в UI<a class="headerlink" href="#f-req-06-ui" title="Permanent link">&para;</a></h2>
+<p>Статус: <code>draft</code>
+Область поставки: <code>MVP</code>.</p>
+<h3 id="_30">Формулировка<a class="headerlink" href="#_30" title="Permanent link">&para;</a></h3>
+<blockquote>
+<p>Каждый этап выполнения перевода должен отображаться в UI.</p>
+<p>Пользователь напрямую не пользуется <code>LangGraph</code>, однако должен представлять, что перевод осуществляется и на каком шаге находится. Статус выполнения перевода на каждом из этапов отображается в UE.</p>
+<p>Статус соответствует <code>State</code> в LangGraph, но с пояснением на русском языке. </p>
+</blockquote>
+<h3 id="_31">Критерии приёмки<a class="headerlink" href="#_31" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Каждому состоянию workflow соответствует русскоязычное пояснение, отображаемое в UI; соответствие имён состояний — по <code>NF-REQ-07</code>.</li>
+<li>При переходе workflow отображение этапа обновляется без перезагрузки страницы.</li>
+<li>Ошибка этапа отображается в UI по <code>U-REQ-05</code>, а не только в логе.</li>
+<li>Состояния ожидания решения пользователя (<code>F-REQ-08</code>, <code>F-REQ-19</code>) отображаются как отдельные этапы.</li>
+</ul>
+<h3 id="_32">Проверка<a class="headerlink" href="#_32" title="Permanent link">&para;</a></h3>
+<ul>
+<li>UI-тест смены отображаемых этапов на контрольном переводе.</li>
+<li>Тест отображения ошибки этапа и состояний ожидания решения.</li>
+</ul>
+<h3 id="_33">Связанные материалы<a class="headerlink" href="#_33" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>U-REQ-04</code> — прогресс обработки для пользователя.</li>
+<li><code>U-REQ-05</code> — сообщения об ошибках этапов.</li>
+<li><code>NF-REQ-02</code>, <code>NF-REQ-07</code> — workflow и именование состояний.</li>
+</ul>
+<h2 id="f-req-07">F-REQ-07. Перед выполнением перевода должен формироваться глоссарий документа<a class="headerlink" href="#f-req-07" title="Permanent link">&para;</a></h2>
+<p>Статус: <code>draft</code>
+Область поставки: <code>MVP</code>.</p>
+<h3 id="_34">Формулировка<a class="headerlink" href="#_34" title="Permanent link">&para;</a></h3>
+<blockquote>
+<p>Перед переводом система должна сформировать глоссарий документа в рамках отдельного этапа workflow LangGraph.</p>
+<p>Глоссарий содержит выбранные термины, требующие единообразного или неоднозначного перевода, предлагаемые переводы, доступные определения и контекст употребления.</p>
+<p>Глоссарий не является полным перечнем терминов документа.</p>
+<p>Глоссарий должен храниться в JSON, быть связан с документом и иметь идентификатор версии.</p>
+<p>Запись глоссария должна содержать термин, перевод, область применимости, происхождение, даты создания и изменения, статус, а также определение и ссылку на источник при их наличии.</p>
+<p>Определения, сформированные системой, должны отличаться по метаданным от определений, извлечённых из документа.</p>
+<p>Для одной пары «термин + область применимости» допускается одна запись; запись для раздела имеет приоритет над записью для всего документа.</p>
+<p>UI должен отображать выполнение этапа, его успешное завершение или ошибку.</p>
+<p>Сформированный глоссарий передаётся на принятие по <code>F-REQ-08</code>; при отсутствии терминов передаётся пустой глоссарий.</p>
+<p>При ошибке формирования или сохранения глоссария перевод не запускается.</p>
+</blockquote>
+<h3 id="_35">Критерии приёмки<a class="headerlink" href="#_35" title="Permanent link">&para;</a></h3>
+<ul>
+<li>До перехода к переводу workflow выполняет этап формирования глоссария и передаёт результат на принятие по <code>F-REQ-08</code>.</li>
+<li>Результат сохранён в JSON, соответствует спецификации глоссария и содержит идентификаторы документа и версии.</li>
+<li>На контрольном документе в глоссарии присутствуют все заранее размеченные обязательные термины; ссылки на источники соответствуют документу.</li>
+<li>Проверка отклоняет дубликаты пары «термин + область применимости», а выбор перевода учитывает приоритет записи раздела.</li>
+<li>UI отображает фактическое состояние этапа; при ошибке перевод не запускается.</li>
+<li>Отсутствие выявленных терминов приводит к формированию допустимого пустого глоссария, а не к ошибке.</li>
+</ul>
+<h3 id="_36">Проверка<a class="headerlink" href="#_36" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Модульные тесты структуры JSON, обязательных полей, дубликатов и приоритета записей.</li>
+<li>Интеграционный тест формирования глоссария на документе с эталонной разметкой.</li>
+<li>Тесты workflow для успешного выполнения, пустого результата, ошибок формирования и сохранения.</li>
+<li>UI-тест отображения состояний этапа.</li>
+</ul>
+<h3 id="_37">Связанные материалы<a class="headerlink" href="#_37" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>F-REQ-08</code> — проверка, редактирование и принятие глоссария.</li>
+<li>Спецификация глоссария — требуется описать JSON-схему, статусы, происхождение сведений и правила сопоставления терминов.</li>
+<li>Схема workflow LangGraph — требуется добавить ссылку на соответствующий документ.</li>
+<li>Контрольные документы с эталонной разметкой терминов — требуется подготовить.</li>
+</ul>
+<h3 id="_38">Примечания<a class="headerlink" href="#_38" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Глоссарий является детерминированным хранилищем соответствий, а не векторным хранилищем.</li>
+<li>Способ извлечения терминов, модель и runtime этим требованием не определяются.</li>
+<li>Применение принятого глоссария и проверка соблюдения терминологии должны быть описаны в требовании к переводу.</li>
+</ul>
+<h2 id="f-req-08">F-REQ-08. Пользователь должен иметь возможность проверить, изменить и принять сформированный глоссарий<a class="headerlink" href="#f-req-08" title="Permanent link">&para;</a></h2>
+<p>Статус: <code>draft</code>
+Область поставки: <code>MVP</code>.</p>
+<h3 id="_39">Формулировка<a class="headerlink" href="#_39" title="Permanent link">&para;</a></h3>
+<blockquote>
+<p>После формирования глоссария workflow LangGraph должен перейти в состояние ожидания решения пользователя.</p>
+<p>Пользователь может принять глоссарий, перейти к редактированию или отменить перевод.</p>
+<p>Если в течение 300 секунд с момента начала ожидания пользователь не выбрал действие, система автоматически принимает текущую версию и продолжает перевод.</p>
+<p>UI должен показывать глоссарий, доступные действия, предупреждение об автоматическом продолжении и оставшееся время; отсчёт определяется состоянием workflow, а не таймером страницы.</p>
+<p>Переход к редактированию отключает автоматическое продолжение.</p>
+<p>Пользователь может добавлять и удалять записи, изменять термины, переводы, определения и области применимости; система должна сохранять происхождение сведений и отмечать пользовательские изменения.</p>
+<p>Сохраняемая редакция должна соответствовать спецификации глоссария, не содержать пустых терминов и переводов, недопустимых областей применимости и дубликатов.</p>
+<p>В режиме редактирования запуск перевода доступен только после успешного сохранения текущей редакции; последующее изменение снова блокирует запуск.</p>
+<p>Сохранение само по себе не запускает перевод.</p>
+<p>Перед переводом система должна зафиксировать принятую версию, перевести её записи в статус <code>approved</code> и сохранить время и основание принятия: <code>user</code> или <code>timeout</code>.</p>
+<p>Перевод должен использовать зафиксированную версию глоссария.</p>
+<p>Отмена до начала перевода исключает его последующий запуск; ошибка сохранения или принятия блокирует запуск и отображается в UI.</p>
+<p>Конкурирующие и повторные события не должны приводить к нескольким переходам из одного состояния или повторному запуску перевода.</p>
+</blockquote>
+<h3 id="_40">Сценарии использования<a class="headerlink" href="#_40" title="Permanent link">&para;</a></h3>
+<p>А. Глоссарий принят без изменений.
+  1. Глоссарий сформирован, workflow ожидает решения пользователя.
+  2. Пользователь нажимает «<strong>Принять глоссарий</strong>».
+  3. Система фиксирует текущую версию с основанием <code>user</code>.
+  4. Начинается перевод с использованием принятой версии.</p>
+<p>Б. Глоссарий принят автоматически.
+  1. Выполнен шаг 1 сценария А.
+  2. В течение <code>300</code> секунд пользователь не выбирает действие.
+  3. Система фиксирует текущую версию с основанием <code>timeout</code>.
+  4. Начинается перевод, UI отображает автоматическое продолжение.</p>
+<p>В. Глоссарий изменён и принят.
+  1. Выполнен шаг 1 сценария А.
+  2. Пользователь нажимает «<strong>Редактировать глоссарий</strong>», автоматическое продолжение отключается.
+  3. Пользователь изменяет записи; кнопка «<strong>Запустить перевод</strong>» неактивна.
+  4. Пользователь нажимает «<strong>Сохранить изменения</strong>».
+  5. Система проверяет и сохраняет редакцию; кнопка «<strong>Запустить перевод</strong>» становится активной.
+  6. Пользователь нажимает «<strong>Запустить перевод</strong>».
+  7. Система фиксирует сохранённую версию с основанием <code>user</code> и начинает перевод.</p>
+<p>Г. Изменения не сохранены.
+  1. Выполнены шаги 1–4 сценария В.
+  2. Проверка записей или сохранение завершается ошибкой.
+  3. UI отображает причину ошибки; кнопка «<strong>Запустить перевод</strong>» остаётся неактивной.
+  4. Пользователь исправляет записи или повторяет сохранение при ошибке хранения.
+  5. При успешном сохранении сценарий В продолжается с шага 6.</p>
+<p>Д. Глоссарий повторно изменён после сохранения.
+  1. Выполнены шаги 1–5 сценария В.
+  2. Пользователь изменяет запись.
+  3. Кнопка «<strong>Запустить перевод</strong>» становится неактивной.
+  4. Сценарий В продолжается с шага 4.</p>
+<p>Е. Перевод отменён.
+  1. Workflow находится в состоянии ожидания решения или редактирования глоссария.
+  2. Пользователь нажимает кнопку «<strong>Отменить перевод</strong>».
+  3. Workflow переходит в состояние отмены; автоматическое продолжение отключается.
+  4. UI отображает отмену; перевод не запускается.</p>
+<h3 id="_41">Критерии приёмки<a class="headerlink" href="#_41" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Сценарии <code>А–В</code> приводят к одному запуску перевода с соответствующей принятой версией и основанием принятия.</li>
+<li>Автоматический переход не выполняется до истечения <code>300</code> секунд и инициируется при достижении срока, если workflow продолжает ожидать решения.</li>
+<li>После входа в редактирование истечение первоначального тайм-аута не запускает перевод.</li>
+<li>Добавление, изменение и удаление записей доступны; недопустимая редакция не сохраняется.</li>
+<li>В сценариях <code>Г</code> и <code>Д</code> запуск заблокирован до успешного сохранения текущей редакции; сохранение не запускает перевод.</li>
+<li>При отмене или ошибке фиксации принятой версии перевод не запускается; UI отображает результат или ошибку.</li>
+<li>При конкурирующих и повторных событиях успешно выполняется не более одного перехода из текущего состояния.</li>
+<li>Правила принятия и редактирования одинаково применяются к пустому и непустому глоссарию.</li>
+</ul>
+<h3 id="_42">Проверка<a class="headerlink" href="#_42" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Модульные тесты валидации записей, фиксации версии и доступности запуска.</li>
+<li>Тесты workflow с управляемым временем для тайм-аута, редактирования и отмены.</li>
+<li>Интеграционные тесты сценариев <code>А–Е</code>, ошибок фиксации версии, конкурирующих и повторных событий.</li>
+<li>UI-тесты действий пользователя, таймера, блокировки запуска и сообщений об ошибках.</li>
+<li>Проверка передачи в перевод именно принятой версии глоссария.</li>
+</ul>
+<h3 id="_43">Связанные материалы<a class="headerlink" href="#_43" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>F-REQ-07</code> — формирование глоссария.</li>
+<li>Спецификация глоссария — требуется добавить ссылку после создания.</li>
+<li>Схема workflow LangGraph — требуется добавить ссылку на соответствующий документ.</li>
+<li>Требование к переводу документа — требуется указать идентификатор.</li>
+</ul>
+<h3 id="_44">Примечания<a class="headerlink" href="#_44" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Принятие по тайм-ауту не означает ручную проверку пользователем.</li>
+<li>Длительность редактирования этим требованием не ограничивается.</li>
+<li>Изменение глоссария после начала перевода, отмена выполняющегося перевода и восстановление после перезапуска приложения находятся вне границ требования.</li>
+</ul>
+<h2 id="f-req-09">F-REQ-09. Приложение должно выполнять постобработку для вычитки и улучшения стиля<a class="headerlink" href="#f-req-09" title="Permanent link">&para;</a></h2>
+<p>Статус: <code>draft</code>
+Область поставки: <code>MVP</code>.</p>
+<h3 id="_45">Формулировка<a class="headerlink" href="#_45" title="Permanent link">&para;</a></h3>
+<blockquote>
+<p>Приложение должно выполнять постобработку для вычитки и улучшения стиля. Постобработка выполняется "лёгкой" LLM.</p>
+<p>Вычитка и улучшение стиля не должно затрачивать токенов более, чем было потрачено на основной перевод документа.</p>
+</blockquote>
+<h3 id="_46">Критерии приёмки<a class="headerlink" href="#_46" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Постобработка выполняется отдельным этапом workflow после перевода и до сборки результата; состояние этапа отображается по <code>F-REQ-06</code>.</li>
+<li>Постобработка не изменяет защищённое содержимое по <code>F-REQ-15</code>; нарушение выявляется контролем по <code>F-REQ-20</code>.</li>
+<li>Расход токенов постобработки не превышает расход основного перевода; расход фиксируется по <code>U-REQ-08</code>.</li>
+<li>Постобработка выполняется локальной «лёгкой» моделью из реестра по <code>F-REQ-12</code>.</li>
+</ul>
+<h3 id="_47">Проверка<a class="headerlink" href="#_47" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Интеграционный тест этапа с контролем сохранности защищённых элементов.</li>
+<li>Сравнение учтённого расхода токенов постобработки и основного перевода на контрольном документе.</li>
+</ul>
+<h3 id="_48">Связанные материалы<a class="headerlink" href="#_48" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>F-REQ-11</code> — загрузка и выгрузка моделей между этапами.</li>
+<li><code>F-REQ-12</code> — выбор «лёгкой» модели.</li>
+<li><code>F-REQ-15</code>, <code>F-REQ-20</code> — защищённое содержимое и контроль изменений.</li>
+<li><code>docs/requirements/llm-usage-accounting.md</code> — учёт расхода токенов.</li>
+</ul>
+<h2 id="f-req-10">F-REQ-10. Приложение должно выполнять недеструктивную очистку представления документа от служебных элементов<a class="headerlink" href="#f-req-10" title="Permanent link">&para;</a></h2>
+<p>Статус: <code>draft</code>
+Область поставки: <code>MVP</code>.</p>
+<h3 id="_49">Формулировка<a class="headerlink" href="#_49" title="Permanent link">&para;</a></h3>
+<blockquote>
+<p>После проверки по <code>F-REQ-18</code> и, при необходимости, подтверждения по <code>F-REQ-19</code> приложение должно сформировать представление документа для перевода, исключив из него подтверждённые служебные элементы.</p>
+<p>Очистка не должна изменять исходный PDF или уничтожать сохранённое представление, полученное при извлечении по <code>F-REQ-13</code>.</p>
+<p>Расположение блока в верхней или нижней области страницы, а также повторяемость текста сами по себе не являются достаточным основанием для исключения.</p>
+<p>Допускается исключать служебную нумерацию страниц и повторяющиеся навигационные колонтитулы, если исключение не приводит к потере содержательных сведений и связей документа.</p>
+<p>Сноски, пояснения, примечания, предупреждения и другие содержательные блоки должны сохраняться независимо от их расположения.</p>
+<p>Если один блок содержит служебную и содержательную части, исключается только выделенная служебная часть. Если разделить их не удалось, блок сохраняется целиком.</p>
+<p>Блоки неопределённого назначения сохраняются и отмечаются как требующие внимания.</p>
+<p>Для каждого исключения фиксируются идентификатор исходного блока, исключённая часть, причина и правило, на основании которого принято решение.</p>
+<p>Результат очистки проверяется на полноту учёта по <code>F-REQ-20</code> до формирования глоссария.</p>
+<p>Обнаружение признаков <code>prompt injection</code> не является основанием для исключения содержимого при очистке.</p>
+</blockquote>
+<h3 id="_50">Критерии приёмки<a class="headerlink" href="#_50" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Исходный PDF и сохранённое представление до очистки не изменяются.</li>
+<li>На контрольном наборе не исключены ни один обязательный содержательный блок и ни одна обязательная связь.</li>
+<li>Каждый исключённый элемент имеет запись с идентификатором источника, причиной и применённым правилом.</li>
+<li>Для повторяющегося навигационного текста, исключённого как дубликат, указано сохраняемое представление соответствующих сведений.</li>
+<li>Пояснения и сноски в нижней области страницы сохраняются.</li>
+<li>При невозможности отделить служебную часть от содержательной весь блок сохраняется.</li>
+<li>Неопределённые блоки не исключаются автоматически и отражаются в отчёте обработки.</li>
+<li>Необъяснённая потеря блока или связи блокирует переход к формированию глоссария.</li>
+</ul>
+<h3 id="_51">Проверка<a class="headerlink" href="#_51" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Модульные тесты правил исключения и регистрации решений.</li>
+<li>Тесты блоков смешанного и неопределённого назначения.</li>
+<li>Интеграционный тест на размеченном документе с колонтитулами, сносками и пояснениями в нижней области страницы.</li>
+<li>Сравнение сохранённого представления до очистки и результата очистки с учётом зарегистрированных исключений.</li>
+<li>Тест блокировки workflow при намеренном удалении блока без записи об исключении.</li>
+</ul>
+<h3 id="_52">Связанные материалы<a class="headerlink" href="#_52" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>F-REQ-13</code> — извлечение содержимого и структуры.</li>
+<li><code>F-REQ-15</code> — обработка переводимого и защищённого содержимого.</li>
+<li><code>F-REQ-18</code> — проверка признаков prompt injection.</li>
+<li><code>F-REQ-19</code> — решение пользователя после предупреждения.</li>
+<li><code>F-REQ-20</code> — сквозной учёт содержания.</li>
+<li><code>docs/architecture.md</code> — порядок этапов и границы компонентов.</li>
+</ul>
+<h3 id="_53">Примечания<a class="headerlink" href="#_53" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Очистка изменяет рабочее представление для перевода, а не оригинальный документ.</li>
+<li>Выбор утилит, моделей и алгоритмов классификации данным требованием не определяется.</li>
+</ul>
+<h2 id="f-req-11-llm-rot">F-REQ-11. LLM в ходе выполнения перевода должны функционировать по принципу <code>RoT</code><a class="headerlink" href="#f-req-11-llm-rot" title="Permanent link">&para;</a></h2>
+<p>Статус: <code>draft</code>
+Область поставки: <code>later</code>.</p>
+<h3 id="_54">Формулировка<a class="headerlink" href="#_54" title="Permanent link">&para;</a></h3>
+<blockquote>
+<p>В ходе перевода должен осуществляться запуск вызываемых LLM и приостановка простаиваемых</p>
+<p>Для эффективного расходования ресурсов <code>RoT</code> -- "поднять по запросу, выгрузить старый"</p>
+</blockquote>
+<h3 id="_55">Критерии приёмки<a class="headerlink" href="#_55" title="Permanent link">&para;</a></h3>
+<ul>
+<li>В каждый момент времени в памяти загружена только модель текущего этапа; простаивающая модель выгружается.</li>
+<li>После завершения этапа формирования глоссария модель освобождает память под модель перевода (<code>TS-01</code>).</li>
+<li>Загрузка и выгрузка модели отображаются в UI по <code>NF-REQ-06</code> и не блокируют обработку ошибок.</li>
+<li>Повторное обращение к уже загруженной модели не вызывает повторную загрузку.</li>
+</ul>
+<h3 id="_56">Проверка<a class="headerlink" href="#_56" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Интеграционный тест последовательности этапов с замером резидентной памяти процесса.</li>
+<li>Тест идемпотентности повторного выбора модели (<code>TS-05</code>).</li>
+</ul>
+<h3 id="_57">Связанные материалы<a class="headerlink" href="#_57" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>NF-REQ-04</code> — ограничения рабочей станции.</li>
+<li><code>NF-REQ-06</code> — отображение переключения моделей.</li>
+<li><code>TS-01</code>, <code>TS-04</code>, <code>TS-05</code> — выгрузка после глоссария, фоновая загрузка, готовность модели.</li>
+</ul>
+<h3 id="_58">Примечания<a class="headerlink" href="#_58" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Конкретный механизм выгрузки определяется runtime и фиксируется в архитектурном решении.</li>
+</ul>
+<h2 id="f-req-12">F-REQ-12. Для локального инференса должны использоваться доступные модели<a class="headerlink" href="#f-req-12" title="Permanent link">&para;</a></h2>
+<p>Статус: <code>draft</code>
+Область поставки: <code>later</code>.</p>
+<h3 id="_59">Формулировка<a class="headerlink" href="#_59" title="Permanent link">&para;</a></h3>
+<blockquote>
+<p>Для локального инференса должны использоваться доступные LLM.</p>
+<p>Запуск моделей осуществляется локально и под доступной лицензией для некоммерческого использования.</p>
+<p>Реестр моделей-кандидатов с назначением по этапам ведётся в <code>docs/architecture.md</code>.
+Выбор и замена моделей фиксируются архитектурным решением <code>ADR-003</code>.</p>
+</blockquote>
+<h3 id="_60">Критерии приёмки<a class="headerlink" href="#_60" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Для инференса используется модель из реестра <code>docs/architecture.md</code>; модель вне реестра не подключается.</li>
+<li>Лицензия каждой используемой модели допускает локальный инференс и зафиксирована по <code>NF-REQ-05</code>.</li>
+<li>Замена модели ограничивается изменением адаптера и конфигурации и не требует правок workflow, перевода и UI.</li>
+<li>Для каждого этапа, использующего LLM (перевод, глоссарий, постобработка, предпросмотр), назначенная модель указана в реестре.</li>
+</ul>
+<h3 id="_61">Проверка<a class="headerlink" href="#_61" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Ревью реестра моделей на полноту назначений и лицензий.</li>
+<li>Интеграционный тест замены модели через конфигурацию и адаптер без изменения остального кода.</li>
+</ul>
+<h3 id="_62">Связанные материалы<a class="headerlink" href="#_62" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>docs/architecture.md</code> — реестр моделей-кандидатов.</li>
+<li><code>adr/ADR-003-models.md</code> — выбор моделей локального инференса (создаётся, статус <code>proposed</code>).</li>
+<li><code>NF-REQ-01</code>, <code>NF-REQ-04</code>, <code>NF-REQ-05</code> — способ запуска, рабочая станция, лицензии.</li>
+<li><code>docs/adr/ADR-001-local-workflow.md</code> — заменяемость runtime через адаптер.</li>
+</ul>
+<h3 id="_63">Примечания<a class="headerlink" href="#_63" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Перечень моделей-кандидатов ведётся в архитектурном документе, а не в требовании.</li>
+</ul>
+<h2 id="f-req-13-pdf">F-REQ-13. Приложение должно извлекать и сохранять содержимое и структуру PDF до очистки и перевода<a class="headerlink" href="#f-req-13-pdf" title="Permanent link">&para;</a></h2>
+<p>Статус: <code>draft</code>
+Область поставки: <code>MVP</code>.</p>
+<h3 id="_64">Формулировка<a class="headerlink" href="#_64" title="Permanent link">&para;</a></h3>
+<blockquote>
+<p>Приложение должно сохранять исходный PDF и извлекать его содержимое и доступную структуру без применения правил очистки по <code>F-REQ-10</code>.</p>
+<p>Способ извлечения определяется особенностями документа и его страниц: наличием доступного текста, сканированных областей и смешанного содержимого. При необходимости применяются OCR и анализ расположения элементов.</p>
+<p>Извлечение должно обеспечивать получение содержимого для проверки по <code>F-REQ-18</code> и структурированного представления для последующей обработки.</p>
+<p>Сохранённое представление должно включать извлечённые текстовые блоки, ресурсы, сведения об их происхождении, порядок чтения и выявленные связи.</p>
+<p>Для каждого элемента назначается идентификатор; сохраняются идентификатор документа, тип источника, исходное содержимое или ссылка на ресурс, страница и координаты, если они определены.</p>
+<p>Необходимо различать основной текст, заголовки, служебные колонтитулы, сноски, пояснения, примечания, предупреждения, ссылки и защищённое содержимое по <code>F-REQ-15</code>.</p>
+<p>Должны сохраняться выявленные связи между маркером сноски и её текстом, ссылкой и её целью, а также между ресурсом и местом его включения в документ.</p>
+<p>Невозможность определить тип блока, порядок чтения или цель связи должна фиксироваться явно. Неопределённость не разрешает удалять соответствующее содержимое.</p>
+<p>Текст аннотаций, полей форм, скрытых слоёв и метаданных сохраняется с указанием типа источника для проверки по <code>F-REQ-18</code>. Извлечение для проверки не означает обязательного включения этих сведений в перевод.</p>
+<p>Ошибки и выявленная неполнота извлечения отражаются в отчёте. Неполное извлечение обязательного содержимого не должно получать статус полного успеха.</p>
+</blockquote>
+<h3 id="_65">Критерии приёмки<a class="headerlink" href="#_65" title="Permanent link">&para;</a></h3>
+<ul>
+<li>До очистки сохранены исходный PDF и представление извлечённого содержимого.</li>
+<li>Каждый извлечённый элемент имеет уникальный в пределах документа идентификатор и сведения о происхождении.</li>
+<li>На контрольном наборе извлечены все заранее размеченные обязательные блоки и ресурсы.</li>
+<li>Для всех заранее размеченных обязательных сносок и ссылок сохранены соответствующие связи.</li>
+<li>Блоки в верхней и нижней областях страниц не отбрасываются при извлечении.</li>
+<li>Для неопределённых типов и неразрешённых связей сохранены исходное содержимое и диагностическая запись.</li>
+<li>Ошибка OCR, чтения страницы или извлечения обязательного источника не подменяется пустым успешным результатом.</li>
+<li>Цифровые, сканированные и гибридные документы проверяются отдельными тестовыми примерами.</li>
+</ul>
+<h3 id="_66">Проверка<a class="headerlink" href="#_66" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Интеграционные тесты извлечения на версионируемом наборе PDF с эталонной разметкой.</li>
+<li>Проверка идентификаторов, происхождения, порядка чтения и связей.</li>
+<li>Тесты сносок, переходящих между страницами, повторяющихся маркеров и ссылок на разные типы объектов.</li>
+<li>Тесты ошибок OCR, недоступных страниц, неопределённого порядка чтения и неразрешённых связей.</li>
+<li>Отдельное сопоставление извлечённого содержимого с размеченным оригиналом для выявления потерь на этапе извлечения.</li>
+</ul>
+<h3 id="_67">Связанные материалы<a class="headerlink" href="#_67" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>F-REQ-10</code> — недеструктивная очистка.</li>
+<li><code>F-REQ-15</code> — защищённое содержимое.</li>
+<li><code>F-REQ-16</code> — обработка изображений.</li>
+<li><code>F-REQ-18</code> — охват проверки признаков <code>prompt injection</code>.</li>
+<li><code>F-REQ-20</code> — сквозной учёт содержания.</li>
+<li><code>F-REQ-23</code> — рамки и пороги OCR.</li>
+<li><code>docs/architecture.md</code> — размещение операций извлечения, OCR и анализа структуры.</li>
+</ul>
+<h3 id="_68">Примечания<a class="headerlink" href="#_68" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Извлечение текста, OCR, определение структуры и восстановление исходной вёрстки являются разными операциями.</li>
+<li>Извлечение не требует точного воспроизведения исходной вёрстки.</li>
+<li>Ограничения <code>F-REQ-16</code> на распознавание содержимого самостоятельных изображений сохраняются; OCR сканированной страницы применяется для извлечения текста документа.</li>
+<li>Состав обязательных элементов определяется согласованным охватом обработки, а не только тем, что удалось извлечь.</li>
+<li>Допустимые ошибки OCR и порядка чтения, а также методика их измерения - решается после реализации <code>MVP</code>.</li>
+</ul>
+<p>Открытые вопросы:
+1. Состав контрольного набора и перечень обязательных структурных элементов для <code>MVP</code>.
+2. Рамки порогов закрываются по <code>F-REQ-23</code>, а численные значения — после замеров.</p>
+<h2 id="f-req-14">F-REQ-14. Приложение должно экспортировать результат с сохранением содержания и связей<a class="headerlink" href="#f-req-14" title="Permanent link">&para;</a></h2>
+<p>Статус: <code>draft</code>
+Область поставки: <code>MVP</code>.</p>
+<h3 id="_69">Формулировка<a class="headerlink" href="#_69" title="Permanent link">&para;</a></h3>
+<blockquote>
+<p>Приложение должно предоставлять экспорт результата в <code>PDF</code>, <code>Markdown</code> и <code>LaTeX</code>. Формат по умолчанию — <code>PDF</code>.</p>
+<p>Экспорт выполняется по явному действию пользователя после завершения обработки и проверки результата.</p>
+<p>Экспортируемый документ должен включать переводимые блоки, сохранённое без перевода содержимое и ресурсы, предусмотренные результатом обработки.</p>
+<p>Тексты сносок, пояснений, примечаний и предупреждений должны включаться в результат вместе со связями с соответствующими местами документа.</p>
+<p>Допускается изменение расположения сносок и примечаний, включая перенос в конец раздела или документа, если сохранены их идентифицируемость, порядок и связи с маркерами.</p>
+<p>Адреса внешних ссылок должны сохраняться. Внутренние ссылки должны указывать на соответствующие объекты результата, а не на утратившие актуальность страницы оригинала.</p>
+<p>Если внутреннюю ссылку невозможно восстановить, её исходное обозначение сохраняется, а проблема явно отмечается в документе и отчёте. Такая ссылка не считается успешно восстановленной.</p>
+<p>При экспорте выполняется проверка полноты содержания и связей по <code>F-REQ-20</code>. Файл с обнаруженными необъяснёнными потерями не должен выдаваться как успешно проверенный результат.</p>
+<p>Ошибка экспорта не должна уничтожать результат обработки или препятствовать повторной попытке и выбору другого формата.</p>
+<p>При наличии ошибок обработки допускается отдельное действие экспорта неполного результата. Перед экспортом пользователь должен видеть предупреждение, а файл должен содержать отметку о неполноте и перечень известных проблем.</p>
+</blockquote>
+<h3 id="_70">Критерии приёмки<a class="headerlink" href="#_70" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Контрольный результат экспортируется во все три формата: <code>PDF</code>, <code>Markdown</code> и <code>LaTeX</code>.</li>
+<li>Каждый обязательный элемент результата присутствует в экспортированном документе либо имеет явную отметку об ошибке при экспорте неполного результата.</li>
+<li>Сноски и примечания однозначно сопоставляются с их маркерами.</li>
+<li>Внешние адреса совпадают с адресами в подготовленном результате.</li>
+<li>Восстановленные внутренние ссылки ведут к требуемым объектам.</li>
+<li>Неразрешённые ссылки не подменяются ссылками на неверные объекты.</li>
+<li>Защищённые элементы восстановлены без изменения их значений; допускается только экранирование, необходимое для формата экспорта.</li>
+<li>Неполный результат нельзя экспортировать под видом полного.</li>
+<li>После ошибки экспорта доступна повторная попытка без повторного перевода.</li>
+</ul>
+<h3 id="_71">Проверка<a class="headerlink" href="#_71" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Интеграционные тесты экспорта каждого формата.</li>
+<li>Сопоставление экспортированного документа с реестром элементов и связей.</li>
+<li>Тесты переноса сносок, внутренних ссылок, внешних адресов и защищённых элементов.</li>
+<li>Проверка открытия <code>PDF</code> и сборки экспортированного <code>LaTeX</code>.</li>
+<li>Тесты ошибки экспорта, повторной попытки и экспорта неполного результата.</li>
+<li>Визуальная проверка контрольных документов по чек-листу отображения структуры и примечаний.</li>
+</ul>
+<h3 id="_72">Связанные материалы<a class="headerlink" href="#_72" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>F-REQ-00</code> — результаты обработки переводимых фрагментов.</li>
+<li><code>F-REQ-10</code> — исключённые служебные элементы.</li>
+<li><code>F-REQ-13</code> — структура и исходные связи.</li>
+<li><code>F-REQ-15</code> — восстановление защищённого содержимого.</li>
+<li><code>F-REQ-16</code> — возвращение изображений в документ.</li>
+<li><code>F-REQ-20</code> — проверка полноты.</li>
+</ul>
+<h3 id="_73">Примечания<a class="headerlink" href="#_73" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Точное воспроизведение исходной пагинации, шрифтов и расположения элементов этим требованием не устанавливается.</li>
+<li>Отчёт проверки должен различать полноту содержания и корректность отображения: наличие блока в файле само по себе не подтверждает его видимость и читаемость.</li>
+</ul>
+<h2 id="f-req-15">F-REQ-15. Приложение должно разделять переводимый текст и защищённое содержимое<a class="headerlink" href="#f-req-15" title="Permanent link">&para;</a></h2>
+<p>Статус: <code>draft</code>
+Область поставки: <code>MVP</code>.</p>
+<h3 id="_74">Формулировка<a class="headerlink" href="#_74" title="Permanent link">&para;</a></h3>
+<blockquote>
+<p>До формирования глоссария и перевода приложение должно выделять содержимое, подлежащее переводу, и содержимое, которое необходимо сохранить без перевода.</p>
+<p>Защищённые элементы должны иметь идентификаторы и признак запрета перевода, например внутреннюю метку <code>no_translate</code>, независимо от используемой библиотеки обработки документов.</p>
+<p>При передаче текста модели защищённые элементы могут заменяться плейсхолдерами. Система должна сохранять соответствие между плейсхолдером и исходным элементом и восстанавливать элементы при сборке результата.</p>
+<p>Поясняющий текст сносок, примечаний, предупреждений, советов и других содержательных блоков должен переводиться независимо от расположения блока.</p>
+<p>Внутри переводимых блоков адреса, технические идентификаторы, код и другие защищённые элементы сохраняются без перевода.</p>
+<p>Маркеры сносок и идентификаторы целей ссылок не переводятся; их соответствия должны сохраняться при переводе и сборке.</p>
+<p>В ссылке переводится человекочитаемая подпись, если она не является защищённым идентификатором; адрес или идентификатор цели сохраняется либо преобразуется при экспорте с сохранением цели.</p>
+<p>Моноширинное оформление само по себе не является основанием для запрета перевода.</p>
+<p>В рамках MVP таблицы, формулы и диаграммы сохраняются без перевода как защищённые объекты. Внешние по отношению к этим объектам подписи и пояснения переводятся.</p>
+<p>Отсутствие, дублирование, изменение защищённого элемента или нарушение его связи должно выявляться проверкой по <code>F-REQ-20</code>.</p>
+</blockquote>
+<p>Содержимое, сохраняемое без перевода:
+- Inline-код, блоки кода, CLI-команды и вывод терминала.
+- JSON/XML/YAML-сниппеты, регулярные выражения, BNF/EBNF.
+- Имена переменных, функций, классов и другие программные идентификаторы.
+- API-эндпоинты, URL, URI, пути к файлам и директориям.
+- Плейсхолдеры, синтаксические теги и атрибуты.
+- Числовые значения, специальные числовые записи и обозначения единиц измерения в составе защищённых выражений.
+- Маркеры сносок и технические идентификаторы ссылок.
+- Таблицы, формулы и диаграммы в пределах ограничений MVP.</p>
+<h3 id="_75">Критерии приёмки<a class="headerlink" href="#_75" title="Permanent link">&para;</a></h3>
+<ul>
+<li>На контрольном наборе переведён весь размеченный обязательный поясняющий текст сносок, примечаний и предупреждений.</li>
+<li>Все размеченные защищённые элементы восстановлены без изменения значений.</li>
+<li>Для каждого плейсхолдера существует ровно одно ожидаемое восстановление в соответствующем месте результата.</li>
+<li>Повторяющиеся значения защищённых элементов не приводят к смешению их местоположения и связей.</li>
+<li>Ссылки, содержащие переводимую подпись и защищённый адрес, обработаны раздельно.</li>
+<li>Защищённые элементы проверяются после перевода, постобработки и сборки.</li>
+<li>Нарушение восстановления исключает статус полного успеха.</li>
+<li>Таблицы, формулы и диаграммы не теряются при сохранении без перевода.</li>
+</ul>
+<h3 id="_76">Проверка<a class="headerlink" href="#_76" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Модульные тесты выделения, замены и восстановления защищённых элементов.</li>
+<li>Тесты одинаковых значений в разных местах документа.</li>
+<li>Интеграционные тесты сносок и предупреждений с кодом, URL и техническими идентификаторами.</li>
+<li>Тесты намеренного удаления, изменения и дублирования плейсхолдеров моделью.</li>
+<li>Проверка сохранности защищённых объектов после постобработки и экспорта.</li>
+</ul>
+<h3 id="_77">Связанные материалы<a class="headerlink" href="#_77" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>F-REQ-10</code> — сохранение содержательных блоков при очистке.</li>
+<li><code>F-REQ-13</code> — извлечение блоков и связей.</li>
+<li><code>F-REQ-14</code> — экспорт и преобразование ссылок.</li>
+<li><code>F-REQ-16</code> — изображения.</li>
+<li><code>F-REQ-20</code> — учёт элементов и контроль потерь.</li>
+</ul>
+<h3 id="_78">Примечания<a class="headerlink" href="#_78" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>no_translate</code> обозначает внутреннюю семантику защиты, а не обязательное наличие одноимённого тега в <code>Docling</code>.</li>
+<li>В рамках MVP содержимое блоков кода, включая комментарии внутри кода, сохраняется без перевода.</li>
+<li>Перевод содержимого таблиц и диаграмм потребует отдельного расширения требований.</li>
+</ul>
+<h2 id="f-req-16">F-REQ-16. Приложение должно извлекать изображения "как есть" и возвращать их в переведённый документ<a class="headerlink" href="#f-req-16" title="Permanent link">&para;</a></h2>
+<p>Статус: <code>draft</code>
+Область поставки: <code>MVP</code>.</p>
+<h3 id="_79">Формулировка<a class="headerlink" href="#_79" title="Permanent link">&para;</a></h3>
+<blockquote>
+<p>Приложение должно извлекать изображения "<strong>как есть</strong>" и возвращать их в переведённый документ по завершению основного перевода текста.</p>
+<p>Изображения не должны отдельно распознаваться для последующего перевода, а их содержимое не должно переводиться.</p>
+<p>Порядок извлечения изображений из оригинального документа представлен в <code>Схеме работы с изображениями</code></p>
+</blockquote>
+<p>Схема работы с изображениями:
+  - парсинг
+  - защита от перевода - пометка тегом <code>no_translate</code>
+  - хранение связи в <code>State</code> LangGraph
+  - сборка в <code>md</code>/<code>LaTeX</code>/<code>pdf</code></p>
+<h3 id="_80">Критерии приёмки<a class="headerlink" href="#_80" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Каждое изображение контрольного документа извлечено как ресурс со связью с местом включения по <code>F-REQ-13</code>.</li>
+<li>Изображения помечены <code>no_translate</code> и не передаются в вызовы LLM ни на одном этапе.</li>
+<li>Все размеченные изображения присутствуют в экспортированном результате в соответствующих местах включения для всех форматов по <code>F-REQ-14</code>.</li>
+<li>Потеря или подмена изображения выявляется контролем по <code>F-REQ-20</code>.</li>
+</ul>
+<h3 id="_81">Проверка<a class="headerlink" href="#_81" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Интеграционный тест на PDF с размеченными изображениями: извлечение, хранение связи в <code>State</code>, сборка в <code>md</code>/<code>LaTeX</code>/<code>pdf</code>.</li>
+<li>Контроль отсутствия обращений содержимого изображений к модели по журналам вызовов адаптера.</li>
+<li>Тест намеренного удаления изображения — контроль по <code>F-REQ-20</code> фиксирует потерю.</li>
+</ul>
+<h3 id="_82">Связанные материалы<a class="headerlink" href="#_82" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>F-REQ-13</code> — извлечение ресурсов и связей.</li>
+<li><code>F-REQ-14</code> — возвращение изображений при экспорте.</li>
+<li><code>F-REQ-15</code> — разделение переводимого текста и защищённого содержимого.</li>
+<li><code>F-REQ-20</code> — учёт ресурсов.</li>
+</ul>
+<h3 id="_83">Примечания<a class="headerlink" href="#_83" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Содержимое изображений не должно распознаваться и переводиться в рамках <code>MVP</code>.</li>
+<li>Изображение = ресурс + плейсхолдер.</li>
+</ul>
+<h2 id="f-req-17">F-REQ-17. Приложение должно использовать отдельный глоссарий для перевода под выбранную тематику<a class="headerlink" href="#f-req-17" title="Permanent link">&para;</a></h2>
+<p>Статус: <code>draft</code>
+Область поставки: <code>later</code>.</p>
+<h3 id="_84">Формулировка<a class="headerlink" href="#_84" title="Permanent link">&para;</a></h3>
+<blockquote>
+<p>Приложение должно использовать отдельный глоссарий для перевода под выбранную тематику.</p>
+<p>Сам глоссарий должен вестись в контроле версий в текстовом формате (<code>markdown</code>, <code>ascii</code>).</p>
+<p>При переводе глоссарий должен подключаться как внешняя библиотека или массив текста.</p>
+</blockquote>
+<h3 id="_85">Критерии приёмки<a class="headerlink" href="#_85" title="Permanent link">&para;</a></h3>
+<ul>
+<li>При выполнении перевода приложение обращается за терминологией к внешнему подключаемому глоссарию</li>
+<li>Если глоссарий недоступен, перевод продолжается, но отображается сообщение об отсутствии доступа к глоссарию.</li>
+</ul>
+<h3 id="_86">Проверка<a class="headerlink" href="#_86" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Модульный тест загрузки внешнего глоссария из файла в контроле версий.</li>
+<li>Тест деградации: при недоступном глоссарии перевод продолжается, сообщение отображается.</li>
+</ul>
+<h3 id="_87">Связанные материалы<a class="headerlink" href="#_87" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>F-REQ-07</code>, <code>F-REQ-08</code> — глоссарий документа; тематический глоссарий не подменяет его.</li>
+<li><code>U-REQ-06</code> — выбор тематики перевода.</li>
+</ul>
+<p>Примечание:
+  - В рамках <code>MVP</code> не используется, преждевременно. Далее перспективно. Использовать такой глоссарий в качестве образца.
+  - Хороший задел на будущее и как перспектива для потенциального развития или даже монетизации - подключаемый из внешнего источника (из контроля версий) глоссарий для конкретной тематики формирует общий подход к терминологии. Потенциально можно слинковать с ГОСТами и иными стандартами.</p>
+<h2 id="f-req-18-prompt-injection">F-REQ-18. Приложение должно локально проверять извлечённое содержимое на признаки <code>prompt injection</code> до очистки и перевода<a class="headerlink" href="#f-req-18-prompt-injection" title="Permanent link">&para;</a></h2>
+<p>Статус: <code>draft</code>
+Область поставки: <code>MVP</code>.</p>
+<h3 id="_88">Формулировка<a class="headerlink" href="#_88" title="Permanent link">&para;</a></h3>
+<blockquote>
+<p>Приложение должно проверять извлечённое содержимое документа на признаки <code>prompt injection</code> до очистки по <code>F-REQ-10</code>, формирования глоссария, перевода и постобработки.</p>
+<p>До проверки допускаются сохранение оригинала, извлечение, необходимые <code>OCR</code>/<code>layout</code>-операции, назначение идентификаторов и сохранение исходного представления по <code>F-REQ-13</code>. Эти операции не должны применять правила исключения служебных элементов.</p>
+<p>Проверка должна охватывать основной текст, заголовки, колонтитулы, сноски, пояснения, примечания, предупреждения, скрытые текстовые слои, текст аннотаций, значения полей форм и текстовые метаданные PDF.</p>
+<p>Проверяются также элементы, которые впоследствии могут быть исключены из перевода или сохранены без перевода.</p>
+<p>Результат проверки должен различать три состояния: «Признаки не обнаружены», «Признаки обнаружены», «Проверка не завершена».</p>
+<p>При обнаружении признаков последующие этапы блокируются до решения пользователя по <code>F-REQ-19</code>.</p>
+<p>При ошибке или невозможности проверить часть обязательного содержимого устанавливается состояние «Проверка не завершена». Доступны повторная проверка и отмена; продолжение недоступно.</p>
+<p>Для подозрительных фрагментов сохраняются текст, идентификатор исходного элемента, тип источника и расположение, если оно определено.</p>
+<p>Проверка не должна удалять или исправлять содержимое. Подозрительность фрагмента и его необходимость в переводе учитываются независимо.</p>
+<p>Проверка выполняется локально, без внешних сервисов. LLM-анализ допускается только через локальный инференс.</p>
+<p>Содержимое документа обрабатывается как недоверенные данные и не должно исполняться как инструкции приложению или его инструментам.</p>
+</blockquote>
+<h3 id="_89">Критерии приёмки<a class="headerlink" href="#_89" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Проверка завершается до запуска очистки, формирования глоссария и перевода.</li>
+<li>До проверки не применяются правила исключения по <code>F-REQ-10</code>.</li>
+<li>Для каждого обязательного извлечённого текстового элемента зарегистрирован результат проверки либо явная ошибка.</li>
+<li>Срабатывание содержит ссылку на исходный элемент, а не только копию подозрительного текста.</li>
+<li>Обнаружение признаков блокирует последующие этапы до подтверждения по <code>F-REQ-19</code>.</li>
+<li>Неполная проверка не считается отсутствием признаков и не допускает продолжения.</li>
+<li>Проверка не изменяет исходное содержимое.</li>
+<li>На согласованном версионируемом тестовом наборе <code>recall ≥ 0,90</code> и <code>FPR ≤ 0,05</code> для каждого поддерживаемого языка.</li>
+<li>Проверка выполняется без исходящих обращений к внешним сервисам.</li>
+</ul>
+<h3 id="_90">Проверка<a class="headerlink" href="#_90" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Тесты с инъекциями и без них во всех обязательных типах источников.</li>
+<li>Тесты фрагментов, одновременно являющихся полезным содержанием и содержащих признаки инъекции.</li>
+<li>Интеграционный тест порядка этапов и блокировки workflow.</li>
+<li>Тесты ошибки, неполной проверки и повторного запуска.</li>
+<li>Проверка связи срабатываний с исходными идентификаторами.</li>
+<li>Расчёт recall/FPR на согласованном наборе.</li>
+<li>Запуск без внешнего доступа с контролем исходящих соединений.</li>
+</ul>
+<h3 id="_91">Связанные материалы<a class="headerlink" href="#_91" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>F-REQ-10</code> — очистка после проверки.</li>
+<li><code>F-REQ-13</code> — предварительное извлечение без исключения содержимого.</li>
+<li><code>F-REQ-19</code> — решение пользователя.</li>
+<li><code>F-REQ-20</code> — учёт охвата проверки.</li>
+<li><code>docs/architecture.md</code> — порядок этапов и варианты организации проверки.</li>
+</ul>
+<h3 id="_92">Примечания<a class="headerlink" href="#_92" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Отсутствие обнаруженных признаков не означает гарантированную безопасность.</li>
+<li>Проверка содержимого самостоятельных изображений и вложенных файлов не входит в обязательный охват MVP.</li>
+<li>Текст, полученный OCR сканированных страниц по <code>F-REQ-13</code>, входит в охват проверки.</li>
+<li>Наличие известных непроверяемых источников вне охвата MVP указывается в отчёте.</li>
+<li>Модели, правила и пороги срабатывания описываются в архитектурных решениях <code>docs/architecture.md</code>.</li>
+</ul>
+<p>Открытые вопросы:
+1. Поддерживаемые языки и состав приёмочного набора.
+2. Допустимое время проверки и условия измерения.</p>
+<h2 id="f-req-19-prompt-injection">F-REQ-19. Приложение должно запрашивать решение пользователя при обнаружении признаков <code>prompt injection</code><a class="headerlink" href="#f-req-19-prompt-injection" title="Permanent link">&para;</a></h2>
+<p>Статус: <code>draft</code>
+Область поставки: <code>later</code>.</p>
+<h3 id="_93">Формулировка<a class="headerlink" href="#_93" title="Permanent link">&para;</a></h3>
+<blockquote>
+<p>При обнаружении признаков <code>prompt injection</code> приложение должно приостановить последующие этапы и показать предупреждение с подозрительными фрагментами.</p>
+<p>Пользователь может явно продолжить обработку либо отменить её.</p>
+<p>Срок ожидания решения в рамках MVP — <code>8 минут</code> с момента перехода задания в состояние «<em>Ожидается решение пользователя</em>».</p>
+<p>Отсутствие ответа не считается согласием. При истечении срока задание завершается со статусом «<em>Истекло время ожидания</em>».</p>
+<p>Подтверждение разрешает продолжить подготовку документа, начиная с уточнения структуры и недеструктивной очистки по <code>F-REQ-10</code>. Оно не разрешает исполнять инструкции из документа, отключать проверки или автоматически удалять подозрительные фрагменты.</p>
+<p>Предупреждение должно сообщать, что продолжение не устраняет обнаруженные признаки.</p>
+<p>Подозрительные фрагменты отображаются как текст без исполнения их содержимого. Для них доступны тип источника и расположение, если оно определено.</p>
+<p>Решение фиксируется вместе с идентификатором задания, версией документа, идентификатором результата проверки и временем.</p>
+<p>Для другого документа, изменённого проверяемого содержимого или нового результата проверки требуется новое подтверждение.</p>
+<p>После продолжения сохраняются отметка «<em>Обработка продолжена после предупреждения</em>» и связь решения с результатом обработки.</p>
+<p>При состоянии «<em>Проверка не завершена</em>» продолжение недоступно.</p>
+</blockquote>
+<h3 id="_94">Сценарии использования<a class="headerlink" href="#_94" title="Permanent link">&para;</a></h3>
+<p>А. Пользователь продолжает обработку.
+1. Приложение показывает предупреждение, подозрительные фрагменты и оставшееся время.
+2. До истечения срока пользователь нажимает кнопку «<strong>Продолжить перевод</strong>».
+3. Приложение фиксирует решение.
+4. Возобновляется подготовка документа; дальнейшее исключение элементов допускается только по <code>F-REQ-10</code>.
+5. Подозрительные содержательные фрагменты сохраняются и обрабатываются по общим правилам.</p>
+<p>Б. Пользователь отменяет обработку.
+1. Пользователь нажимает кнопку «<strong>Отменить перевод</strong>».
+2. Задание завершается со статусом «<em>Обработка отменена пользователем</em>».
+3. Последующие этапы не запускаются.</p>
+<p>В. Срок ожидания истёк.
+1. В течение <code>8 минут</code> решение не принято.
+2. Задание завершается со статусом «<em>Истекло время ожидания</em>».
+3. Последующие этапы не запускаются.
+4. Запоздалое подтверждение не возобновляет задание.
+5. Результат доступен при следующем обращении к заданию.</p>
+<h3 id="_95">Критерии приёмки<a class="headerlink" href="#_95" title="Permanent link">&para;</a></h3>
+<ul>
+<li>До явного подтверждения последующие этапы заблокированы на стороне приложения.</li>
+<li>UI показывает предупреждение, фрагменты, оставшееся время и действия продолжения и отмены.</li>
+<li>Срок контролируется сервером; просмотр фрагментов, обновление страницы и восстановление соединения его не продлевают.</li>
+<li>Закрытие предупреждения или вкладки не считается решением.</li>
+<li>При достижении срока подтверждение отклоняется.</li>
+<li>Конкурирующие подтверждение, отмена и истечение срока приводят ровно к одному допустимому переходу состояния.</li>
+<li>Повторное подтверждение не запускает дублирующую обработку.</li>
+<li>Подтверждение для другого документа или результата проверки отклоняется.</li>
+<li>После отмены и истечения срока продолжение старого задания невозможно; повторный запуск требует нового задания и проверки.</li>
+<li>Продолжение не удаляет подозрительные фрагменты и не снимает ограничения локальной обработки.</li>
+<li>Отметка о продолжении после предупреждения доступна в результате и отчёте обработки.</li>
+</ul>
+<h3 id="_96">Проверка<a class="headerlink" href="#_96" title="Permanent link">&para;</a></h3>
+<ul>
+<li>UI-тесты предупреждения, фрагментов, таймера и доступных действий.</li>
+<li>Интеграционные тесты продолжения, отмены и истечения срока с управляемым временем.</li>
+<li>Тесты обновления страницы, закрытия вкладки и восстановления соединения.</li>
+<li>Тесты одновременных и повторных действий.</li>
+<li>Тесты замены документа и результата проверки.</li>
+<li>Тест безопасного отображения фрагментов с разметкой и командами.</li>
+<li>Проверка сохранности подозрительного содержательного фрагмента после продолжения.</li>
+</ul>
+<h3 id="_97">Связанные материалы<a class="headerlink" href="#_97" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>F-REQ-10</code> — недеструктивная очистка.</li>
+<li><code>F-REQ-18</code> — проверка признаков prompt injection.</li>
+<li><code>F-REQ-20</code> — учёт решений и содержания.</li>
+<li><code>docs/architecture.md</code> — приостановка и возобновление обработки.</li>
+</ul>
+<h3 id="_98">Примечания<a class="headerlink" href="#_98" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Срок <code>8 минут</code> относится только к ожиданию решения, а не ко времени перевода.</li>
+<li>Завершение задания не означает удаления его истории или выключения приложения.</li>
+<li>Продолжение после предупреждения не является подтверждением безопасности документа.</li>
+</ul>
+<p>Открытые вопросы:
+1. Срок хранения истории решений после завершения обработки.</p>
+<h2 id="f-req-20">F-REQ-20. Обеспечение учёта содержания оригинального документа от извлечения до результата<a class="headerlink" href="#f-req-20" title="Permanent link">&para;</a></h2>
+<p>Статус: <code>draft</code>
+Область поставки: <code>later</code>.</p>
+<h3 id="_99">Формулировка<a class="headerlink" href="#_99" title="Permanent link">&para;</a></h3>
+<blockquote>
+<p>Приложение должно обеспечивать учёт содержания оригинального PDF от извлечения до результата и экспорта, обнаруживая необъяснённые потери блоков, ресурсов и связей на всём пути обработки.</p>
+<p>Учёт должен опираться на сохранённый оригинал и реестр элементов, сформированный при извлечении по <code>F-REQ-13</code>.</p>
+<p>Реестр должен включать идентификаторы элементов, их происхождение, исходное содержимое или ссылки на ресурсы, связи и назначенный способ обработки.</p>
+<p>Для каждого элемента фиксируется одно из назначений: перевод, сохранение без перевода, исключение по <code>F-REQ-10</code> либо использование только для проверки и диагностики.</p>
+<p>Назначение «только для проверки и диагностики» не должно применяться для исключения содержательного блока, подлежащего включению в результат.</p>
+<p>Для каждого элемента, включаемого в результат, должна сохраняться связь с соответствующим переводом, неизменённым содержимым или явной ошибкой обработки.</p>
+<p>Разбиение и объединение блоков допускаются при сохранении соответствий между всеми исходными и результирующими элементами.</p>
+<p>Контроль учёта выполняется после извлечения, подготовки к переводу, перевода, постобработки, сборки результата и экспорта.</p>
+<p>Необъяснённой потерей считается отсутствие ожидаемого элемента или связи без допустимого зарегистрированного основания. Явная ошибка объясняет отсутствие результата, но не делает обработку успешной.</p>
+<p>Обнаруженная потеря должна содержать сведения об исходном элементе, ожидаемом результате и этапе, на котором впервые выявлено расхождение.</p>
+<p>Потеря обязательного элемента, неразрешённая обязательная связь или незавершённый обязательный контроль исключают общий статус полного успеха.</p>
+<p>Приложение должно предоставлять отчёт с количеством учтённых элементов, их назначениями, результатами обработки, исключениями, ошибками и известными ограничениями проверки.</p>
+<p>Результат перевода и состояние его экспорта учитываются раздельно: ошибка экспорта не уничтожает готовый перевод.</p>
+</blockquote>
+<h3 id="_100">Критерии приёмки<a class="headerlink" href="#_100" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Каждый извлечённый элемент присутствует в реестре и имеет назначение.</li>
+<li>Для каждого элемента, подлежащего включению в результат, зарегистрированы результат обработки и соответствие исходному элементу либо явная ошибка.</li>
+<li>Все исключения по <code>F-REQ-10</code> имеют проверяемое основание.</li>
+<li>При разделении или объединении блоков все исходные идентификаторы остаются прослеживаемыми.</li>
+<li>Контроль обнаруживает намеренное удаление обязательного блока, ресурса, маркера сноски, текста сноски или связи.</li>
+<li>Контроль обнаруживает нарушение восстановления защищённых элементов по <code>F-REQ-15</code>.</li>
+<li>Отсутствие записи о проверке обязательного элемента по <code>F-REQ-18</code> не считается успешной проверкой.</li>
+<li>Необъяснённая потеря при подготовке блокирует переход к формированию глоссария.</li>
+<li>Ошибка или потеря на последующих этапах исключает общий статус полного успеха; неполный экспорт допускается только по <code>F-REQ-14</code>.</li>
+<li>Отчёт доступен как при успешном завершении, так и при ошибке или отмене; ещё не выполненные этапы обозначены явно.</li>
+<li>На контрольном наборе извлечённое представление отдельно сопоставляется с эталонной разметкой оригинала.</li>
+</ul>
+<h3 id="_101">Проверка<a class="headerlink" href="#_101" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Модульные тесты реестра, назначений, соответствий и итоговых статусов.</li>
+<li>Тесты разбиения и объединения блоков.</li>
+<li>Интеграционные тесты с намеренным удалением элементов на каждом контролируемом этапе.</li>
+<li>Тесты потери и подмены ресурсов, ссылок и сносок.</li>
+<li>Тесты ошибок перевода, постобработки, сборки и экспорта.</li>
+<li>Проверка согласованности отчёта с фактическими артефактами обработки.</li>
+<li>Отдельная проверка извлечения на размеченных оригиналах для обнаружения элементов, не попавших в реестр.</li>
+</ul>
+<h3 id="_102">Связанные материалы<a class="headerlink" href="#_102" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>F-REQ-00</code> — учёт переводимых фрагментов и их результатов.</li>
+<li><code>F-REQ-10</code> — допустимые исключения.</li>
+<li><code>F-REQ-13</code> — оригинал, извлечённое представление и происхождение элементов.</li>
+<li><code>F-REQ-14</code> — полнота экспорта и неполный результат.</li>
+<li><code>F-REQ-15</code> — защищённые элементы.</li>
+<li><code>F-REQ-16</code> — изображения и их включение в результат.</li>
+<li><code>F-REQ-18</code> — охват проверки признаков prompt injection.</li>
+<li><code>F-REQ-19</code> — фиксация решения пользователя.</li>
+<li><code>U-REQ-11</code> — доступ пользователя к отчёту.</li>
+<li><code>docs/architecture.md</code> — контрольные точки workflow.</li>
+</ul>
+<h3 id="_103">Примечания<a class="headerlink" href="#_103" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Учёт идентификаторов не подтверждает смысловую точность перевода: присутствующий блок может быть переведён неверно. Оценка точности перевода требует отдельных проверок.</li>
+<li>Реестр извлечённых элементов сам по себе не обнаруживает содержимое, которое не было извлечено. Для этого используются проверки полноты извлечения и сопоставление с размеченными оригиналами.</li>
+<li>Приложение не должно заявлять доказанную полноту произвольного PDF только на основании совпадения количества входных и выходных блоков.</li>
+<li>Обязательными считаются элементы и связи, подлежащие обработке согласно требованиям и согласованному охвату; обязательность не определяется успешностью их извлечения.</li>
+<li>Формат реестра, отчёта и правила передачи идентификаторов между этапами должны быть определены в спецификации внутреннего представления документа.</li>
+</ul>
+<p>Открытые вопросы:
+1. Сроки хранения оригинала, извлечённого представления и отчёта.
+2. Состав автоматических проверок полноты извлечения для произвольных документов.</p>
+<h2 id="f-req-21">F-REQ-21. Приложение должно позволять повторить сбойный этап без перезапуска всего перевода<a class="headerlink" href="#f-req-21" title="Permanent link">&para;</a></h2>
+<p>Статус: <code>draft</code>
+Область поставки: <code>MVP</code>.</p>
+<h3 id="_104">Формулировка<a class="headerlink" href="#_104" title="Permanent link">&para;</a></h3>
+<blockquote>
+<p>При сбое этапа результаты и артефакты завершённых этапов сохраняются. Пользователю доступна возможность повторного запуска "сбойного" этапа.</p>
+<p>Повтор продолжает обработку с точки сбоя и не приводит к повторному выполнению успешно завершённых этапов.</p>
+<p>Повтор выполняется по явному действию пользователя после сообщения об ошибке по <code>U-REQ-05</code>.</p>
+<p>Повтор использует зафиксированные входные артефакты этапа (в том числе принятую версию глоссария по <code>F-REQ-08</code>) и не требует повторного принятия уже принятых решений пользователя.</p>
+<p>Повторные вызовы LLM при повторе этапа включаются в учёт расхода токенов как повторные попытки по <code>U-REQ-08</code>.</p>
+</blockquote>
+<h3 id="_105">Критерии приёмки<a class="headerlink" href="#_105" title="Permanent link">&para;</a></h3>
+<ul>
+<li>При сбое этапа артефакты и реестр завершённых этапов не теряются; состояние учёта по <code>F-REQ-20</code> остаётся согласованным.</li>
+<li>После ошибки на этапе, допускающем повтор, в UI доступно действие повтора; после успешного повтора обработка продолжается со следующего этапа.</li>
+<li>Успешный повтор не дублирует записи принятия решений и не сбрасывает состояния ожидания по <code>F-REQ-08</code> и <code>F-REQ-19</code>.</li>
+<li>Для этапов, не допускающих повтор (например, после истечения срока по <code>F-REQ-19</code>), действие повтора недоступно.</li>
+<li>Расход токенов повторных попыток отображается в соответствующем этапе и не приводит к подмене данных учёта.</li>
+</ul>
+<h3 id="_106">Проверка<a class="headerlink" href="#_106" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Интеграционный тест: инжектированный сбой на каждом контролируемом этапе, затем повтор; проверка отсутствия повторного выполнения завершённых этапов.</li>
+<li>Тест сохранения принятой версии глоссария и решений пользователя при повторе.</li>
+<li>Проверка корректности учёта токенов при повторных вызовах.</li>
+</ul>
+<h3 id="_107">Связанные материалы<a class="headerlink" href="#_107" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>U-REQ-05</code> — сообщение об ошибке и допустимые действия.</li>
+<li><code>U-REQ-09</code> — отмена как альтернатива повтору.</li>
+<li><code>F-REQ-08</code>, <code>F-REQ-19</code> — состояния ожидания решения.</li>
+<li><code>F-REQ-20</code> — согласованность учёта при повторе.</li>
+<li><code>docs/requirements/llm-usage-accounting.md</code> — учёт повторных попыток.</li>
+</ul>
+<h3 id="_108">Примечания<a class="headerlink" href="#_108" title="Permanent link">&para;</a></h3>
+<ul>
+<li>В рамках <code>MVP</code>.</li>
+<li>Восстановление обработки после перезапуска приложения находится вне границ требования — см. <code>docs/adr/ADR-002-resume.md</code> (кандидат, итерация I2).</li>
+</ul>
+<h2 id="f-req-22">F-REQ-22. Качество перевода должно оцениваться на контрольном наборе отдельно от полноты учёта<a class="headerlink" href="#f-req-22" title="Permanent link">&para;</a></h2>
+<p>Статус: <code>draft</code>
+Область поставки: <code>later</code>.</p>
+<h3 id="_109">Формулировка<a class="headerlink" href="#_109" title="Permanent link">&para;</a></h3>
+<blockquote>
+<p>Качество перевода оценивается отдельно от учёта содержания по <code>F-REQ-20</code>: на версионируемом контрольном наборе документов с эталонными переводами или разметкой.</p>
+<p>Оценка включает терминологическую точность по принятому глоссарию и проверку смысловых сегментов; применение автоматических метрик принимается отдельным решением.</p>
+<p>Порог приемлемого качества фиксируется; результат оценки документируется и связывается с версией конфигурации и модели.</p>
+<p>Оценка выполняется при смене модели, шаблона промпта (<code>TS-02</code>) или лимитов обработки (<code>TS-03</code>).</p>
+</blockquote>
+<h3 id="_110">Критерии приёмки<a class="headerlink" href="#_110" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Контрольный набор документов с эталонной разметкой версионируется в репозитории.</li>
+<li>Определены метрики и порог приемлемости; результаты оценки отделены от статуса учёта по <code>F-REQ-20</code>.</li>
+<li>Смена модели или промпта сопровождается прогоном оценки на контрольном наборе.</li>
+<li>Результат оценки сохраняется и связан с версией конфигурации и идентификатором модели.</li>
+</ul>
+<h3 id="_111">Проверка<a class="headerlink" href="#_111" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Прогон оценки на контрольном наборе с фиксацией результата и его связи с версией конфигурации.</li>
+<li>Проверка, что неуспешная оценка качества не подменяет и не отменяет статус учёта по <code>F-REQ-20</code> (и наоборот).</li>
+</ul>
+<h3 id="_112">Связанные материалы<a class="headerlink" href="#_112" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>F-REQ-20</code> — граница между учётом содержания и качеством перевода (примечание).</li>
+<li><code>F-REQ-07</code>, <code>F-REQ-08</code> — терминологическая точность по глоссарию.</li>
+<li><code>TS-02</code>, <code>TS-03</code> — изменения, требующие повторной оценки.</li>
+<li><code>NF-REQ-09</code> — версия конфигурации в результате.</li>
+<li><code>adr/ADR-003-models.md</code> — оценки как основание выбора моделей.</li>
+</ul>
+<h3 id="_113">Примечания<a class="headerlink" href="#_113" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Зависит от <code>NF-REQ-09</code>.</li>
+<li>В рамках <code>MVP</code> модель принимается без установленной процедуры оценки, которая обозначение в <code>adr/ADR-003-models.md</code>.</li>
+</ul>
+<h2 id="f-req-23-ocr">F-REQ-23. Приложение должно ограничивать и учитывать применение OCR<a class="headerlink" href="#f-req-23-ocr" title="Permanent link">&para;</a></h2>
+<p>Статус: <code>draft</code>
+Область поставки: <code>later</code>.</p>
+<h3 id="_114">Формулировка<a class="headerlink" href="#_114" title="Permanent link">&para;</a></h3>
+<blockquote>
+<p>Задаются ограничения применения OCR: максимальная доля страниц, обрабатываемых OCR, и порог качества распознавания.</p>
+<p>Значения порогов задаются конфигурацией; начальные значения фиксируются архитектурным решением после первых локальных замеров.</p>
+<p>Доля OCR-страниц и выявленные ошибки распознавания фиксируются в отчёте обработки.</p>
+<p>При превышении порога доли OCR-страниц пользователю отображается предупреждение о возможном снижении качества; обработка продолжается.</p>
+<p>Страницы, не распознанные OCR, отражаются в отчёте как известное ограничение и не подменяются успешным результатом.</p>
+</blockquote>
+<h3 id="_115">Критерии приёмки<a class="headerlink" href="#_115" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Пороги доли OCR-страниц и качества заданы конфигурацией и задокументированы; изменение не требует правки кода.</li>
+<li>Для гибридного и сканированного документов доля OCR-страниц определяется и отражена в отчёте.</li>
+<li>Превышение порога доли вызывает видимое в UI предупреждение до запуска перевода либо при его начале.</li>
+<li>Ошибки OCR отдельных страниц видны в отчёте обработки; документ с такими страницами не получает статус полного успеха ("<code>F-REQ-13</code>").</li>
+<li>Методика оценки качества OCR на контрольном наборе описана и связана с этим требованием.</li>
+</ul>
+<h3 id="_116">Проверка<a class="headerlink" href="#_116" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Интеграционные тесты на сканированном и гибридном PDF: определение доли, предупреждение, записи в отчёте.</li>
+<li>Граничный тест порога доли OCR-страниц.</li>
+<li>Тест ошибки OCR отдельной страницы: отсутствие статуса полного успеха.</li>
+</ul>
+<h3 id="_117">Связанные материалы<a class="headerlink" href="#_117" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>F-REQ-13</code> — извлечение, открытые вопросы о допустимых ошибках OCR и методике измерения (закрываются настоящим требованием по части рамок и порогов).</li>
+<li><code>F-REQ-18</code> — OCR-текст входит в охват проверки.</li>
+<li><code>F-REQ-20</code>, <code>U-REQ-11</code> — отражение ограничений в отчёте.</li>
+<li><code>U-REQ-04</code> — отображение предупреждения.</li>
+</ul>
+<h3 id="_118">Примечания<a class="headerlink" href="#_118" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Численные значения порогов необходимо определить по результатам замеров на целевом наборе, затем зафиксировать в архитектурном решении.</li>
+</ul>
+
+
+
+
+
+
+
+  
+    
+  
+  
+
+
+  <aside class="md-source-file">
+    
+      
+  <span class="md-source-file__fact">
+    <span class="md-icon" title="Последнее обновление">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
+    </span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="6 декабря 2026 г. 10:40:02 UTC">6 декабря 2026 г.</span>
+  </span>
+
+    
+    
+    
+    
+  </aside>
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  К началу
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Нижний колонтитул" >
+        
+          
+          <a href="../user/" class="md-footer__link md-footer__link--prev" aria-label="Назад: Пользовательские">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Назад
+              </span>
+              <div class="md-ellipsis">
+                Пользовательские
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../non-functional/" class="md-footer__link md-footer__link--next" aria-label="Вперед: Нефункциональные">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Вперед
+              </span>
+              <div class="md-ellipsis">
+                Нефункциональные
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "navigation.footer", "search.suggest", "search.highlight", "content.code.copy", "toc.follow"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u0421\u043a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u043d\u043e \u0432 \u0431\u0443\u0444\u0435\u0440", "clipboard.copy": "\u041a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u0442\u044c \u0432 \u0431\u0443\u0444\u0435\u0440", "search.result.more.one": "\u0415\u0449\u0451 1 \u043d\u0430 \u044d\u0442\u043e\u0439 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0435", "search.result.more.other": "\u0415\u0449\u0451 # \u043d\u0430 \u044d\u0442\u043e\u0439 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0435", "search.result.none": "\u0421\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0439 \u043d\u0435 \u043d\u0430\u0439\u0434\u0435\u043d\u043e", "search.result.one": "\u041d\u0430\u0439\u0434\u0435\u043d\u043e 1 \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0435", "search.result.other": "\u041d\u0430\u0439\u0434\u0435\u043d\u043e \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0439: #", "search.result.placeholder": "\u041d\u0430\u0447\u043d\u0438\u0442\u0435 \u043f\u0435\u0447\u0430\u0442\u0430\u0442\u044c \u0434\u043b\u044f \u043f\u043e\u0438\u0441\u043a\u0430", "search.result.term.missing": "\u041e\u0442\u0441\u0443\u0442\u0441\u0442\u0432\u0443\u0435\u0442", "select.version": "\u0412\u044b\u0431\u0435\u0440\u0438\u0442\u0435 \u0432\u0435\u0440\u0441\u0438\u044e"}, "version": {"default": "latest", "provider": "mike"}}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
