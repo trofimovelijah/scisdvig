@@ -25,7 +25,6 @@ stateDiagram-v2
     waiting_security --> cancelling: отмена
     waiting_glossary --> cancelling: отмена
     editing_glossary --> cancelling: отмена
-    failed --> cancelling: отмена
     cancelling --> cancelled: backend подтвердил остановку
 
     completed --> [*]
@@ -85,4 +84,4 @@ UI показывает `task_id`, текущее состояние, этап �
 - `U-REQ-04`, `U-REQ-05`, `U-REQ-09`.
 - `TS-07…09`.
 - [Backend pipeline](backend-pipeline.md).
-- [ADR-002](docs/adr/ADR-002-resume.md).
+- [ADR-002](../adr/ADR-002-resume.md).

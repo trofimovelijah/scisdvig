@@ -59,6 +59,6 @@ LangGraph управляет порядком и маршрутизацией; �
 - `F-REQ-04`, `F-REQ-07…10`, `F-REQ-13…21`.
 - `NF-REQ-02`, `NF-REQ-08`.
 - `TS-06`.
-- [Общая архитектура](/docs/architecture.md).
+- [Общая архитектура](../architecture.md).
 - [Жизненный цикл задания](task-lifecycle.md).
-- [ADR-001](docs/adr/ADR-001-local-workflow.md).
+- [ADR-001](../adr/ADR-001-local-workflow.md).

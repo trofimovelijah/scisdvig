@@ -138,12 +138,6 @@ def test_headings_inside_code_fence_ignored(tmp_path):
     assert r.errors == [] and r.warnings == []
 
 
-def test_baseline_downgrades_to_warning(tmp_path):
-    text = "## CON-03. Без метаданных\n"
-    r = run(tmp_path, {"constraints.md": text})
-    assert r.errors == [] and r.warnings
-
-
 def test_readme_and_template_are_skipped(tmp_path):
     r = run(tmp_path, {"functional.md": VALID_F, "README.md": "## F-REQ-01. Дубль\n", "template_req.md": "## REQ-00N. X\n", "registry.md": "# Реестр\n"})
     assert r.errors == []
@@ -159,3 +153,20 @@ def test_main_exit_codes(tmp_path, capsys):
     (tmp_path / "functional.md").write_text(VALID_F.replace("accepted", "bad"), encoding="utf-8")
     assert req_lint.main(["req_lint.py", str(tmp_path)]) == 1
     assert req_lint.main(["req_lint.py"]) == 2
+
+
+def test_dotted_sub_id_is_accepted_and_not_duplicate(tmp_path):
+    text = VALID_F + "\n" + VALID_F.replace("F-REQ-01", "F-REQ-01.1").replace("F-REQ-02", "F-REQ-01")
+    r = run(tmp_path, {"functional.md": text})
+    assert not any("дубликат ID" in e for e in r.errors)
+
+
+def test_baseline_downgrades_to_warning(tmp_path, monkeypatch):
+    monkeypatch.setattr(req_lint, "BASELINE_IDS", {"CON-03"})
+    r = run(tmp_path, {"constraints.md": "## CON-03. Без метаданных\n"})
+    assert r.errors == [] and r.warnings
+
+
+def test_without_baseline_incomplete_record_is_error(tmp_path):
+    r = run(tmp_path, {"constraints.md": "## CON-03. Без метаданных\n"})
+    assert r.errors
