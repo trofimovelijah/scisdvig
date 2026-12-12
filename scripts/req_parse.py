@@ -12,14 +12,17 @@ from pathlib import Path
 
 SKIP_FILES = {"README.md", "template_req.md", "registry.md"}
 
+# Числовая часть ID: NN или уточняющая под-запись NN.M (см. docs/requirements/README.md).
+NUM = r"\d{2,}(?:\.\d+)*"
+
 FAMILIES = {
-    "B-REQ": r"\d{2,}",
-    "U-REQ": r"\d{2,}",
-    "F-REQ": r"\d{2,}",
-    "NF-REQ": r"\d{2,}",
-    "CON": r"\d{2,3}",
-    "TS": r"\d{2,}",
-    "REQ-TOKEN": r"\d{2}",
+    "B-REQ": NUM,
+    "U-REQ": NUM,
+    "F-REQ": NUM,
+    "NF-REQ": NUM,
+    "CON": r"\d{2,3}(?:\.\d+)*",
+    "TS": NUM,
+    "REQ-TOKEN": r"\d{2}(?:\.\d+)*",
 }
 FAMILY_ORDER = ["B-REQ", "U-REQ", "F-REQ", "NF-REQ", "CON", "TS", "REQ-TOKEN"]
 STATUSES = {"draft", "accepted", "deferred", "retired"}
@@ -39,14 +42,14 @@ SECTIONS = [
 REQUIRED = {"B-REQ": ["Формулировка"]}
 REQUIRED_DEFAULT = ["Формулировка", "Критерии приёмки", "Проверка"]
 
-# Известный долг: записи, которые владелец проекта заполнит позже.
-# Нарушения в них понижаются до предупреждений. Удалять ID по мере заполнения.
-BASELINE_IDS = {"CON-01", "CON-02", "CON-03", "CON-04", "CON-05"}
+# Известный долг: незаполненные записи понижаются до предупреждений.
+# Сейчас долга нет — множество пустое. Добавлять ID временно, пока запись дорабатывается.
+BASELINE_IDS: set[str] = set()
 
-RECORD_RE = re.compile(r"^##\s+([A-Z]+(?:-[A-Z]+)*)-(\d+)\.\s*(.*)$")
+RECORD_RE = re.compile(r"^##\s+([A-Z]+(?:-[A-Z]+)*)-(\d+(?:\.\d+)*)\.\s*(.*)$")
 H3_RE = re.compile(r"^###\s+(.+?)\s*$")
 FENCE_RE = re.compile(r"^\s*(```|~~~)")
-ID_RE = re.compile(r"\b([A-Z]+(?:-[A-Z]+)*-\d{2,3})\b")
+ID_RE = re.compile(r"\b([A-Z]+(?:-[A-Z]+)*-\d{2,3}(?:\.\d+)*)\b")
 ADR_PATH_RE = re.compile(r"docs/adr/(ADR-\d{3})[\w-]*\.md")
 
 
@@ -64,12 +67,12 @@ class Record:
         return f"{self.family}-{self.number}"
 
     @property
-    def sort_key(self) -> tuple[int, int]:
+    def sort_key(self) -> tuple[int, tuple[int, ...]]:
         try:
             fam = FAMILY_ORDER.index(self.family)
         except ValueError:
             fam = len(FAMILY_ORDER)
-        return (fam, int(self.number))
+        return (fam, tuple(int(p) for p in self.number.split(".")))
 
 
 def parse_file(path: Path) -> list[Record]:

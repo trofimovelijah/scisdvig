@@ -113,7 +113,6 @@ def test_registry_tables_and_links(tmp_path):
     assert "## Пользовательские требования (U-REQ)" in md
     assert "[F-REQ-08](functional.md#f-req-08-приёмка-глоссария)" in md
     assert "[U-REQ-01](user.md#u-req-01-загрузка-документа)" in md
-    # ссылка на существующую запись кликабельна, на несуществующую - кодом
     row_a = next(l for l in md.splitlines() if l.startswith("| [F-REQ-08]"))
     assert "[F-REQ-07](functional.md#f-req-07-формирование-глоссария)" in row_a
     assert "`ADR-001`" in row_a
@@ -132,3 +131,38 @@ def test_title_with_pipe_is_escaped(tmp_path):
     )
     md = registry.registry_markdown(registry._load(tmp_path))
     assert "Таблицы \\| пайпы" in md
+
+
+def test_dotted_sub_id_anchor_sort_and_links(tmp_path):
+    reqs = tmp_path / "requirements"
+    reqs.mkdir()
+    (reqs / "technical-stories.md").write_text(
+        "## TS-01.1. Выгрузка модели\n\nСтатус: `draft`\nОбласть поставки: `later`\n\n### Формулировка\n> Текст.\n\n"
+        "### Критерии приёмки\n- Критерий.\n\n### Проверка\n- Тест.\n\n### Связанные материалы\n- `TS-01`.\n\n"
+        "## TS-01. Глоссарий в JSON\n\nСтатус: `draft`\nОбласть поставки: `MVP`\n\n### Формулировка\n> Текст.\n\n"
+        "### Критерии приёмки\n- Критерий.\n\n### Проверка\n- Тест.\n",
+        encoding="utf-8",
+    )
+    records = registry._load(tmp_path)
+    assert [r.rid for r in records] == ["TS-01", "TS-01.1"]
+    assert req_parse.record_anchor(records[1]) == "ts-011-выгрузка-модели"
+    md = registry.registry_markdown(records)
+    row = next(l for l in md.splitlines() if l.startswith("| [TS-01.1]"))
+    assert "[TS-01.1](technical-stories.md#ts-011-выгрузка-модели)" in row
+    assert "[TS-01](technical-stories.md#ts-01-глоссарий-в-json)" in row
+
+
+def test_summary_counts_dotted_ids_separately(tmp_path):
+    reqs = tmp_path / "requirements"
+    reqs.mkdir()
+    (reqs / "user.md").write_text(
+        "## U-REQ-06. Выбор\n\nСтатус: `draft`\nОбласть поставки: `MVP`\n\n### Формулировка\n> Текст.\n\n"
+        "### Критерии приёмки\n- К.\n\n### Проверка\n- П.\n\n"
+        "## U-REQ-06.1. Автоопределение\n\nСтатус: `draft`\nОбласть поставки: `later`\n\n### Формулировка\n> Текст.\n\n"
+        "### Критерии приёмки\n- К.\n\n### Проверка\n- П.\n",
+        encoding="utf-8",
+    )
+    md = registry.summary_markdown(registry._load(tmp_path))
+    assert "| MVP | 0 | 1 | 0 | 0 | 1 |" in md
+    assert "| later | 0 | 1 | 0 | 0 | 1 |" in md
+    assert "| Всего | 0 | 2 | 0 | 0 | 2 |" in md
