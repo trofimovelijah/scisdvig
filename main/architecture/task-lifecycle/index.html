@@ -1023,7 +1023,7 @@
   <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
       
-        таблица переходов
+        Таблица переходов
       
     </span>
   </a>
@@ -1034,7 +1034,7 @@
   <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       
-        кнопки
+        Кнопки
       
     </span>
   </a>
@@ -1045,7 +1045,62 @@
   <a href="#backend" class="md-nav__link">
     <span class="md-ellipsis">
       
-        отображение событий backend
+        Отображение событий backend
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Отмена и ресурсы модели
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Экспорт
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Перезапуск приложения
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Проверка
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Связанные материалы
       
     </span>
   </a>
@@ -1070,10 +1125,132 @@
 
 
 <h1 id="ui">Общая модель задания и отображения UI<a class="headerlink" href="#ui" title="Permanent link">&para;</a></h1>
+<p>Статус: <code>draft</code>.
+Состояние задания, текущий этап и состояние экспорта учитываются отдельно.</p>
 <h2 id="statediagram-v2">stateDiagram-v2<a class="headerlink" href="#statediagram-v2" title="Permanent link">&para;</a></h2>
-<h2 id="_1">таблица переходов<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
-<h2 id="_2">кнопки<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
-<h2 id="backend">отображение событий backend<a class="headerlink" href="#backend" title="Permanent link">&para;</a></h2>
+<pre class="mermaid"><code>stateDiagram-v2
+    [*] --&gt; ready: оригинал сохранён
+    ready --&gt; running: начать
+    running --&gt; waiting_security: обнаружены признаки
+    waiting_security --&gt; running: продолжить
+    waiting_security --&gt; expired: 8 минут без решения
+    running --&gt; waiting_glossary: глоссарий сформирован
+    waiting_glossary --&gt; running: принять или 300 секунд без действия
+    waiting_glossary --&gt; editing_glossary: редактировать
+    editing_glossary --&gt; running: сохранить и явно запустить
+    running --&gt; failed: ошибка этапа
+    failed --&gt; running: разрешённый повтор
+    running --&gt; completed: результат проверен
+
+    ready --&gt; cancelling: отмена
+    running --&gt; cancelling: отмена
+    waiting_security --&gt; cancelling: отмена
+    waiting_glossary --&gt; cancelling: отмена
+    editing_glossary --&gt; cancelling: отмена
+    cancelling --&gt; cancelled: backend подтвердил остановку
+
+    completed --&gt; [*]
+    cancelled --&gt; [*]
+    expired --&gt; [*]</code></pre>
+<h2 id="_1">Таблица переходов<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Состояние</th>
+<th>Событие</th>
+<th>Результат</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ready</code></td>
+<td>Начать при допустимых параметрах</td>
+<td><code>running</code></td>
+</tr>
+<tr>
+<td><code>running</code></td>
+<td>Обнаружены признаки инъекции</td>
+<td><code>waiting_security</code></td>
+</tr>
+<tr>
+<td><code>waiting_security</code></td>
+<td>Явное продолжение до срока</td>
+<td><code>running</code></td>
+</tr>
+<tr>
+<td><code>waiting_security</code></td>
+<td>Истекло 8 минут</td>
+<td><code>expired</code></td>
+</tr>
+<tr>
+<td><code>running</code></td>
+<td>Глоссарий сформирован</td>
+<td><code>waiting_glossary</code></td>
+</tr>
+<tr>
+<td><code>waiting_glossary</code></td>
+<td>Принятие либо 300 секунд без действия</td>
+<td><code>running</code></td>
+</tr>
+<tr>
+<td><code>waiting_glossary</code></td>
+<td>Редактирование</td>
+<td><code>editing_glossary</code>, тайм-аут отключён</td>
+</tr>
+<tr>
+<td><code>editing_glossary</code></td>
+<td>Сохранение</td>
+<td>Состояние не меняется</td>
+</tr>
+<tr>
+<td><code>editing_glossary</code></td>
+<td>Запуск после сохранения текущей редакции</td>
+<td><code>running</code></td>
+</tr>
+<tr>
+<td><code>running</code></td>
+<td>Ошибка</td>
+<td><code>failed</code></td>
+</tr>
+<tr>
+<td><code>failed</code></td>
+<td>Допустимый повтор</td>
+<td><code>running</code> с точки сбойного этапа</td>
+</tr>
+<tr>
+<td>Незавершённое задание</td>
+<td>Отмена</td>
+<td><code>cancelling</code>, затем <code>cancelled</code></td>
+</tr>
+<tr>
+<td><code>running</code></td>
+<td>Успешная проверка результата</td>
+<td><code>completed</code></td>
+</tr>
+</tbody>
+</table>
+<p>Сроки и допустимость команд проверяет backend; конкурирующие команды приводят не более чем к одному допустимому переходу. После <code>cancelled</code> и <code>expired</code> продолжение старого задания запрещено.</p>
+<h2 id="_2">Кнопки<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<p>«Начать» доступна в <code>ready</code> при заполненных параметрах; «Повторить» — только в <code>failed</code>, если повтор разрешён. В состояниях ожидания доступны действия соответствующего решения, а отмена остаётся доступной до начала её выполнения.</p>
+<p>Сохранение глоссария не запускает перевод; после изменения уже сохранённой редакции запуск снова блокируется до сохранения.</p>
+<h2 id="backend">Отображение событий backend<a class="headerlink" href="#backend" title="Permanent link">&para;</a></h2>
+<p>UI показывает <code>task_id</code>, текущее состояние, этап и фактический прогресс; источником истины является backend, а не таймер страницы. Запрос отмены отображается отдельно от подтверждённой остановки.</p>
+<h2 id="_3">Отмена и ресурсы модели<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<p>В MVP отмена запрещает продолжение задания, но не требует выгрузки модели из runtime. Автоматическая выгрузка после отмены относится к <code>U-REQ-09.1</code> и реализуется после MVP.</p>
+<h2 id="_4">Экспорт<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
+<p>Экспорт имеет отдельный статус: <code>not_started</code>, <code>running</code>, <code>succeeded</code> или <code>failed</code>; ошибка экспорта не переводит готовый перевод в состояние ошибки обработки. Экспорт неполного результата допускается только по отдельному действию и с предупреждением по <code>F-REQ-14</code>.</p>
+<h2 id="_5">Перезапуск приложения<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
+<p>Сохранность артефактов не означает автоматического возобновления задания. Восстановление workflow после перезапуска рассматривается отдельно в <code>ADR-002</code>.</p>
+<h2 id="_6">Проверка<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h2>
+<p>Проверяются допустимые и запрещённые переходы, оба тайм-аута, повтор, отмена и конкурирующие команды. UI-тесты подтверждают соответствие отображения состоянию backend.</p>
+<h2 id="_7">Связанные материалы<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h2>
+<ul>
+<li><code>F-REQ-08</code>, <code>F-REQ-14</code>, <code>F-REQ-19</code>, <code>F-REQ-21</code>.</li>
+<li><code>U-REQ-04</code>, <code>U-REQ-05</code>, <code>U-REQ-09</code>.</li>
+<li><code>TS-07…09</code>.</li>
+<li><a href="../backend-pipeline/">Backend pipeline</a>.</li>
+<li><a href="../../adr/ADR-002-resume/">ADR-002</a>.</li>
+</ul>
 
 
 
@@ -1094,7 +1271,7 @@
     <span class="md-icon" title="Последнее обновление">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="5 декабря 2026 г. 17:55:39 UTC">5 декабря 2026 г.</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="12 декабря 2026 г. 21:40:29 UTC">12 декабря 2026 г.</span>
   </span>
 
     

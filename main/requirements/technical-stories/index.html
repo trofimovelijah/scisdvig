@@ -743,10 +743,21 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#ts-01-jsonjsonl" class="md-nav__link">
+  <a href="#ts-01-json" class="md-nav__link">
     <span class="md-ellipsis">
       
-        TS-01. Глоссарий хранится в формате JSON(JSONL)
+        TS-01. Глоссарий документа должен храниться в JSON по установленной схеме
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ts-011" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TS-01.1. Модель формирования глоссария должна выгружаться при переходе к другой модели
       
     </span>
   </a>
@@ -812,7 +823,7 @@
   <a href="#ts-07-ui" class="md-nav__link">
     <span class="md-ellipsis">
       
-        TS-07. Когда пользователь успешно загружает файл, в UI должна отображаться запись об этом
+        TS-07. После успешной загрузки UI должен показывать подтверждение
       
     </span>
   </a>
@@ -823,7 +834,7 @@
   <a href="#ts-08-ui" class="md-nav__link">
     <span class="md-ellipsis">
       
-        TS-08. Когда пользователь отменил перевод, результат отмены отображается в UI
+        TS-08. UI должен различать запрос отмены и завершённую отмену
       
     </span>
   </a>
@@ -831,10 +842,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#ts-09" class="md-nav__link">
+  <a href="#ts-09-ui" class="md-nav__link">
     <span class="md-ellipsis">
       
-        TS-09. Когда выполняется перевод, пользователь может наблюдать прогресс его выполнения
+        TS-09. UI должен отображать фактический прогресс задания
       
     </span>
   </a>
@@ -1168,10 +1179,21 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#ts-01-jsonjsonl" class="md-nav__link">
+  <a href="#ts-01-json" class="md-nav__link">
     <span class="md-ellipsis">
       
-        TS-01. Глоссарий хранится в формате JSON(JSONL)
+        TS-01. Глоссарий документа должен храниться в JSON по установленной схеме
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ts-011" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TS-01.1. Модель формирования глоссария должна выгружаться при переходе к другой модели
       
     </span>
   </a>
@@ -1237,7 +1259,7 @@
   <a href="#ts-07-ui" class="md-nav__link">
     <span class="md-ellipsis">
       
-        TS-07. Когда пользователь успешно загружает файл, в UI должна отображаться запись об этом
+        TS-07. После успешной загрузки UI должен показывать подтверждение
       
     </span>
   </a>
@@ -1248,7 +1270,7 @@
   <a href="#ts-08-ui" class="md-nav__link">
     <span class="md-ellipsis">
       
-        TS-08. Когда пользователь отменил перевод, результат отмены отображается в UI
+        TS-08. UI должен различать запрос отмены и завершённую отмену
       
     </span>
   </a>
@@ -1256,10 +1278,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#ts-09" class="md-nav__link">
+  <a href="#ts-09-ui" class="md-nav__link">
     <span class="md-ellipsis">
       
-        TS-09. Когда выполняется перевод, пользователь может наблюдать прогресс его выполнения
+        TS-09. UI должен отображать фактический прогресс задания
       
     </span>
   </a>
@@ -1284,100 +1306,141 @@
 
 
 <h1 id="_1">Технические истории<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h1>
-<h2 id="ts-01-jsonjsonl">TS-01. Глоссарий хранится в формате <code>JSON</code>(<code>JSONL</code>)<a class="headerlink" href="#ts-01-jsonjsonl" title="Permanent link">&para;</a></h2>
+<h2 id="ts-01-json">TS-01. Глоссарий документа должен храниться в JSON по установленной схеме<a class="headerlink" href="#ts-01-json" title="Permanent link">&para;</a></h2>
 <p>Статус: <code>draft</code>
-Область поставки: <code>MVP</code>.</p>
+Область поставки:
+- <code>MVP</code>.</p>
 <h3 id="_2">Формулировка<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h3>
 <blockquote>
-<p>Глоссарий хранится в формате <code>JSON</code> с жёсткой схемой — как локальное хранилище версий переводчика в рамках <code>MVP</code>.</p>
-<p>Глоссарий формируется один раз на документ. По окончании этапа формирования глоссария модель освобождает память под модель перевода.</p>
+<p>Глоссарий документа сохраняется локально в формате JSON по установленной схеме.</p>
+<p>Каждая сохранённая версия связана с документом и имеет идентификатор версии; редактирование и принятие выполняются по <code>F-REQ-08</code>.</p>
 </blockquote>
 <h3 id="_3">Критерии приёмки<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h3>
 <ul>
-<li>Файл глоссария валиден по зафиксированной JSON-схеме; невалидный файл отклоняется с ошибкой.</li>
-<li>На один документ формируется один глоссарий с идентификатором версии по <code>F-REQ-07</code>.</li>
-<li>После завершения этапа глоссария память, занятая моделью формирования, освобождена (<code>F-REQ-11</code>).</li>
+<li>JSON содержит обязательные поля по <code>F-REQ-07</code> и проходит проверку схемы.</li>
+<li>Документ и версия глоссария однозначно определяются по сохранённым данным.</li>
+<li>Невалидная редакция не сохраняется как допустимая версия.</li>
+<li>Перевод использует принятую версию, а не несохранённую редакцию.</li>
 </ul>
 <h3 id="_4">Проверка<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h3>
 <ul>
-<li>Модульный тест валидации файла по схеме, включая отказ для невалидного файла.</li>
-<li>Интеграционный тест освобождения памяти после этапа глоссария.</li>
+<li>Модульные тесты проверки JSON по схеме.</li>
+<li>Интеграционный тест сохранения, редактирования и принятия версии.</li>
+<li>Проверка передачи принятой версии в перевод.</li>
 </ul>
 <h3 id="_5">Связанные материалы<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h3>
 <ul>
-<li><code>F-REQ-07</code> — формирование и структура глоссария.</li>
-<li><code>F-REQ-11</code> — принцип <code>RoT</code>.</li>
-<li>Спецификация глоссария — требуется описать JSON-схему (см. <code>F-REQ-07</code>).</li>
+<li><code>F-REQ-07</code> — состав и формирование глоссария.</li>
+<li><code>F-REQ-08</code> — редактирование и принятие.</li>
+<li><code>NF-REQ-08</code> — локальное хранение артефактов.</li>
+</ul>
+<h3 id="_6">Примечания<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Управление загрузкой и выгрузкой модели не входит в эту историю.</li>
+</ul>
+<h2 id="ts-011">TS-01.1. Модель формирования глоссария должна выгружаться при переходе к другой модели<a class="headerlink" href="#ts-011" title="Permanent link">&para;</a></h2>
+<p>Статус: <code>draft</code>
+Область поставки:
+- <code>later</code>.</p>
+<h3 id="_7">Формулировка<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h3>
+<blockquote>
+<p>После сохранения сформированного глоссария модель, использованная для его формирования, выгружается, если следующий этап требует другую модель.</p>
+<p>Если следующий этап использует ту же модель, повторная загрузка не выполняется.</p>
+</blockquote>
+<h3 id="_8">Критерии приёмки<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h3>
+<ul>
+<li>При переходе к другой модели runtime подтверждает выгрузку предыдущей до загрузки следующей.</li>
+<li>При использовании той же модели лишняя выгрузка и повторная загрузка отсутствуют.</li>
+<li>Ошибка выгрузки фиксируется и не отображается как успешное переключение.</li>
+</ul>
+<h3 id="_9">Проверка<a class="headerlink" href="#_9" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Тест последовательности команд адаптеру для одинаковых и разных моделей.</li>
+<li>Интеграционный тест выгрузки с выбранным runtime.</li>
+</ul>
+<h3 id="_10">Связанные материалы<a class="headerlink" href="#_10" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>F-REQ-11</code> — политика переключения моделей.</li>
+<li><code>NF-REQ-06</code> — отображение переключения.</li>
+<li><code>TS-01</code> — сохранение глоссария.</li>
+</ul>
+<h3 id="_11">Примечания<a class="headerlink" href="#_11" title="Permanent link">&para;</a></h3>
+<ul>
+<li>В MVP обязательная выгрузка модели после формирования глоссария не требуется.</li>
+<li>Способ подтверждения выгрузки определяется для выбранного runtime.</li>
 </ul>
 <h2 id="ts-02-translategemma">TS-02. Когда используется модель <code>TranslateGemma</code>, должен применяться строгий шаблон промпта<a class="headerlink" href="#ts-02-translategemma" title="Permanent link">&para;</a></h2>
 <p>Статус: <code>draft</code>
-Область поставки: <code>MVP</code>.</p>
-<h3 id="_6">Формулировка<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h3>
+Область поставки: 
+- <code>MVP</code>.</p>
+<h3 id="_12">Формулировка<a class="headerlink" href="#_12" title="Permanent link">&para;</a></h3>
 <blockquote>
 <p>При использовании модели <code>TranslateGemma</code> промпт формируется строго по шаблону «Translate this from {src} to {tgt}: ...».</p>
 <p>Отклонение от шаблона недопустимо: модель переходит в режим диалога, и качество перевода падает.</p>
 </blockquote>
-<h3 id="_7">Критерии приёмки<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h3>
+<h3 id="_13">Критерии приёмки<a class="headerlink" href="#_13" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Генератор промпта для <code>TranslateGemma</code> формирует строки строго по шаблону; шаблон версионируется вместе с кодом.</li>
 <li>Изменение шаблона сопровождается контрольным прогоном качества перевода.</li>
 </ul>
-<h3 id="_8">Проверка<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h3>
+<h3 id="_14">Проверка<a class="headerlink" href="#_14" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Модульный тест генератора промпта на соответствие шаблону.</li>
 <li>Контрольный прогон на эталонных фрагментах при изменении шаблона.</li>
 </ul>
-<h3 id="_9">Связанные материалы<a class="headerlink" href="#_9" title="Permanent link">&para;</a></h3>
+<h3 id="_15">Связанные материалы<a class="headerlink" href="#_15" title="Permanent link">&para;</a></h3>
 <ul>
 <li><code>F-REQ-12</code> — модели локального инференса.</li>
 <li><code>TS-03</code> — ограничение размера чанка.</li>
 </ul>
 <h2 id="ts-03-pdf-2000">TS-03. Когда выполняется чанкование текста из pdf, размер одного чанка не должен превышать 2000 символов<a class="headerlink" href="#ts-03-pdf-2000" title="Permanent link">&para;</a></h2>
 <p>Статус: <code>draft</code>
-Область поставки: <code>MVP</code>.</p>
-<h3 id="_10">Формулировка<a class="headerlink" href="#_10" title="Permanent link">&para;</a></h3>
+Область поставки: 
+- <code>MVP</code>.</p>
+<h3 id="_16">Формулировка<a class="headerlink" href="#_16" title="Permanent link">&para;</a></h3>
 <blockquote>
 <p>При чанковании текста из <code>pdf</code> размер одного чанка не должен превышать 2000 символов; целевой диапазон — 500–1500 символов.</p>
 <p>Ограничение техническое для ряда моделей (<code>TranslateGemma</code>); для остальных моделей большой чанк ведёт к потере контекста.</p>
 </blockquote>
-<h3 id="_11">Критерии приёмки<a class="headerlink" href="#_11" title="Permanent link">&para;</a></h3>
+<h3 id="_17">Критерии приёмки<a class="headerlink" href="#_17" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Ни один чанк не превышает 2000 символов; превышение считается ошибкой подготовки.</li>
 <li>Разбиение не разрывает предложения и защищённые элементы по <code>F-REQ-15</code>.</li>
 <li>Лимит и целевой диапазон задаются конфигурацией пары «модель + runtime», а не константой в коде.</li>
 </ul>
-<h3 id="_12">Проверка<a class="headerlink" href="#_12" title="Permanent link">&para;</a></h3>
+<h3 id="_18">Проверка<a class="headerlink" href="#_18" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Модульный тест чанковщика: предельный размер, границы предложений, границы защищённых элементов.</li>
 <li>Расширить этап <code>verify</code> проверкой «количество предложений входа ≈ количеству предложений выхода» (отдельная ТИ).</li>
 </ul>
-<h3 id="_13">Связанные материалы<a class="headerlink" href="#_13" title="Permanent link">&para;</a></h3>
+<h3 id="_19">Связанные материалы<a class="headerlink" href="#_19" title="Permanent link">&para;</a></h3>
 <ul>
 <li><code>F-REQ-15</code> — защищённое содержимое.</li>
 <li><code>F-REQ-20</code> — учёт фрагментов.</li>
 </ul>
-<h3 id="_14">Примечания<a class="headerlink" href="#_14" title="Permanent link">&para;</a></h3>
+<h3 id="_20">Примечания<a class="headerlink" href="#_20" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Шаблон запроса и бюджет контекста следует проверять для конкретной пары «модель + runtime»</li>
 </ul>
 <h2 id="ts-04-dropdown">TS-04. Когда тематика выбрана в <code>dropdown</code>, модель должна подниматься в фоне<a class="headerlink" href="#ts-04-dropdown" title="Permanent link">&para;</a></h2>
 <p>Статус: <code>draft</code>
-Область поставки: <code>MVP</code>.</p>
-<h3 id="_15">Формулировка<a class="headerlink" href="#_15" title="Permanent link">&para;</a></h3>
+Область поставки:
+- <code>MVP</code>.</p>
+<h3 id="_21">Формулировка<a class="headerlink" href="#_21" title="Permanent link">&para;</a></h3>
 <blockquote>
 <p>При выборе тематики в <code>dropdown</code> соответствующая модель поднимается в фоне — параллельно с <code>ingest</code>, до нажатия кнопки начала перевода.</p>
 </blockquote>
-<h3 id="_16">Критерии приёмки<a class="headerlink" href="#_16" title="Permanent link">&para;</a></h3>
+<h3 id="_22">Критерии приёмки<a class="headerlink" href="#_22" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Загрузка модели инициируется событием выбора тематики без ожидания команды перевода.</li>
 <li>К моменту нажатия «Начать перевод» модель либо готова (<code>TS-05</code>), либо пользователь видит статус переключения по <code>NF-REQ-06</code>.</li>
 <li>Фоновая загрузка не блокирует загрузку и обработку документа.</li>
 </ul>
-<h3 id="_17">Проверка<a class="headerlink" href="#_17" title="Permanent link">&para;</a></h3>
+<h3 id="_23">Проверка<a class="headerlink" href="#_23" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Интеграционный тест с замером таймингов: выбор тематики → начало загрузки модели → готовность до/после команды перевода.</li>
 </ul>
-<h3 id="_18">Связанные материалы<a class="headerlink" href="#_18" title="Permanent link">&para;</a></h3>
+<h3 id="_24">Связанные материалы<a class="headerlink" href="#_24" title="Permanent link">&para;</a></h3>
 <ul>
 <li><code>U-REQ-06</code> — выбор тематики.</li>
 <li><code>TS-05</code> — сигнал готовности модели.</li>
@@ -1386,26 +1449,27 @@
 </ul>
 <h2 id="ts-05">TS-05. Когда пользователь выбрал тематику перевода, отображается надпись "модель готова"<a class="headerlink" href="#ts-05" title="Permanent link">&para;</a></h2>
 <p>Статус: <code>draft</code>
-Область поставки: <code>MVP</code>.</p>
-<h3 id="_19">Формулировка<a class="headerlink" href="#_19" title="Permanent link">&para;</a></h3>
+Область поставки: 
+- <code>MVP</code>.</p>
+<h3 id="_25">Формулировка<a class="headerlink" href="#_25" title="Permanent link">&para;</a></h3>
 <blockquote>
 <p>Когда пользователь выбрал тематику перевода и модель фактически загружена, отображается надпись «<strong>модель готова</strong>».</p>
 <p>UX-честность: пользователь видит, почему первые секунды ничего не происходит.</p>
 </blockquote>
-<h3 id="_20">Критерии приёмки<a class="headerlink" href="#_20" title="Permanent link">&para;</a></h3>
+<h3 id="_26">Критерии приёмки<a class="headerlink" href="#_26" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Надпись «<strong>модель готова</strong>» отображается только после подтверждённой готовности модели, а не по факту выбора тематики.</li>
 <li><code>themes.yaml</code> определяет доступные тематики и их настройки. </li>
 <li>Выбранная пользователем тематика сохраняется в параметрах задания и не изменяет общий конфигурационный файл.</li>
 <li>Повторный выбор той же тематики не вызывает повторную загрузку модели — идемпотентность.</li>
 </ul>
-<h3 id="_21">Проверка<a class="headerlink" href="#_21" title="Permanent link">&para;</a></h3>
+<h3 id="_27">Проверка<a class="headerlink" href="#_27" title="Permanent link">&para;</a></h3>
 <ul>
 <li>UI-тест появления надписи после фактической готовности.</li>
 <li>Тест идемпотентности повторного выбора тематики.</li>
-<li>Проверка, что смена тематики — правка только конфигурационного файла.</li>
+<li>Проверка, что смена тематики — правка изменяет параметры текущего задания, но не изменяет <code>themes.yaml</code>.</li>
 </ul>
-<h3 id="_22">Связанные материалы<a class="headerlink" href="#_22" title="Permanent link">&para;</a></h3>
+<h3 id="_28">Связанные материалы<a class="headerlink" href="#_28" title="Permanent link">&para;</a></h3>
 <ul>
 <li><code>NF-REQ-06</code> — ожидание при переключении модели.</li>
 <li><code>U-REQ-06</code> — выбор тематики.</li>
@@ -1413,8 +1477,9 @@
 </ul>
 <h2 id="ts-06">TS-06. Когда появляется событие задания, оно должно записываться в структурированный лог с идентификатором задания<a class="headerlink" href="#ts-06" title="Permanent link">&para;</a></h2>
 <p>Статус: <code>draft</code>
-Область поставки: <code>MVP</code>.</p>
-<h3 id="_23">Формулировка<a class="headerlink" href="#_23" title="Permanent link">&para;</a></h3>
+Область поставки: 
+- <code>MVP</code>.</p>
+<h3 id="_29">Формулировка<a class="headerlink" href="#_29" title="Permanent link">&para;</a></h3>
 <blockquote>
 <p>Каждое задание получает идентификатор задания. События обработки записываются в структурированный машиночитаемый лог.</p>
 <p>Запись лога содержит время, идентификатор задания, этап (имя состояния по <code>NF-REQ-07</code>), уровень и тип события.</p>
@@ -1422,46 +1487,106 @@
 <p>Вызовы LLM фиксируются с метаданными (модель, этап, способ запуска, usage) согласованно с учётом токенов.</p>
 <p>Полный текст документа в лог не записывается - допускаются идентификаторы элементов и отрывки ограниченной длины.</p>
 </blockquote>
-<h3 id="_24">Критерии приёмки<a class="headerlink" href="#_24" title="Permanent link">&para;</a></h3>
+<h3 id="_30">Критерии приёмки<a class="headerlink" href="#_30" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Все записи одного задания содержат общий идентификатор задания и извлекаются по нему полностью.</li>
 <li>По идентификатору из сообщения об ошибке находится соответствующая запись лога с этапом и причиной.</li>
 <li>Уровень детализации лога меняется конфигурацией без правки кода.</li>
 <li>Формат записей зафиксирован и проверяем; записи вызовов LLM согласованы с данными по <code>U-REQ-08</code>.</li>
 </ul>
-<h3 id="_25">Проверка<a class="headerlink" href="#_25" title="Permanent link">&para;</a></h3>
+<h3 id="_31">Проверка<a class="headerlink" href="#_31" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Модульный тест формата записей и обязательных полей.</li>
 <li>Интеграционный тест: инжектированная ошибка этапа → запись лога, сопоставимая с сообщением пользователю.</li>
 <li>Проверка извлечения полного журнала задания по его идентификатору.</li>
 </ul>
-<h3 id="_26">Связанные материалы<a class="headerlink" href="#_26" title="Permanent link">&para;</a></h3>
+<h3 id="_32">Связанные материалы<a class="headerlink" href="#_32" title="Permanent link">&para;</a></h3>
 <ul>
 <li><code>U-REQ-05</code> — связь пользовательских сообщений с логом.</li>
 <li><code>NF-REQ-07</code> — именование состояний, используемое в записях.</li>
 <li><code>docs/requirements/llm-usage-accounting.md</code> — совместимость метаданных вызовов LLM.</li>
 <li><code>F-REQ-20</code> — отчёт обработки поверх журнала событий.</li>
 </ul>
-<h3 id="_27">Примечания<a class="headerlink" href="#_27" title="Permanent link">&para;</a></h3>
+<h2 id="ts-07-ui">TS-07. После успешной загрузки UI должен показывать подтверждение<a class="headerlink" href="#ts-07-ui" title="Permanent link">&para;</a></h2>
+<p>Статус: <code>draft</code>
+Область поставки:
+- <code>MVP</code>.</p>
+<h3 id="_33">Формулировка<a class="headerlink" href="#_33" title="Permanent link">&para;</a></h3>
+<blockquote>
+<p>После подтверждённого сохранения оригинала backend возвращает идентификатор задания, а UI показывает имя файла и сообщение «<strong>Файл загружен</strong>».</p>
+<p>Выбор файла в веб-браузере без успешного сохранения не считается завершённой загрузкой.</p>
+</blockquote>
+<h3 id="_34">Критерии приёмки<a class="headerlink" href="#_34" title="Permanent link">&para;</a></h3>
 <ul>
-<li>В рамках <code>MVP</code>.</li>
+<li>Сообщение появляется только после успешного ответа backend.</li>
+<li>При ошибке вместо подтверждения показана причина по <code>U-REQ-02</code>.</li>
+<li>Подтверждение связано с текущим заданием и выбранным файлом.</li>
 </ul>
-<h2 id="ts-07-ui">TS-07. Когда пользователь успешно загружает файл, в UI должна отображаться запись об этом<a class="headerlink" href="#ts-07-ui" title="Permanent link">&para;</a></h2>
-<p>Статус: <code>draft</code>
-Область поставки: <code>MVP</code>.</p>
-<h2 id="ts-08-ui">TS-08. Когда пользователь отменил перевод, результат отмены отображается в UI<a class="headerlink" href="#ts-08-ui" title="Permanent link">&para;</a></h2>
-<p>Статус: <code>draft</code>
-Область поставки: <code>MVP</code>.</p>
-<h3 id="_28">Связанные материалы<a class="headerlink" href="#_28" title="Permanent link">&para;</a></h3>
+<h3 id="_35">Проверка<a class="headerlink" href="#_35" title="Permanent link">&para;</a></h3>
 <ul>
-<li><code>U-REQ-09</code> — пользователь может отменить перевод в любой момент.</li>
+<li>UI-тест успешной загрузки, ошибки сохранения и замены выбранного файла.</li>
 </ul>
-<h2 id="ts-09">TS-09. Когда выполняется перевод, пользователь может наблюдать прогресс его выполнения<a class="headerlink" href="#ts-09" title="Permanent link">&para;</a></h2>
-<p>Статус: <code>draft</code>
-Область поставки: <code>MVP</code>.</p>
-<h3 id="_29">Связанные материалы<a class="headerlink" href="#_29" title="Permanent link">&para;</a></h3>
+<h3 id="_36">Связанные материалы<a class="headerlink" href="#_36" title="Permanent link">&para;</a></h3>
 <ul>
-<li><code>U-REQ-04</code> — прогресс выполнения обработки документа.</li>
+<li><code>U-REQ-01</code>, </li>
+<li><code>U-REQ-02</code>, </li>
+<li><code>F-REQ-13</code>, </li>
+<li><code>TS-06</code>.</li>
+</ul>
+<h2 id="ts-08-ui">TS-08. UI должен различать запрос отмены и завершённую отмену<a class="headerlink" href="#ts-08-ui" title="Permanent link">&para;</a></h2>
+<p>Статус: <code>draft</code>
+Область поставки:
+- <code>MVP</code>.</p>
+<h3 id="_37">Формулировка<a class="headerlink" href="#_37" title="Permanent link">&para;</a></h3>
+<blockquote>
+<p>После команды отмены UI показывает «<strong>Отмена запрошена</strong>», а после подтверждения backend — «<strong>Обработка отменен</strong>а».</p>
+<p>До подтверждения UI не сообщает, что выполняющийся этап уже остановлен.</p>
+</blockquote>
+<h3 id="_38">Критерии приёмки<a class="headerlink" href="#_38" title="Permanent link">&para;</a></h3>
+<ul>
+<li>После запроса повторная команда отмены не создаёт дублирующих действий.</li>
+<li>Состояние «<strong>Обработка отменена</strong>» отображается только после подтверждения backend.</li>
+<li>После завершённой отмены недоступны продолжение и повтор этапа старого задания.</li>
+</ul>
+<h3 id="_39">Проверка<a class="headerlink" href="#_39" title="Permanent link">&para;</a></h3>
+<ul>
+<li>UI-тест отмены во время выполнения и ожидания решения.</li>
+<li>Тест повторного нажатия и конкурирующего завершения задания.</li>
+</ul>
+<h3 id="_40">Связанные материалы<a class="headerlink" href="#_40" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>U-REQ-09</code>, </li>
+<li><code>F-REQ-08</code>, </li>
+<li><code>F-REQ-19</code>.</li>
+<li><code>docs/architecture/task-lifecycle.md</code>.</li>
+</ul>
+<h2 id="ts-09-ui">TS-09. UI должен отображать фактический прогресс задания<a class="headerlink" href="#ts-09-ui" title="Permanent link">&para;</a></h2>
+<p>Статус: <code>draft</code>
+Область поставки:
+- <code>MVP</code>.</p>
+<h3 id="_41">Формулировка<a class="headerlink" href="#_41" title="Permanent link">&para;</a></h3>
+<blockquote>
+<p>UI отображает текущий этап и состояние, полученные от backend; при известном объёме работы показываются числа завершённых и общих элементов.</p>
+<p>Если объём неизвестен, отображается индикатор выполнения без вымышленного процента и времени завершения.</p>
+</blockquote>
+<h3 id="_42">Критерии приёмки<a class="headerlink" href="#_42" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Смена этапа backend отражается без ручного обновления страницы.</li>
+<li>Числовой прогресс соответствует backend и не показывает 100% до завершения соответствующей работы.</li>
+<li>Ожидание пользователя, ошибка и отмена отображаются отдельно от выполнения.</li>
+</ul>
+<h3 id="_43">Проверка<a class="headerlink" href="#_43" title="Permanent link">&para;</a></h3>
+<ul>
+<li>UI-тест последовательности событий с известным и неизвестным объёмом работы.</li>
+<li>Тест ожидания решения, ошибки и отмены.</li>
+</ul>
+<h3 id="_44">Связанные материалы<a class="headerlink" href="#_44" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>U-REQ-04</code>, </li>
+<li><code>F-REQ-06</code>, </li>
+<li><code>TS-06</code>, </li>
+<li><code>TS-08</code>.</li>
+<li><code>docs/architecture/task-lifecycle.md</code>.</li>
 </ul>
 
 
@@ -1483,7 +1608,7 @@
     <span class="md-icon" title="Последнее обновление">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="6 декабря 2026 г. 10:40:02 UTC">6 декабря 2026 г.</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="12 декабря 2026 г. 21:11:41 UTC">12 декабря 2026 г.</span>
   </span>
 
     

@@ -720,10 +720,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#nf-req-04" class="md-nav__link">
+  <a href="#nf-req-04-docker-compose" class="md-nav__link">
     <span class="md-ellipsis">
       
-        NF-REQ-04. Запуск приложения должен осуществляться с одной рабочей станции
+        NF-REQ-04. Приложение должно запускаться на одной станции через Docker Compose
       
     </span>
   </a>
@@ -767,7 +767,29 @@
   <a href="#nf-req-08" class="md-nav__link">
     <span class="md-ellipsis">
       
-        NF-REQ-08. Переведённые документы хранятся локально на сервере запуска приложения
+        NF-REQ-08. Артефакты обработки должны храниться локально
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#nf-req-081" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        NF-REQ-08.1. Артефакты разных заданий должны храниться раздельно
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#nf-req-082" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        NF-REQ-08.2. Хранение может быть вынесено во внешнее объектное хранилище
       
     </span>
   </a>
@@ -786,6 +808,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#nf-req-091-ocr" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        NF-REQ-09.1. Настройки OCR должны храниться в контроле версий
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#nf-req-10" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -797,10 +830,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#nf-req-11-ui-" class="md-nav__link">
+  <a href="#nf-req-11-ui" class="md-nav__link">
     <span class="md-ellipsis">
       
-        NF-REQ-11. В качестве UI-основы должен использоваться сервис с наиболее простой реализацией
+        NF-REQ-11. UI должен использовать минимальную достаточную технологическую основу
       
     </span>
   </a>
@@ -1223,10 +1256,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#nf-req-04" class="md-nav__link">
+  <a href="#nf-req-04-docker-compose" class="md-nav__link">
     <span class="md-ellipsis">
       
-        NF-REQ-04. Запуск приложения должен осуществляться с одной рабочей станции
+        NF-REQ-04. Приложение должно запускаться на одной станции через Docker Compose
       
     </span>
   </a>
@@ -1270,7 +1303,29 @@
   <a href="#nf-req-08" class="md-nav__link">
     <span class="md-ellipsis">
       
-        NF-REQ-08. Переведённые документы хранятся локально на сервере запуска приложения
+        NF-REQ-08. Артефакты обработки должны храниться локально
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#nf-req-081" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        NF-REQ-08.1. Артефакты разных заданий должны храниться раздельно
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#nf-req-082" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        NF-REQ-08.2. Хранение может быть вынесено во внешнее объектное хранилище
       
     </span>
   </a>
@@ -1289,6 +1344,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#nf-req-091-ocr" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        NF-REQ-09.1. Настройки OCR должны храниться в контроле версий
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#nf-req-10" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1300,10 +1366,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#nf-req-11-ui-" class="md-nav__link">
+  <a href="#nf-req-11-ui" class="md-nav__link">
     <span class="md-ellipsis">
       
-        NF-REQ-11. В качестве UI-основы должен использоваться сервис с наиболее простой реализацией
+        NF-REQ-11. UI должен использовать минимальную достаточную технологическую основу
       
     </span>
   </a>
@@ -1330,7 +1396,8 @@
 <h1 id="_1">Ограничения и нефункциональные требования<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h1>
 <h2 id="nf-req-01-api">NF-REQ-01. Допускается возможность запуска моделей либо локально, либо по API<a class="headerlink" href="#nf-req-01-api" title="Permanent link">&para;</a></h2>
 <p>Статус: <code>draft</code>
-Область поставки: <code>MVP</code>.</p>
+Область поставки:
+- <code>MVP</code>.</p>
 <h3 id="_2">Формулировка<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h3>
 <blockquote>
 <p>Способ запуска модели (локальный runtime либо вызов по API) определяется конфигурацией и скрыт за адаптером модели.</p>
@@ -1352,272 +1419,380 @@
 <li><code>F-REQ-12</code> — модели локального инференса.</li>
 <li><code>docs/adr/ADR-001-local-workflow.md</code> — заменяемость runtime через адаптер.</li>
 </ul>
-<p>Примечание:
-  - Нужен модуль-адаптер.</p>
+<h3 id="_6">Примечания<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Нужен модуль-адаптер.</li>
+</ul>
 <h2 id="nf-req-02-langgraph">NF-REQ-02. Для оркестрации процесса перевода используется LangGraph<a class="headerlink" href="#nf-req-02-langgraph" title="Permanent link">&para;</a></h2>
 <p>Статус: <code>draft</code>
-Область поставки: <code>MVP</code>.</p>
-<h3 id="_6">Формулировка<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h3>
+Область поставки: 
+- <code>MVP</code>.</p>
+<h3 id="_7">Формулировка<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h3>
 <blockquote>
 <p>Оркестрация этапов перевода, ожидание решений пользователя и переходы состояний реализуются средствами LangGraph.</p>
 <p>LangGraph отвечает за workflow; бизнес-логика перевода, обработки документов и экспорта находится в отдельных компонентах.</p>
 </blockquote>
-<h3 id="_7">Критерии приёмки<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h3>
+<h3 id="_8">Критерии приёмки<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Этапы и переходы описаны графом LangGraph; состояния именованы по <code>NF-REQ-07</code>.</li>
 <li>Состояния ожидания пользователя (<code>F-REQ-08</code>, <code>F-REQ-19</code>) реализованы штатными средствами приостановки workflow.</li>
 <li>Workflow проходит контрольный сценарий с адаптером-заглушкой.</li>
 </ul>
-<h3 id="_8">Проверка<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h3>
+<h3 id="_9">Проверка<a class="headerlink" href="#_9" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Интеграционный тест контрольного сценария включая приостановку и возобновление.</li>
 <li>Ревью: отсутствие логики перевода в узлах графа.</li>
 </ul>
-<h3 id="_9">Связанные материалы<a class="headerlink" href="#_9" title="Permanent link">&para;</a></h3>
+<h3 id="_10">Связанные материалы<a class="headerlink" href="#_10" title="Permanent link">&para;</a></h3>
 <ul>
 <li><code>F-REQ-06</code> — отображение состояний в UI.</li>
 <li><code>docs/adr/ADR-001-local-workflow.md</code> — границы компонентов.</li>
 </ul>
 <h2 id="nf-req-03">NF-REQ-03. Для функционирования приложения должны использоваться только библиотеки и пакеты с открытыми исходными текстами<a class="headerlink" href="#nf-req-03" title="Permanent link">&para;</a></h2>
 <p>Статус: <code>draft</code>
-Область поставки: <code>MVP</code>.</p>
-<h3 id="_10">Формулировка<a class="headerlink" href="#_10" title="Permanent link">&para;</a></h3>
+Область поставки: 
+- <code>MVP</code>.</p>
+<h3 id="_11">Формулировка<a class="headerlink" href="#_11" title="Permanent link">&para;</a></h3>
 <blockquote>
 <p>Все библиотеки и пакеты, используемые приложением, должны распространяться с открытыми исходными текстами под лицензиями, допускающими использование в проекте.</p>
 </blockquote>
-<h3 id="_11">Критерии приёмки<a class="headerlink" href="#_11" title="Permanent link">&para;</a></h3>
+<h3 id="_12">Критерии приёмки<a class="headerlink" href="#_12" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Дерево зависимостей содержит только пакеты с проверяемыми открытыми лицензиями; перечень зафиксирован в репозитории.</li>
 <li>Добавление зависимости с неподходящей или неопределённой лицензией блокирует сборку.</li>
 <li>Требование относится и к runtime инференса; к моделям применяется отдельно <code>NF-REQ-05</code>.</li>
 </ul>
-<h3 id="_12">Проверка<a class="headerlink" href="#_12" title="Permanent link">&para;</a></h3>
+<h3 id="_13">Проверка<a class="headerlink" href="#_13" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Автоматизированная проверка лицензий зависимостей (например, <code>pip-licenses</code>) в CI.</li>
 <li>Ревью отчёта проверки при изменении зависимостей.</li>
 </ul>
-<h3 id="_13">Связанные материалы<a class="headerlink" href="#_13" title="Permanent link">&para;</a></h3>
+<h3 id="_14">Связанные материалы<a class="headerlink" href="#_14" title="Permanent link">&para;</a></h3>
 <ul>
 <li><code>NF-REQ-05</code> — лицензии моделей.</li>
 </ul>
-<h2 id="nf-req-04">NF-REQ-04. Запуск приложения должен осуществляться с одной рабочей станции<a class="headerlink" href="#nf-req-04" title="Permanent link">&para;</a></h2>
+<h2 id="nf-req-04-docker-compose">NF-REQ-04. Приложение должно запускаться на одной станции через Docker Compose<a class="headerlink" href="#nf-req-04-docker-compose" title="Permanent link">&para;</a></h2>
 <p>Статус: <code>draft</code>
-Область поставки: <code>MVP</code>.</p>
-<h3 id="_14">Формулировка<a class="headerlink" href="#_14" title="Permanent link">&para;</a></h3>
+Область поставки:
+- <code>MVP</code>.</p>
+<h3 id="_15">Формулировка<a class="headerlink" href="#_15" title="Permanent link">&para;</a></h3>
 <blockquote>
-<p>Запуск приложения должен осуществляться с одной рабочей станции.</p>
-<p>В качестве рабочей станции для MVP используется MacBook M5 Pro (Silicon, 64 Gb RAM, 1Tb SSD)</p>
-<p>В качестве средств запуска приложения необходимо использовать инструменты контейнеризации (docker/docker-compose с учётом MacOS), способные оркестрировать в том числе LLM.</p>
-<p>Инструменты типа <code>k8s</code> использовать не требуется ввиду их повышенной сложности для подобного локального приложения.</p>
+<p>После подготовки конфигурации приложение запускается командой <code>docker compose up --build</code> на целевой рабочей станции.</p>
+<p>Compose запускает контейнеризованные компоненты приложения; локальный runtime модели может работать на хосте, если это предусмотрено согласованной схемой запуска.</p>
 </blockquote>
-<h3 id="_15">Критерии приёмки<a class="headerlink" href="#_15" title="Permanent link">&para;</a></h3>
+<h3 id="_16">Критерии приёмки<a class="headerlink" href="#_16" title="Permanent link">&para;</a></h3>
 <ul>
-<li>Приложение запускается одной командой <code>docker-compose</code> на рабочей станции MVP (MacBook M5 Pro, 64 Gb RAM) по <code>docs/runbooks/runbook.md</code>.</li>
-<li>Для запуска не требуются внешние обязательные сервисы и оркестраторы.</li>
-<li>Суммарное потребление памяти при обработке контрольного документа не превышает ресурсов станции с учётом <code>F-REQ-11</code>.</li>
+<li>Конфигурация Compose находится в репозитории, порядок подготовки описан в <code>docs/runbooks/runbook.md</code>.</li>
+<li>После запуска доступен UI и выполняется контрольный сценарий с адаптером-заглушкой.</li>
+<li>Для локального инференса отдельно проверяется соединение контейнера приложения с выбранным runtime.</li>
+<li>Артефакты сохраняются по <code>NF-REQ-08</code> и не теряются при обычной остановке контейнеров.</li>
+<li>Kubernetes и отдельная серверная станция для запуска не требуются.</li>
 </ul>
-<h3 id="_16">Проверка<a class="headerlink" href="#_16" title="Permanent link">&para;</a></h3>
+<h3 id="_17">Проверка<a class="headerlink" href="#_17" title="Permanent link">&para;</a></h3>
 <ul>
-<li>Чистый запуск по <code>docs/runbooks/runbook.md</code> на целевой станции с последующим контрольным переводом.</li>
-<li>Замер пикового потребления памяти при переводе контрольного документа.</li>
-</ul>
-<h3 id="_17">Примечания<a class="headerlink" href="#_17" title="Permanent link">&para;</a></h3>
-<ul>
-<li>Границу «контейнер приложения → локальный runtime» нужно проверить отдельно.</li>
+<li>Запуск по инструкции из чистой копии репозитория.</li>
+<li>Контрольный сценарий с заглушкой и отдельный тест соединения с локальным runtime.</li>
+<li>Остановка и повторный запуск с проверкой сохранности файлов.</li>
 </ul>
 <h3 id="_18">Связанные материалы<a class="headerlink" href="#_18" title="Permanent link">&para;</a></h3>
 <ul>
 <li><code>F-REQ-11</code> — выгрузка простаивающих моделей.</li>
 <li><code>docs/runbooks/runbook.md</code> — инструкция запуска.</li>
-<li><code>docs/architecture.md</code> — нерешённый вопрос границы контейнеризации.</li>
+<li><code>CON-01</code>, </li>
+<li><code>NF-REQ-08</code>.</li>
+<li><code>docs/architecture/backend-pipeline.md</code>.</li>
+</ul>
+<h3 id="_19">Примечания<a class="headerlink" href="#_19" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Целевая станция: MacBook M5 Pro, 64 GB RAM, 1 TB SSD.</li>
+<li>Размещение runtime на хосте или в контейнере выбирается отдельно; этим требованием конкретный runtime не назначается.</li>
 </ul>
 <h2 id="nf-req-05-llm">NF-REQ-05. LLM, используемые локально, должны обладать подходящими лицензиями для работы без ограничений и с открытыми весами<a class="headerlink" href="#nf-req-05-llm" title="Permanent link">&para;</a></h2>
 <p>Статус: <code>draft</code>
-Область поставки: <code>MVP</code>.</p>
-<h3 id="_19">Формулировка<a class="headerlink" href="#_19" title="Permanent link">&para;</a></h3>
+Область поставки: 
+- <code>MVP</code>.</p>
+<h3 id="_20">Формулировка<a class="headerlink" href="#_20" title="Permanent link">&para;</a></h3>
 <blockquote>
 <p>LLM, используемые локально, должны обладать подходящими лицензиями для работы без коммерческого использования.</p>
 <p>У LLM должны быть открыты веса для локального инференса.</p>
 </blockquote>
-<h3 id="_20">Критерии приёмки<a class="headerlink" href="#_20" title="Permanent link">&para;</a></h3>
+<h3 id="_21">Критерии приёмки<a class="headerlink" href="#_21" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Для каждой модели из реестра <code>docs/architecture.md</code> зафиксирована лицензия и подтверждена допустимость локального инференса.</li>
 <li>Веса модели скачиваемы и запускаются локально на рабочей станции по <code>NF-REQ-04</code>.</li>
 <li>Модель без подтверждённой лицензии не подключается к приложению.</li>
 </ul>
-<h3 id="_21">Проверка<a class="headerlink" href="#_21" title="Permanent link">&para;</a></h3>
+<h3 id="_22">Проверка<a class="headerlink" href="#_22" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Ревью реестра моделей: наличие лицензии и результатов локального запуска для каждой записи.</li>
 <li>Контрольный запуск каждой подключаемой модели локально.</li>
 </ul>
-<h3 id="_22">Связанные материалы<a class="headerlink" href="#_22" title="Permanent link">&para;</a></h3>
+<h3 id="_23">Связанные материалы<a class="headerlink" href="#_23" title="Permanent link">&para;</a></h3>
 <ul>
 <li><code>F-REQ-12</code> — реестр моделей и выбор через <code>ADR-003</code>.</li>
 <li><code>NF-REQ-03</code> — лицензии библиотек.</li>
 </ul>
 <h2 id="nf-req-06">NF-REQ-06. Допустимо ожидание при переключении модели<a class="headerlink" href="#nf-req-06" title="Permanent link">&para;</a></h2>
 <p>Статус: <code>draft</code>
-Область поставки: <code>MVP</code>.</p>
-<h3 id="_23">Формулировка<a class="headerlink" href="#_23" title="Permanent link">&para;</a></h3>
+Область поставки: 
+- <code>MVP</code>.</p>
+<h3 id="_24">Формулировка<a class="headerlink" href="#_24" title="Permanent link">&para;</a></h3>
 <blockquote>
 <p>Допустимо ожидание при переключении модели: не миллисекунды, а секунды.</p>
 <p>С точки зрения пользователя функциональные кнопки не должны быть активными в момент переключения. Исключение для общей блокировки - кнопка отмены (см. <code>U-REQ-09</code>)
 При простое более двух секунд должна появляться надпись "<em>идёт переключение моделей</em>".</p>
 <p>После надпись меняется на "модель готова" (см. <code>TS-05</code>)</p>
 </blockquote>
-<h3 id="_24">Критерии приёмки<a class="headerlink" href="#_24" title="Permanent link">&para;</a></h3>
+<h3 id="_25">Критерии приёмки<a class="headerlink" href="#_25" title="Permanent link">&para;</a></h3>
 <ul>
-<li>Во время переключения модели функциональные кнопки неактивны.</li>
+<li>Во время переключения модели недоступны действия, требующие её готовности; отмена остаётся доступной по <code>U-REQ-09</code>.</li>
 <li>При ожидании более двух секунд отображается надпись «<em>идёт переключение моделей</em>», по готовности — «модель готова» (<code>TS-05</code>).</li>
 <li>Переключение не прерывает уже выполняющийся этап и не приводит к запуску перевода на незагруженной модели.</li>
 </ul>
-<h3 id="_25">Проверка<a class="headerlink" href="#_25" title="Permanent link">&para;</a></h3>
+<h3 id="_26">Проверка<a class="headerlink" href="#_26" title="Permanent link">&para;</a></h3>
 <ul>
 <li>UI-тест переключения модели с замером времени появления надписей.</li>
 <li>Интеграционный тест: запуск перевода блокируется до фактической готовности модели.</li>
 </ul>
-<h3 id="_26">Связанные материалы<a class="headerlink" href="#_26" title="Permanent link">&para;</a></h3>
+<h3 id="_27">Связанные материалы<a class="headerlink" href="#_27" title="Permanent link">&para;</a></h3>
 <ul>
 <li><code>TS-04</code>, <code>TS-05</code> — фоновая загрузка и сигнал готовности.</li>
 <li><code>F-REQ-11</code> — принцип <code>RoT</code>.</li>
+<li><code>U-REQ-09</code> - кнопка отмены.</li>
 <li><code>docs/requirements/technical-stories.md</code></li>
 </ul>
 <h2 id="nf-req-07-state-langgraph-pep8-snake_case">NF-REQ-07. Каждый <code>State</code> в LangGraph должен использовать согласно <code>PEP8</code> snake_case с упоминанием функционального назначения из требований<a class="headerlink" href="#nf-req-07-state-langgraph-pep8-snake_case" title="Permanent link">&para;</a></h2>
 <p>Статус: <code>draft</code>
-Область поставки: <code>MVP</code>.</p>
-<h3 id="_27">Формулировка<a class="headerlink" href="#_27" title="Permanent link">&para;</a></h3>
+Область поставки: 
+- <code>MVP</code>.</p>
+<h3 id="_28">Формулировка<a class="headerlink" href="#_28" title="Permanent link">&para;</a></h3>
 <blockquote>
 <p>Каждый <code>State</code> в LangGraph должен использовать согласно <code>PEP8</code> snake_case с упоминанием функционального назначения из требований</p>
 </blockquote>
-<h3 id="_28">Критерии приёмки<a class="headerlink" href="#_28" title="Permanent link">&para;</a></h3>
+<h3 id="_29">Критерии приёмки<a class="headerlink" href="#_29" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Все состояния workflow названы в <code>snake_case</code> и содержат указание на функциональное назначение из требований.</li>
 <li>Соответствие состояния требованию зафиксировано в схеме workflow или сопроводительной таблице.</li>
 <li>Состояние без русскоязычного пояснения для UI отсутствует (<code>F-REQ-06</code>).</li>
 </ul>
-<h3 id="_29">Проверка<a class="headerlink" href="#_29" title="Permanent link">&para;</a></h3>
+<h3 id="_30">Проверка<a class="headerlink" href="#_30" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Код-ревью по чек-листу именования при изменении графа.</li>
 <li>Сопоставление списка состояний со схемой workflow и отображаемыми пояснениями.</li>
 </ul>
-<h3 id="_30">Связанные материалы<a class="headerlink" href="#_30" title="Permanent link">&para;</a></h3>
+<h3 id="_31">Связанные материалы<a class="headerlink" href="#_31" title="Permanent link">&para;</a></h3>
 <ul>
 <li><code>NF-REQ-02</code> — LangGraph.</li>
 <li><code>F-REQ-06</code> — отображение этапов в UI.</li>
 </ul>
-<h2 id="nf-req-08">NF-REQ-08. Переведённые документы хранятся локально на сервере запуска приложения<a class="headerlink" href="#nf-req-08" title="Permanent link">&para;</a></h2>
+<h2 id="nf-req-08">NF-REQ-08. Артефакты обработки должны храниться локально<a class="headerlink" href="#nf-req-08" title="Permanent link">&para;</a></h2>
 <p>Статус: <code>draft</code>
-Область поставки: <code>MVP</code>.</p>
-<h3 id="_31">Формулировка<a class="headerlink" href="#_31" title="Permanent link">&para;</a></h3>
+Область поставки:
+- <code>MVP</code>.</p>
+<h3 id="_32">Формулировка<a class="headerlink" href="#_32" title="Permanent link">&para;</a></h3>
 <blockquote>
-<p>Переведённые документы хранятся локально на сервере запуска приложения.</p>
-<p>Например, в директории <code>depositary</code> текущего репозитория.</p>
-<p>Документы должны храниться упорядоченно в директориях по выделенному признаку (например, каталог по датам)</p>
+<p>Оригинал, извлечённое представление, глоссарий и результаты обработки хранятся локально в каталоге данных, заданном конфигурацией.</p>
+<p>Каталог подключается к контейнеру как постоянное хранилище; остановка или пересоздание контейнера без удаления данных не уничтожает артефакты.</p>
 </blockquote>
-<h3 id="_32">Критерии приёмки<a class="headerlink" href="#_32" title="Permanent link">&para;</a></h3>
+<h3 id="_33">Критерии приёмки<a class="headerlink" href="#_33" title="Permanent link">&para;</a></h3>
 <ul>
-<li>Переведённые документы сохраняются в директории <code>depositary</code> репозитория с вложенным каталогом по дате перевода.</li>
-<li>Структура каталогов создаётся автоматически при первом сохранении.</li>
-<li>Имя файла формируется по шаблону <code>U-REQ-10</code>; при совпадении имён конфликт разрешается явно, без перезаписи.</li>
+<li>Артефакты сохраняются вне временной файловой системы контейнера.</li>
+<li>После пересоздания контейнера сохранённые файлы доступны.</li>
+<li>Ошибка записи отображается как ошибка этапа, а не как успешное сохранение.</li>
 </ul>
-<h3 id="_33">Проверка<a class="headerlink" href="#_33" title="Permanent link">&para;</a></h3>
+<h3 id="_34">Проверка<a class="headerlink" href="#_34" title="Permanent link">&para;</a></h3>
 <ul>
-<li>Экспорт контрольного документа и проверка его расположения и имени.</li>
-<li>Тест повторного экспорта одноимённого документа.</li>
-</ul>
-<h3 id="_34">Примечания<a class="headerlink" href="#_34" title="Permanent link">&para;</a></h3>
-<ul>
-<li>Вне рамок MVP возможно использовать отдельные файловые S3-хранилища (minIO), либо облачные хранилища.</li>
+<li>Сохранение контрольных артефактов и пересоздание контейнера.</li>
+<li>Тест недоступного для записи каталога.</li>
 </ul>
 <h3 id="_35">Связанные материалы<a class="headerlink" href="#_35" title="Permanent link">&para;</a></h3>
 <ul>
-<li><code>U-REQ-10</code> - именование документов при скачивании (экспорте)</li>
-<li><code>F-REQ-14</code> — экспорт результата.</li>
+<li><code>NF-REQ-04</code>, </li>
+<li><code>F-REQ-13</code>, </li>
+<li><code>F-REQ-14</code>, </li>
+<li><code>F-REQ-20</code>.</li>
+</ul>
+<h3 id="_36">Примечания<a class="headerlink" href="#_36" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Сохранность файлов не означает автоматического восстановления workflow после перезапуска.</li>
+</ul>
+<h2 id="nf-req-081">NF-REQ-08.1. Артефакты разных заданий должны храниться раздельно<a class="headerlink" href="#nf-req-081" title="Permanent link">&para;</a></h2>
+<p>Статус: <code>draft</code>
+Область поставки:
+- <code>MVP</code>.</p>
+<h3 id="_37">Формулировка<a class="headerlink" href="#_37" title="Permanent link">&para;</a></h3>
+<blockquote>
+<p>Для каждого задания создаётся отдельный каталог по <code>task_id</code> внутри настроенного каталога данных.</p>
+<p>Имя скачиваемого документа формируется по <code>U-REQ-10</code> и не используется как единственный идентификатор хранения.</p>
+</blockquote>
+<h3 id="_38">Критерии приёмки<a class="headerlink" href="#_38" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Два задания с одинаковыми именами входных файлов не перезаписывают данные друг друга.</li>
+<li>Для каждого артефакта можно определить соответствующее задание.</li>
+</ul>
+<h3 id="_39">Проверка<a class="headerlink" href="#_39" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Тест двух заданий с одноимёнными входными файлами.</li>
+</ul>
+<h3 id="_40">Связанные материалы<a class="headerlink" href="#_40" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>NF-REQ-08</code>, </li>
+<li><code>U-REQ-10</code>, </li>
+<li><code>TS-06</code>.</li>
+</ul>
+<h2 id="nf-req-082">NF-REQ-08.2. Хранение может быть вынесено во внешнее объектное хранилище<a class="headerlink" href="#nf-req-082" title="Permanent link">&para;</a></h2>
+<p>Статус: <code>draft</code>
+Область поставки:
+- <code>later</code>.</p>
+<h3 id="_41">Формулировка<a class="headerlink" href="#_41" title="Permanent link">&para;</a></h3>
+<blockquote>
+<p>Внешнее объектное хранилище подключается через отдельный адаптер без изменения логики перевода и workflow.</p>
+<p>Подключение облачного хранилища требует отдельного согласования.</p>
+</blockquote>
+<h3 id="_42">Критерии приёмки<a class="headerlink" href="#_42" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Контрольный сценарий хранения проходит с локальным и объектным адаптерами без изменения workflow.</li>
+<li>Без явной настройки используется локальное хранилище.</li>
+</ul>
+<h3 id="_43">Проверка<a class="headerlink" href="#_43" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Контрактные тесты двух адаптеров хранения.</li>
+</ul>
+<h3 id="_44">Связанные материалы<a class="headerlink" href="#_44" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>NF-REQ-08</code>, </li>
+<li><code>CON-04</code>.</li>
 </ul>
 <h2 id="nf-req-09">NF-REQ-09. Конфигурация и шаблоны промптов должны храниться в контроле версий<a class="headerlink" href="#nf-req-09" title="Permanent link">&para;</a></h2>
-<p>Статус: <code>draft</code>
-Область поставки: <code>MVP</code>.</p>
-<h3 id="_36">Формулировка<a class="headerlink" href="#_36" title="Permanent link">&para;</a></h3>
+<p>Статус: <code>accepted</code>
+Область поставки:
+- <code>MVP</code>.</p>
+<h3 id="_45">Формулировка<a class="headerlink" href="#_45" title="Permanent link">&para;</a></h3>
 <blockquote>
-<p>Конфигурационные файлы (<code>themes.yaml</code>, лимиты чанкования по <code>TS-03</code>, пороги OCR по <code>F-REQ-23</code>) и шаблоны промптов (<code>TS-02</code>) хранятся в git в составе репозитория.</p>
-<p>Изменения конфигурации и шаблонов проходят ревью как изменения кода и не требуют правки исходного кода.</p>
-<p>В журнале запуска фиксируется версия конфигурации и шаблонов (<code>TS-06</code>).</p>
+<p>Конфигурационные файлы и шаблоны промптов, используемые в MVP, хранятся в Git в составе репозитория.</p>
+<p>К ним относятся настройки тематик, параметры чанкования, шаблоны запросов к моделям и настройки локального запуска.</p>
+<p>Изменения проходят ревью; для каждого задания фиксируется версия применённой конфигурации и шаблонов. Секреты и пользовательские документы в Git не включаются.</p>
 </blockquote>
-<h3 id="_37">Критерии приёмки<a class="headerlink" href="#_37" title="Permanent link">&para;</a></h3>
+<h3 id="_46">Критерии приёмки<a class="headerlink" href="#_46" title="Permanent link">&para;</a></h3>
 <ul>
-<li>Перечисленные артефакты находятся под контролем версий с читаемой историей изменений.</li>
-<li>Изменение тематики, лимитов и шаблонов выполняется правкой конфигурации без изменения кода.</li>
-<li>При запуске обработки версия конфигурации доступна в журнале и связывается с результатом.</li>
+<li>Перечисленные артефакты находятся под контролем версий.</li>
+<li>Изменение предусмотренных конфигурацией параметров не требует изменения исходного кода.</li>
+<li>Сведения задания позволяют определить использованные версии конфигурации и шаблонов.</li>
+<li>Секреты передаются отдельно и отсутствуют в версионируемых конфигурационных файлах.</li>
 </ul>
-<h3 id="_38">Проверка<a class="headerlink" href="#_38" title="Permanent link">&para;</a></h3>
+<h3 id="_47">Проверка<a class="headerlink" href="#_47" title="Permanent link">&para;</a></h3>
 <ul>
-<li>Ревью состава конфигурационных артефактов в репозитории.</li>
-<li>Тест изменения каждого параметра конфигурацией без правки кода.</li>
-<li>Проверка записи версии конфигурации в журнале запуска.</li>
+<li>Ревью состава конфигурации и шаблонов в репозитории.</li>
+<li>Тест изменения параметра через конфигурацию без изменения кода.</li>
+<li>Проверка записи версий для контрольного задания.</li>
 </ul>
-<h3 id="_39">Связанные материалы<a class="headerlink" href="#_39" title="Permanent link">&para;</a></h3>
+<h3 id="_48">Связанные материалы<a class="headerlink" href="#_48" title="Permanent link">&para;</a></h3>
 <ul>
-<li><code>TS-02</code>, <code>TS-03</code>, <code>TS-05</code>, <code>TS-06</code> — шаблоны, лимиты, тематики, журнал запуска.</li>
-<li><code>NF-REQ-03</code> — открытость артефактов проекта.</li>
-<li><code>docs/adr/ADR-001-local-workflow.md</code> — смена конфигурации без переписывания компонентов.</li>
+<li><code>TS-02</code> — шаблон промпта.</li>
+<li><code>TS-03</code> — параметры чанкования.</li>
+<li><code>TS-05</code> — настройки тематик и параметры задания.</li>
+<li><code>TS-06</code> — журнал событий.</li>
+<li><code>NF-REQ-09.1</code> — настройки OCR после MVP.</li>
 </ul>
-<h3 id="_40">Примечания<a class="headerlink" href="#_40" title="Permanent link">&para;</a></h3>
+<h3 id="_49">Примечания<a class="headerlink" href="#_49" title="Permanent link">&para;</a></h3>
 <ul>
-<li>Зависит от <code>TS-06</code> (журнал запуска).</li>
+<li>Пользовательский выбор тематики сохраняется в задании и не изменяет общий конфигурационный файл.</li>
+<li>Фиксация версии не означает обязательного копирования всей конфигурации в лог.</li>
+</ul>
+<h2 id="nf-req-091-ocr">NF-REQ-09.1. Настройки OCR должны храниться в контроле версий<a class="headerlink" href="#nf-req-091-ocr" title="Permanent link">&para;</a></h2>
+<p>Статус: <code>accepted</code>
+Область поставки:
+- <code>later</code>.</p>
+<h3 id="_50">Формулировка<a class="headerlink" href="#_50" title="Permanent link">&para;</a></h3>
+<blockquote>
+<p>После реализации OCR его настройки, ограничения и пороги качества хранятся в Git по правилам <code>NF-REQ-09</code>.</p>
+<p>Для задания с применением OCR фиксируется версия использованных настроек.</p>
+</blockquote>
+<h3 id="_51">Критерии приёмки<a class="headerlink" href="#_51" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Настройки OCR находятся под контролем версий и изменяются через конфигурацию.</li>
+<li>Для контрольного задания можно определить применённую версию настроек OCR.</li>
+</ul>
+<h3 id="_52">Проверка<a class="headerlink" href="#_52" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Ревью конфигурации OCR.</li>
+<li>Проверка сведений задания после контрольного распознавания.</li>
+</ul>
+<h3 id="_53">Связанные материалы<a class="headerlink" href="#_53" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>NF-REQ-09</code> — общие правила версионирования.</li>
+<li><code>F-REQ-13.3</code> — извлечение текста посредством OCR.</li>
+<li><code>F-REQ-23</code> — ограничения и оценка OCR.</li>
+</ul>
+<h3 id="_54">Примечания<a class="headerlink" href="#_54" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Требование не вводит OCR в состав MVP.</li>
 </ul>
 <h2 id="nf-req-10">NF-REQ-10. Для этапов и перевода в целом задаются бюджеты времени обработки<a class="headerlink" href="#nf-req-10" title="Permanent link">&para;</a></h2>
 <p>Статус: <code>draft</code>
-Область поставки: <code>later</code>.</p>
-<h3 id="_41">Формулировка<a class="headerlink" href="#_41" title="Permanent link">&para;</a></h3>
+Область поставки: 
+- <code>later</code>.</p>
+<h3 id="_55">Формулировка<a class="headerlink" href="#_55" title="Permanent link">&para;</a></h3>
 <blockquote>
 <p>Для каждого этапа workflow и перевода в целом задаются ориентировочные бюджеты времени для согласованного контрольного профиля документа на целевой станции.</p>
 <p>Фактическая длительность этапов измеряется и доступна в журнале (<code>TS-06</code>) и отчёте обработки.</p>
 <p>Превышение бюджета фиксируется и отображается в UI; само по себе превышение не является отказом.</p>
 </blockquote>
-<h3 id="_42">Критерии приёмки<a class="headerlink" href="#_42" title="Permanent link">&para;</a></h3>
+<h3 id="_56">Критерии приёмки<a class="headerlink" href="#_56" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Бюджеты зафиксированы в архитектурном решении; контрольный профиль документа описан.</li>
 <li>Длительность каждого этапа контрольного перевода измерена и сопоставлена с бюджетом.</li>
 <li>Превышение бюджета отображается пользователю (<code>U-REQ-04</code>) и отражается в отчёте (<code>U-REQ-11</code>).</li>
 </ul>
-<h3 id="_43">Проверка<a class="headerlink" href="#_43" title="Permanent link">&para;</a></h3>
+<h3 id="_57">Проверка<a class="headerlink" href="#_57" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Замеры на контрольном профиле на целевой станции; сверка с бюджетами.</li>
 <li>UI-тест отображения превышения бюджета.</li>
 </ul>
-<h3 id="_44">Связанные материалы<a class="headerlink" href="#_44" title="Permanent link">&para;</a></h3>
+<h3 id="_58">Связанные материалы<a class="headerlink" href="#_58" title="Permanent link">&para;</a></h3>
 <ul>
 <li><code>NF-REQ-04</code> — целевая станция.</li>
 <li><code>NF-REQ-06</code> — отдельное требование к ожиданию переключения моделей.</li>
 <li><code>U-REQ-04</code>, <code>U-REQ-11</code> — отображение и отчёт.</li>
 <li><code>TS-06</code> — измерения в журнале.</li>
 </ul>
-<h3 id="_45">Примечания<a class="headerlink" href="#_45" title="Permanent link">&para;</a></h3>
+<h3 id="_59">Примечания<a class="headerlink" href="#_59" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Численные значения бюджетов назначаются после первых локальных замеров; оценки по чужим данным не используются.</li>
 <li>Зависит от <code>TS-06</code>.</li>
 </ul>
-<h2 id="nf-req-11-ui-">NF-REQ-11. В качестве UI-основы должен использоваться сервис с наиболее простой реализацией<a class="headerlink" href="#nf-req-11-ui-" title="Permanent link">&para;</a></h2>
+<h2 id="nf-req-11-ui">NF-REQ-11. UI должен использовать минимальную достаточную технологическую основу<a class="headerlink" href="#nf-req-11-ui" title="Permanent link">&para;</a></h2>
 <p>Статус: <code>draft</code>
-Область поставки: <code>MVP</code>.</p>
-<h3 id="_46">Формулировка<a class="headerlink" href="#_46" title="Permanent link">&para;</a></h3>
-<blockquote></blockquote>
-<h3 id="_47">Критерии приёмки<a class="headerlink" href="#_47" title="Permanent link">&para;</a></h3>
+Область поставки:
+- <code>MVP</code>.</p>
+<h3 id="_60">Формулировка<a class="headerlink" href="#_60" title="Permanent link">&para;</a></h3>
+<blockquote>
+<p>UI реализуется на одном выбранном варианте: Streamlit, FastAPI, Gradio либо серверных HTML-шаблонах с HTMX.</p>
+<p>Отдельное SPA-приложение на React/Vue в MVP не разрабатывается; UI не содержит логику перевода и управления моделями.</p>
+</blockquote>
+<h3 id="_61">Критерии приёмки<a class="headerlink" href="#_61" title="Permanent link">&para;</a></h3>
 <ul>
-<li></li>
+<li>На выбранной основе доступны загрузка, настройка задания, прогресс, решения пользователя, отмена и экспорт.</li>
+<li>UI обращается к прикладному слою и не вызывает runtime модели напрямую.</li>
+<li>Выбор основы и его ограничения зафиксированы в ADR до реализации UI.</li>
 </ul>
-<h3 id="_48">Проверка<a class="headerlink" href="#_48" title="Permanent link">&para;</a></h3>
+<h3 id="_62">Проверка<a class="headerlink" href="#_62" title="Permanent link">&para;</a></h3>
 <ul>
-<li></li>
+<li>Сквозной UI-тест основного сценария с backend-заглушкой.</li>
+<li>Ревью границ UI и прикладного слоя.</li>
 </ul>
-<h3 id="_49">Связанные материалы<a class="headerlink" href="#_49" title="Permanent link">&para;</a></h3>
+<h3 id="_63">Связанные материалы<a class="headerlink" href="#_63" title="Permanent link">&para;</a></h3>
 <ul>
-<li></li>
+<li><code>U-REQ-01</code>, </li>
+<li><code>U-REQ-04</code>, </li>
+<li><code>U-REQ-09</code>.</li>
+<li><code>F-REQ-08</code>, </li>
+<li><code>F-REQ-19</code>.</li>
+<li><code>docs/architecture/task-lifecycle.md</code>.</li>
 </ul>
-<h3 id="_50">Примечания<a class="headerlink" href="#_50" title="Permanent link">&para;</a></h3>
+<h3 id="_64">Примечания<a class="headerlink" href="#_64" title="Permanent link">&para;</a></h3>
 <ul>
-<li>Выбрать из Streamlit/Gradio/HTMX</li>
-<li>Не реализовывать отдельный фронтенд на React/Vue</li>
+<li>Конкретный UI-инструмент данным требованием не выбран.</li>
 </ul>
 
 
@@ -1639,7 +1814,7 @@
     <span class="md-icon" title="Последнее обновление">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="6 декабря 2026 г. 13:37:02 UTC">6 декабря 2026 г.</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="12 декабря 2026 г. 21:11:41 UTC">12 декабря 2026 г.</span>
   </span>
 
     
