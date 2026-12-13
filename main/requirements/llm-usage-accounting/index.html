@@ -1221,7 +1221,8 @@
 <p>Основание: пользовательское требование <code>UR-08</code>.</p>
 <h2 id="req-token-01-llm">REQ-TOKEN-01. Привязка вызовов LLM к этапам перевода<a class="headerlink" href="#req-token-01-llm" title="Permanent link">&para;</a></h2>
 <p>Статус: <code>draft</code>
-Область поставки: <code>MVP</code>.</p>
+Область поставки: 
+- <code>MVP</code>.</p>
 <h3 id="_1">Формулировка<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h3>
 <p>Система должна учитывать каждый фактический вызов LLM через адаптер с привязкой к запуску перевода, документу и этапу обработки.</p>
 <h3 id="_2">Критерии приёмки<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h3>
@@ -1240,7 +1241,8 @@
 </ul>
 <h2 id="req-token-02">REQ-TOKEN-02. Получение счётчиков токенов<a class="headerlink" href="#req-token-02" title="Permanent link">&para;</a></h2>
 <p>Статус: <code>draft</code>
-Область поставки: <code>MVP</code>.</p>
+Область поставки: 
+- <code>MVP</code>.</p>
 <h3 id="_5">Формулировка<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h3>
 <p>Система должна получать количество входных и выходных токенов из метаданных <code>runtime</code> или используемой интеграции и приводить их к единому формату учёта.</p>
 <h3 id="_6">Критерии приёмки<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h3>
@@ -1261,7 +1263,8 @@
 </ul>
 <h2 id="req-token-03">REQ-TOKEN-03. Учёт недоступных счётчиков<a class="headerlink" href="#req-token-03" title="Permanent link">&para;</a></h2>
 <p>Статус: <code>draft</code>
-Область поставки: <code>MVP</code>.</p>
+Область поставки: 
+- <code>MVP</code>.</p>
 <h3 id="_9">Формулировка<a class="headerlink" href="#_9" title="Permanent link">&para;</a></h3>
 <p>Система должна явно обозначать отсутствие счётчиков, не представляя неизвестный расход как нулевой.</p>
 <h3 id="_10">Критерии приёмки<a class="headerlink" href="#_10" title="Permanent link">&para;</a></h3>
@@ -1281,7 +1284,8 @@
 </ul>
 <h2 id="req-token-04">REQ-TOKEN-04. Учёт повторных вызовов без дублирования<a class="headerlink" href="#req-token-04" title="Permanent link">&para;</a></h2>
 <p>Статус: <code>draft</code>
-Область поставки: <code>MVP</code>.</p>
+Область поставки: 
+- <code>MVP</code>.</p>
 <h3 id="_13">Формулировка<a class="headerlink" href="#_13" title="Permanent link">&para;</a></h3>
 <p>Система должна учитывать каждую фактическую повторную попытку вызова LLM отдельно, исключая повторный учёт одного вызова.</p>
 <h3 id="_14">Критерии приёмки<a class="headerlink" href="#_14" title="Permanent link">&para;</a></h3>
@@ -1302,7 +1306,8 @@
 </ul>
 <h2 id="req-token-05">REQ-TOKEN-05. Учёт потоковых вызовов<a class="headerlink" href="#req-token-05" title="Permanent link">&para;</a></h2>
 <p>Статус: <code>draft</code>
-Область поставки: <code>MVP</code>.</p>
+Область поставки: 
+- <code>MVP</code>.</p>
 <h3 id="_17">Формулировка<a class="headerlink" href="#_17" title="Permanent link">&para;</a></h3>
 <p>Если используется потоковая генерация, система должна учитывать расход всего вызова, а не отдельных частей потока.</p>
 <h3 id="_18">Критерии приёмки<a class="headerlink" href="#_18" title="Permanent link">&para;</a></h3>
@@ -1323,7 +1328,8 @@
 </ul>
 <h2 id="req-token-06">REQ-TOKEN-06. Агрегация расхода токенов<a class="headerlink" href="#req-token-06" title="Permanent link">&para;</a></h2>
 <p>Статус: <code>draft</code>
-Область поставки: <code>MVP</code>.</p>
+Область поставки: 
+- <code>MVP</code>.</p>
 <h3 id="_21">Формулировка<a class="headerlink" href="#_21" title="Permanent link">&para;</a></h3>
 <p>Система должна рассчитывать расход по этапам, моделям и способам запуска, а также общий расход за запуск перевода.</p>
 <h3 id="_22">Критерии приёмки<a class="headerlink" href="#_22" title="Permanent link">&para;</a></h3>
@@ -1348,7 +1354,8 @@
 <h1 id="llm_1">Учёт расхода токенов LLM. Требования к интерфейсу<a class="headerlink" href="#llm_1" title="Permanent link">&para;</a></h1>
 <h2 id="req-token-07">REQ-TOKEN-07. Отображение расхода по завершённым этапам<a class="headerlink" href="#req-token-07" title="Permanent link">&para;</a></h2>
 <p>Статус: <code>draft</code>
-Область поставки: <code>MVP</code>.</p>
+Область поставки: 
+- <code>MVP</code>.</p>
 <h3 id="_25">Формулировка<a class="headerlink" href="#_25" title="Permanent link">&para;</a></h3>
 <p>После завершения этапа, использующего LLM, интерфейс должен отображать его расход токенов в таблице текущего запуска перевода.</p>
 <h3 id="_26">Критерии приёмки<a class="headerlink" href="#_26" title="Permanent link">&para;</a></h3>
@@ -1371,7 +1378,8 @@
 </ul>
 <h2 id="req-token-08">REQ-TOKEN-08. Отображение общего расхода за запуск<a class="headerlink" href="#req-token-08" title="Permanent link">&para;</a></h2>
 <p>Статус: <code>draft</code>
-Область поставки: <code>MVP</code>.</p>
+Область поставки: 
+- <code>MVP</code>.</p>
 <h3 id="_29">Формулировка<a class="headerlink" href="#_29" title="Permanent link">&para;</a></h3>
 <p>Интерфейс должен отображать общий учтённый расход токенов за текущий запуск перевода.</p>
 <h3 id="_30">Критерии приёмки<a class="headerlink" href="#_30" title="Permanent link">&para;</a></h3>
@@ -1424,7 +1432,7 @@
     <span class="md-icon" title="Последнее обновление">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="6 декабря 2026 г. 13:37:02 UTC">6 декабря 2026 г.</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="13 декабря 2026 г. 18:24:40 UTC">13 декабря 2026 г.</span>
   </span>
 
     

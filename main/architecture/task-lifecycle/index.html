@@ -1009,10 +1009,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#statediagram-v2" class="md-nav__link">
+  <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
       
-        stateDiagram-v2
+        Диаграмма состояний
       
     </span>
   </a>
@@ -1020,7 +1020,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_1" class="md-nav__link">
+  <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       
         Таблица переходов
@@ -1031,7 +1031,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_2" class="md-nav__link">
+  <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
       
         Кнопки
@@ -1053,7 +1053,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_3" class="md-nav__link">
+  <a href="#_4" class="md-nav__link">
     <span class="md-ellipsis">
       
         Отмена и ресурсы модели
@@ -1064,7 +1064,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_4" class="md-nav__link">
+  <a href="#_5" class="md-nav__link">
     <span class="md-ellipsis">
       
         Экспорт
@@ -1075,7 +1075,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_5" class="md-nav__link">
+  <a href="#_6" class="md-nav__link">
     <span class="md-ellipsis">
       
         Перезапуск приложения
@@ -1086,7 +1086,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_6" class="md-nav__link">
+  <a href="#_7" class="md-nav__link">
     <span class="md-ellipsis">
       
         Проверка
@@ -1097,7 +1097,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_7" class="md-nav__link">
+  <a href="#_8" class="md-nav__link">
     <span class="md-ellipsis">
       
         Связанные материалы
@@ -1125,9 +1125,9 @@
 
 
 <h1 id="ui">Общая модель задания и отображения UI<a class="headerlink" href="#ui" title="Permanent link">&para;</a></h1>
-<p>Статус: <code>draft</code>.
+<p>Статус: <code>draft</code>.\
 Состояние задания, текущий этап и состояние экспорта учитываются отдельно.</p>
-<h2 id="statediagram-v2">stateDiagram-v2<a class="headerlink" href="#statediagram-v2" title="Permanent link">&para;</a></h2>
+<h2 id="_1">Диаграмма состояний<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
 <pre class="mermaid"><code>stateDiagram-v2
     [*] --&gt; ready: оригинал сохранён
     ready --&gt; running: начать
@@ -1152,7 +1152,7 @@
     completed --&gt; [*]
     cancelled --&gt; [*]
     expired --&gt; [*]</code></pre>
-<h2 id="_1">Таблица переходов<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<h2 id="_2">Таблица переходов<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
 <tr>
@@ -1230,20 +1230,20 @@
 </tbody>
 </table>
 <p>Сроки и допустимость команд проверяет backend; конкурирующие команды приводят не более чем к одному допустимому переходу. После <code>cancelled</code> и <code>expired</code> продолжение старого задания запрещено.</p>
-<h2 id="_2">Кнопки<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<h2 id="_3">Кнопки<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
 <p>«Начать» доступна в <code>ready</code> при заполненных параметрах; «Повторить» — только в <code>failed</code>, если повтор разрешён. В состояниях ожидания доступны действия соответствующего решения, а отмена остаётся доступной до начала её выполнения.</p>
 <p>Сохранение глоссария не запускает перевод; после изменения уже сохранённой редакции запуск снова блокируется до сохранения.</p>
 <h2 id="backend">Отображение событий backend<a class="headerlink" href="#backend" title="Permanent link">&para;</a></h2>
 <p>UI показывает <code>task_id</code>, текущее состояние, этап и фактический прогресс; источником истины является backend, а не таймер страницы. Запрос отмены отображается отдельно от подтверждённой остановки.</p>
-<h2 id="_3">Отмена и ресурсы модели<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<h2 id="_4">Отмена и ресурсы модели<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
 <p>В MVP отмена запрещает продолжение задания, но не требует выгрузки модели из runtime. Автоматическая выгрузка после отмены относится к <code>U-REQ-09.1</code> и реализуется после MVP.</p>
-<h2 id="_4">Экспорт<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
+<h2 id="_5">Экспорт<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
 <p>Экспорт имеет отдельный статус: <code>not_started</code>, <code>running</code>, <code>succeeded</code> или <code>failed</code>; ошибка экспорта не переводит готовый перевод в состояние ошибки обработки. Экспорт неполного результата допускается только по отдельному действию и с предупреждением по <code>F-REQ-14</code>.</p>
-<h2 id="_5">Перезапуск приложения<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
+<h2 id="_6">Перезапуск приложения<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h2>
 <p>Сохранность артефактов не означает автоматического возобновления задания. Восстановление workflow после перезапуска рассматривается отдельно в <code>ADR-002</code>.</p>
-<h2 id="_6">Проверка<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h2>
+<h2 id="_7">Проверка<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h2>
 <p>Проверяются допустимые и запрещённые переходы, оба тайм-аута, повтор, отмена и конкурирующие команды. UI-тесты подтверждают соответствие отображения состоянию backend.</p>
-<h2 id="_7">Связанные материалы<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h2>
+<h2 id="_8">Связанные материалы<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h2>
 <ul>
 <li><code>F-REQ-08</code>, <code>F-REQ-14</code>, <code>F-REQ-19</code>, <code>F-REQ-21</code>.</li>
 <li><code>U-REQ-04</code>, <code>U-REQ-05</code>, <code>U-REQ-09</code>.</li>
@@ -1271,7 +1271,7 @@
     <span class="md-icon" title="Последнее обновление">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="12 декабря 2026 г. 21:40:29 UTC">12 декабря 2026 г.</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="13 декабря 2026 г. 17:53:55 UTC">13 декабря 2026 г.</span>
   </span>
 
     
