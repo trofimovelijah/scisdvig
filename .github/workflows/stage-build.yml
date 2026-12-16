@@ -13,5 +13,16 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      # mermaid-cli для сборочного рендера диаграмм (плагин mkdocs-mermaid-to-svg).
+      # Версия зафиксирована: раскладка диаграмм меняется между мажорами mermaid.
+      # Установка в префикс пользователя — без sudo и без глобального npm.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --prefix "$HOME/.mermaid-tools" @mermaid-js/mermaid-cli@12.2.0
+      - run: echo "$HOME/.mermaid-tools/node_modules/.bin" >> "$GITHUB_PATH"
       - run: pip install -r requirements-docs.txt
+      # MERMAID_BUILD_RENDER включает плагин рендера диаграмм в SVG
       - run: mkdocs build --strict
+        env:
+          MERMAID_BUILD_RENDER: '1'

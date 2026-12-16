@@ -3,3 +3,5 @@ mike
 mkdocs-macros-plugin
 mkdocs-include-markdown-plugin
 mkdocs-git-revision-date-localized-plugin
+# рендер mermaid-блоков в SVG при сборке (требует mmdc из @mermaid-js/mermaid-cli)
+mkdocs-mermaid-to-svg
