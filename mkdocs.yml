@@ -76,6 +76,11 @@ plugins:
       # явный конфиг возвращает дефолты mermaid 12
       mermaid_config:
         theme: default
+      # свой конфиг Chrome: дефолтный конфиг плагина в CI добавляет
+      # --single-process/--no-zygote, с ними Chrome падает на ubuntu-26.04;
+      # --no-sandbox нужен, т.к. AppArmor раннера запрещает userns для песочницы
+      # (рендерим только свои диаграммы из репозитория, недоверенного контента нет)
+      puppeteer_config: scripts/mermaid-puppeteer.json
       error_on_fail: true
 
 markdown_extensions:

@@ -19,36 +19,16 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      # PUPPETEER_SKIP_DOWNLOAD: не качаем браузер puppeteer (chrome-headless-shell
-      # падает на образе ubuntu-26.04); используем предустановленный системный Chrome.
+      # PUPPETEER_SKIP_DOWNLOAD: браузер puppeteer не качаем — в образе раннера
+      # уже есть Google Chrome, он и используется для рендера (см. шаг сборки).
       - run: npm install --prefix "$HOME/.mermaid-tools" @mermaid-js/mermaid-cli@12.2.0
         env:
           PUPPETEER_SKIP_DOWNLOAD: '1'
       - run: echo "$HOME/.mermaid-tools/node_modules/.bin" >> "$GITHUB_PATH"
       - run: pip install -r requirements-docs.txt
-      # ВРЕМЕННО: диагностика падения Chrome на раннере, удалить после отладки.
-      - name: diag-chrome
-        continue-on-error: true
-        run: |
-          set +e
-          uname -a; id; which google-chrome chromium chromium-browser
-          google-chrome --version
-          sysctl kernel.apparmor_restrict_unprivileged_userns kernel.unprivileged_userns_clone 2>&1
-          printf 'flowchart LR\n  A --> B\n' > /tmp/d.mmd
-          base='"--no-sandbox","--disable-setuid-sandbox","--disable-dev-shm-usage","--disable-web-security"'
-          echo "{\"dumpio\":true,\"executablePath\":\"/usr/bin/google-chrome\",\"args\":[$base,\"--single-process\",\"--no-zygote\"]}" > /tmp/p1.json
-          echo "{\"dumpio\":true,\"executablePath\":\"/usr/bin/google-chrome\",\"args\":[$base]}" > /tmp/p2.json
-          echo "{\"dumpio\":true,\"executablePath\":\"/usr/bin/google-chrome\",\"headless\":true,\"args\":[$base]}" > /tmp/p3.json
-          for c in p1 p2 p3; do
-            echo "::group::$c $(cat /tmp/$c.json)"
-            timeout 90 mmdc -p /tmp/$c.json -i /tmp/d.mmd -o /tmp/$c.svg 2>&1 | tail -40
-            echo "RESULT $c: $(test -s /tmp/$c.svg && echo OK || echo FAIL)"
-            echo "::endgroup::"
-          done
-          for c in p1 p2 p3; do echo "SUMMARY $c: $(test -s /tmp/$c.svg && echo OK || echo FAIL)"; done
       # MERMAID_BUILD_RENDER включает плагин рендера диаграмм в SVG.
-      # PUPPETEER_EXECUTABLE_PATH: рендер через системный Chrome вместо
-      # скачиваемого puppeteer бинария (тот падает на ubuntu-26.04, см. выше).
+      # PUPPETEER_EXECUTABLE_PATH: рендер предустановленным Chrome раннера.
+      # Флаги запуска Chrome — в scripts/mermaid-puppeteer.json (см. mkdocs.yml).
       - run: mkdocs build --strict
         env:
           MERMAID_BUILD_RENDER: '1'
