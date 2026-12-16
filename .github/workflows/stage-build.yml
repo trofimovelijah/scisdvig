@@ -19,10 +19,17 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      # PUPPETEER_SKIP_DOWNLOAD: не качаем браузер puppeteer (chrome-headless-shell
+      # падает на образе ubuntu-26.04); используем предустановленный системный Chrome.
       - run: npm install --prefix "$HOME/.mermaid-tools" @mermaid-js/mermaid-cli@12.2.0
+        env:
+          PUPPETEER_SKIP_DOWNLOAD: '1'
       - run: echo "$HOME/.mermaid-tools/node_modules/.bin" >> "$GITHUB_PATH"
       - run: pip install -r requirements-docs.txt
-      # MERMAID_BUILD_RENDER включает плагин рендера диаграмм в SVG
+      # MERMAID_BUILD_RENDER включает плагин рендера диаграмм в SVG.
+      # PUPPETEER_EXECUTABLE_PATH: рендер через системный Chrome вместо
+      # скачиваемого puppeteer бинария (тот падает на ubuntu-26.04, см. выше).
       - run: mkdocs build --strict
         env:
           MERMAID_BUILD_RENDER: '1'
+          PUPPETEER_EXECUTABLE_PATH: /usr/bin/google-chrome
