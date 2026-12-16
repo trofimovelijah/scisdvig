@@ -7,6 +7,12 @@ on:
 jobs:
   mike-deploy:
     runs-on: ubuntu-latest
+    # mike deploy пересобирает документацию с нуля, поэтому рендер mermaid
+    # настраивается здесь так же, как в stage-build.yml:
+    # без него диаграммы публикуются исходным кодом.
+    env:
+      MERMAID_BUILD_RENDER: '1'
+      PUPPETEER_EXECUTABLE_PATH: /usr/bin/google-chrome
     steps:
       - uses: actions/checkout@v4
         with:
@@ -14,6 +20,14 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      # mermaid-cli той же версии, что в stage-build.yml
+      - run: npm install --prefix "$HOME/.mermaid-tools" @mermaid-js/mermaid-cli@12.2.0
+        env:
+          PUPPETEER_SKIP_DOWNLOAD: '1'
+      - run: echo "$HOME/.mermaid-tools/node_modules/.bin" >> "$GITHUB_PATH"
       - run: pip install -r requirements-docs.txt
       - run: git config user.name github-actions && git config user.email github-actions@github.com
       - name: Deploy main → latest (пока тегов нет — единственная версия)
