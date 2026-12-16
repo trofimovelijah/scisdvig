@@ -1128,30 +1128,7 @@
 <p>Статус: <code>draft</code>.\
 Состояние задания, текущий этап и состояние экспорта учитываются отдельно.</p>
 <h2 id="_1">Диаграмма состояний<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
-<pre class="mermaid"><code>stateDiagram-v2
-    [*] --&gt; ready: оригинал сохранён
-    ready --&gt; running: начать
-    running --&gt; waiting_security: обнаружены признаки
-    waiting_security --&gt; running: продолжить
-    waiting_security --&gt; expired: 8 минут без решения
-    running --&gt; waiting_glossary: глоссарий сформирован
-    waiting_glossary --&gt; running: принять или 300 секунд без действия
-    waiting_glossary --&gt; editing_glossary: редактировать
-    editing_glossary --&gt; running: сохранить и явно запустить
-    running --&gt; failed: ошибка этапа
-    failed --&gt; running: разрешённый повтор
-    running --&gt; completed: результат проверен
-
-    ready --&gt; cancelling: отмена
-    running --&gt; cancelling: отмена
-    waiting_security --&gt; cancelling: отмена
-    waiting_glossary --&gt; cancelling: отмена
-    editing_glossary --&gt; cancelling: отмена
-    cancelling --&gt; cancelled: backend подтвердил остановку
-
-    completed --&gt; [*]
-    cancelled --&gt; [*]
-    expired --&gt; [*]</code></pre>
+<p><img alt="Mermaid Diagram" src="../../assets/mermaid/task-lifecycle_mermaid_0_e4113640.svg" /></p>
 <h2 id="_2">Таблица переходов<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
