@@ -109,7 +109,10 @@ strict: false
 
 nav:
   - Главная: index.md
-  - Архитектура: architecture.md
+  - Архитектура:
+      - Обзор: architecture.md
+      - Backend pipeline: architecture/backend-pipeline.md
+      - Task lifecycle: architecture/task-lifecycle.md
   - Требования:
       - Обзор: requirements/README.md
       - Реестр: requirements/registry.md
