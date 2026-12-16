@@ -61,6 +61,27 @@ plugins:
       fallback_to_build_date: true
   - macros:
       module_name: main
+  # Рендер mermaid-диаграмм в статичные SVG при сборке.
+  # Дефолты mermaid 12 (движок ELK, тема redux, look neo) дают
+  # чистую ортогональную разводку без пересечений рёбер.
+  # Включается только когда переменная окружения задана (CI),
+  # чтобы локальная сборка без Node.js не ломалась:
+  # без неё диаграммы рендерятся в браузере читателя (fallback).
+  - mermaid-to-svg:
+      enabled_if_env: MERMAID_BUILD_RENDER
+      output_dir: assets/mermaid
+      theme: default
+      # плагин по умолчанию выключает htmlLabels — отдаёт раскладку
+      # хуже (подписи без подложек, лишние пересечения);
+      # явный конфиг возвращает дефолты mermaid 12
+      mermaid_config:
+        theme: default
+      # свой конфиг Chrome: дефолтный конфиг плагина в CI добавляет
+      # --single-process/--no-zygote, с ними Chrome падает на ubuntu-26.04;
+      # --no-sandbox нужен, т.к. AppArmor раннера запрещает userns для песочницы
+      # (рендерим только свои диаграммы из репозитория, недоверенного контента нет)
+      puppeteer_config: scripts/mermaid-puppeteer.json
+      error_on_fail: true
 
 markdown_extensions:
   - admonition
