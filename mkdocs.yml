@@ -110,9 +110,18 @@ strict: false
 nav:
   - Главная: index.md
   - Архитектура:
-      - Обзор: architecture.md
-      - Backend pipeline: architecture/backend-pipeline.md
-      - Task lifecycle: architecture/task-lifecycle.md
+      - 1. Введение и цели: architecture/01-introduction-goals.md
+      - 2. Ограничения: architecture/02-constraints.md
+      - 3. Контекст и границы: architecture/03-context.md
+      - 4. Стратегия решения: architecture/04-solution-strategy.md
+      - 5. Структура (building blocks): architecture/05-building-blocks.md
+      - 6. Сценарии выполнения: architecture/06-runtime-view.md
+      - 7. Развёртывание: architecture/07-deployment.md
+      - 8. Сквозные концепции: architecture/08-crosscutting.md
+      - 9. Архитектурные решения: architecture/09-decisions.md
+      - 10. Требования к качеству: architecture/10-quality-requirements.md
+      - 11. Риски и технический долг: architecture/11-risks.md
+      - 12. Глоссарий проекта: architecture/12-glossary.md
   - Требования:
       - Обзор: requirements/README.md
       - Реестр: requirements/registry.md
