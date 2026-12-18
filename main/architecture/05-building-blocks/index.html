@@ -10,24 +10,24 @@
       
       
       
-        <link rel="canonical" href="https://trofimovelijah.github.io/scisdvig/main/architecture/task-lifecycle/">
+        <link rel="canonical" href="https://trofimovelijah.github.io/scisdvig/main/architecture/05-building-blocks/">
       
       
-        <link rel="prev" href="../backend-pipeline/">
+        <link rel="prev" href="../04-solution-strategy/">
       
       
-        <link rel="next" href="../../requirements/">
+        <link rel="next" href="../06-runtime-view/">
       
       
         
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
-        <title>Task lifecycle - scisdvig</title>
+        <title>5. Структура (building blocks) - scisdvig</title>
       
     
     
@@ -53,7 +53,7 @@
       
     
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -78,7 +78,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#ui" class="md-skip">
+        <a href="#5-building-blocks" class="md-skip">
           Перейти к содержанию
         </a>
       
@@ -116,7 +116,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Task lifecycle
+              5. Структура (building blocks)
             
           </span>
         </div>
@@ -252,7 +252,7 @@
     
     
       <li class="md-tabs__item md-tabs__item--active">
-        <a href="../" class="md-tabs__link">
+        <a href="../01-introduction-goals/" class="md-tabs__link">
           
   
   
@@ -459,14 +459,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../" class="md-nav__link">
+      <a href="../01-introduction-goals/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Обзор
+    1. Введение и цели
   
 
     
@@ -487,14 +487,70 @@
   
   
     <li class="md-nav__item">
-      <a href="../backend-pipeline/" class="md-nav__link">
+      <a href="../02-constraints/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Backend pipeline
+    2. Ограничения
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03-context/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Контекст и границы
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04-solution-strategy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Стратегия решения
   
 
     
@@ -531,7 +587,7 @@
   <span class="md-ellipsis">
     
   
-    Task lifecycle
+    5. Структура (building blocks)
   
 
     
@@ -549,7 +605,7 @@
   <span class="md-ellipsis">
     
   
-    Task lifecycle
+    5. Структура (building blocks)
   
 
     
@@ -577,10 +633,21 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#mermaid-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mermaid-поток
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Диаграмма состояний
+        Этапы
       
     </span>
   </a>
@@ -591,7 +658,7 @@
   <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Таблица переходов
+        Входы/выходы
       
     </span>
   </a>
@@ -602,18 +669,7 @@
   <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Кнопки
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#backend" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Отображение событий backend
+        Проверки
       
     </span>
   </a>
@@ -624,7 +680,7 @@
   <a href="#_4" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Отмена и ресурсы модели
+        Ошибки
       
     </span>
   </a>
@@ -635,7 +691,7 @@
   <a href="#_5" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Экспорт
+        Границы компонентов
       
     </span>
   </a>
@@ -643,32 +699,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_6" class="md-nav__link">
+  <a href="#adr" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Перезапуск приложения
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#_7" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Проверка
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#_8" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Связанные материалы
+        Ссылки на требования и ADR
       
     </span>
   </a>
@@ -679,6 +713,202 @@
   
 </nav>
       
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06-runtime-view/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Сценарии выполнения
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../07-deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Развёртывание
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../08-crosscutting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. Сквозные концепции
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../09-decisions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. Архитектурные решения
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../10-quality-requirements/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. Требования к качеству
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../11-risks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. Риски и технический долг
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../12-glossary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12. Глоссарий проекта
+  
+
+    
+  </span>
+  
+  
+
+      </a>
     </li>
   
 
@@ -1285,10 +1515,21 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#mermaid-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mermaid-поток
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Диаграмма состояний
+        Этапы
       
     </span>
   </a>
@@ -1299,7 +1540,7 @@
   <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Таблица переходов
+        Входы/выходы
       
     </span>
   </a>
@@ -1310,18 +1551,7 @@
   <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Кнопки
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#backend" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Отображение событий backend
+        Проверки
       
     </span>
   </a>
@@ -1332,7 +1562,7 @@
   <a href="#_4" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Отмена и ресурсы модели
+        Ошибки
       
     </span>
   </a>
@@ -1343,7 +1573,7 @@
   <a href="#_5" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Экспорт
+        Границы компонентов
       
     </span>
   </a>
@@ -1351,32 +1581,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_6" class="md-nav__link">
+  <a href="#adr" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Перезапуск приложения
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#_7" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Проверка
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#_8" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Связанные материалы
+        Ссылки на требования и ADR
       
     </span>
   </a>
@@ -1400,109 +1608,38 @@
 
 
 
-<h1 id="ui">Общая модель задания и отображения UI<a class="headerlink" href="#ui" title="Permanent link">&para;</a></h1>
-<p>Статус: <code>draft</code>.\
-Состояние задания, текущий этап и состояние экспорта учитываются отдельно.</p>
-<h2 id="_1">Диаграмма состояний<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
-<p><img alt="Mermaid Diagram" src="../../assets/mermaid/task-lifecycle_mermaid_0_e4113640.svg" /></p>
-<h2 id="_2">Таблица переходов<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
-<table>
-<thead>
-<tr>
-<th>Состояние</th>
-<th>Событие</th>
-<th>Результат</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>ready</code></td>
-<td>Начать при допустимых параметрах</td>
-<td><code>running</code></td>
-</tr>
-<tr>
-<td><code>running</code></td>
-<td>Обнаружены признаки инъекции</td>
-<td><code>waiting_security</code></td>
-</tr>
-<tr>
-<td><code>waiting_security</code></td>
-<td>Явное продолжение до срока</td>
-<td><code>running</code></td>
-</tr>
-<tr>
-<td><code>waiting_security</code></td>
-<td>Истекло 8 минут</td>
-<td><code>expired</code></td>
-</tr>
-<tr>
-<td><code>running</code></td>
-<td>Глоссарий сформирован</td>
-<td><code>waiting_glossary</code></td>
-</tr>
-<tr>
-<td><code>waiting_glossary</code></td>
-<td>Принятие либо 300 секунд без действия</td>
-<td><code>running</code></td>
-</tr>
-<tr>
-<td><code>waiting_glossary</code></td>
-<td>Редактирование</td>
-<td><code>editing_glossary</code>, тайм-аут отключён</td>
-</tr>
-<tr>
-<td><code>editing_glossary</code></td>
-<td>Сохранение</td>
-<td>Состояние не меняется</td>
-</tr>
-<tr>
-<td><code>editing_glossary</code></td>
-<td>Запуск после сохранения текущей редакции</td>
-<td><code>running</code></td>
-</tr>
-<tr>
-<td><code>running</code></td>
-<td>Ошибка</td>
-<td><code>failed</code></td>
-</tr>
-<tr>
-<td><code>failed</code></td>
-<td>Допустимый повтор</td>
-<td><code>running</code> с точки сбойного этапа</td>
-</tr>
-<tr>
-<td>Незавершённое задание</td>
-<td>Отмена</td>
-<td><code>cancelling</code>, затем <code>cancelled</code></td>
-</tr>
-<tr>
-<td><code>running</code></td>
-<td>Успешная проверка результата</td>
-<td><code>completed</code></td>
-</tr>
-</tbody>
-</table>
-<p>Сроки и допустимость команд проверяет backend; конкурирующие команды приводят не более чем к одному допустимому переходу. После <code>cancelled</code> и <code>expired</code> продолжение старого задания запрещено.</p>
-<h2 id="_3">Кнопки<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
-<p>«Начать» доступна в <code>ready</code> при заполненных параметрах; «Повторить» — только в <code>failed</code>, если повтор разрешён. В состояниях ожидания доступны действия соответствующего решения, а отмена остаётся доступной до начала её выполнения.</p>
-<p>Сохранение глоссария не запускает перевод; после изменения уже сохранённой редакции запуск снова блокируется до сохранения.</p>
-<h2 id="backend">Отображение событий backend<a class="headerlink" href="#backend" title="Permanent link">&para;</a></h2>
-<p>UI показывает <code>task_id</code>, текущее состояние, этап и фактический прогресс; источником истины является backend, а не таймер страницы. Запрос отмены отображается отдельно от подтверждённой остановки.</p>
-<h2 id="_4">Отмена и ресурсы модели<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
-<p>В MVP отмена запрещает продолжение задания, но не требует выгрузки модели из runtime. Автоматическая выгрузка после отмены относится к <code>U-REQ-09.1</code> и реализуется после MVP.</p>
-<h2 id="_5">Экспорт<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
-<p>Экспорт имеет отдельный статус: <code>not_started</code>, <code>running</code>, <code>succeeded</code> или <code>failed</code>; ошибка экспорта не переводит готовый перевод в состояние ошибки обработки. Экспорт неполного результата допускается только по отдельному действию и с предупреждением по <code>F-REQ-14</code>.</p>
-<h2 id="_6">Перезапуск приложения<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h2>
-<p>Сохранность артефактов не означает автоматического возобновления задания. Восстановление workflow после перезапуска рассматривается отдельно в <code>ADR-002</code>.</p>
-<h2 id="_7">Проверка<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h2>
-<p>Проверяются допустимые и запрещённые переходы, оба тайм-аута, повтор, отмена и конкурирующие команды. UI-тесты подтверждают соответствие отображения состоянию backend.</p>
-<h2 id="_8">Связанные материалы<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h2>
+<h1 id="5-building-blocks">5. Структура (building blocks)<a class="headerlink" href="#5-building-blocks" title="Permanent link">&para;</a></h1>
+<p>Статус: draft.
+Документ описывает проектируемый <code>MVP</code>, а не подтверждённую реализацию.</p>
+<p>Состав компонентов и их ответственность — <a href="../03-context/">раздел 3</a>. Ниже — модель backend: сквозной поток обработки и границы между компонентами при его выполнении.</p>
+<h2 id="mermaid-">Mermaid-поток<a class="headerlink" href="#mermaid-" title="Permanent link">&para;</a></h2>
+<p><img alt="Mermaid Diagram" src="../../assets/mermaid/05-building-blocks_mermaid_0_2ed5867a.svg" /></p>
+<h2 id="_1">Этапы<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Загрузка создаёт задание и сохраняет оригинал; проверка пригодности отклоняет неподдерживаемые документы. OCR в MVP не выполняется.</li>
+<li>Извлечение сохраняет текст, доступную структуру, ресурсы и происхождение элементов до очистки.</li>
+<li>Проверка безопасности выполняется локально; обнаруженные признаки требуют решения пользователя, незавершённая проверка блокирует продолжение.</li>
+<li>Подготовка недеструктивно исключает служебные элементы, защищает непереводимое содержимое и проверяет полноту.</li>
+<li>Формирование глоссария завершается принятием или редактированием по <code>F-REQ-08</code>.</li>
+<li>Перевод и постобработка используют принятую версию глоссария; результаты связываются с исходными элементами.</li>
+<li>Сборка восстанавливает ресурсы и связи; экспорт выполняется отдельно и не уничтожает перевод при ошибке.</li>
+</ol>
+<h2 id="_2">Входы/выходы<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<p>Вход: PDF и параметры задания — языки и тематика. Выход: результат обработки, внутренний отчёт и экспортированные файлы при запросе пользователя.</p>
+<p>Между этапами передаются структурированные данные и ссылки на артефакты; бинарные ресурсы хранятся отдельно.</p>
+<h2 id="_3">Проверки<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<p>Контроль полноты выполняется в точках по <code>F-REQ-20</code>; защищённые элементы проверяются после перевода, постобработки и сборки. Наличие всех идентификаторов не считается доказательством смысловой точности перевода.</p>
+<h2 id="_4">Ошибки<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
+<p>Ошибка содержит идентификатор задания, этап и причину; завершённые артефакты сохраняются. Повтор разрешён только при допустимом состоянии и наличии неизменённых входов этапа.</p>
+<h2 id="_5">Границы компонентов<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
+<p>LangGraph управляет порядком и маршрутизацией; обработка документов, перевод, адаптер модели, хранение и экспорт реализуются отдельно. UI обращается к прикладному слою и не управляет runtime напрямую.</p>
+<h2 id="adr">Ссылки на требования и ADR<a class="headerlink" href="#adr" title="Permanent link">&para;</a></h2>
 <ul>
-<li><code>F-REQ-08</code>, <code>F-REQ-14</code>, <code>F-REQ-19</code>, <code>F-REQ-21</code>.</li>
-<li><code>U-REQ-04</code>, <code>U-REQ-05</code>, <code>U-REQ-09</code>.</li>
-<li><code>TS-07…09</code>.</li>
-<li><a href="../backend-pipeline/">Backend pipeline</a>.</li>
-<li><a href="../../adr/ADR-002-resume/">ADR-002</a>.</li>
+<li><code>F-REQ-04</code>, <code>F-REQ-07…10</code>, <code>F-REQ-13…21</code>.</li>
+<li><code>NF-REQ-02</code>, <code>NF-REQ-08</code>.</li>
+<li><code>TS-06</code>.</li>
+<li><a href="../06-runtime-view/">Жизненный цикл задания</a>.</li>
+<li><a href="../../adr/ADR-001-local-workflow/">ADR-001</a>.</li>
 </ul>
 
 
@@ -1560,7 +1697,7 @@
       <nav class="md-footer__inner md-grid" aria-label="Нижний колонтитул" >
         
           
-          <a href="../backend-pipeline/" class="md-footer__link md-footer__link--prev" aria-label="Назад: Backend pipeline">
+          <a href="../04-solution-strategy/" class="md-footer__link md-footer__link--prev" aria-label="Назад: 4. Стратегия решения">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
@@ -1570,20 +1707,20 @@
                 Назад
               </span>
               <div class="md-ellipsis">
-                Backend pipeline
+                4. Стратегия решения
               </div>
             </div>
           </a>
         
         
           
-          <a href="../../requirements/" class="md-footer__link md-footer__link--next" aria-label="Вперед: Обзор">
+          <a href="../06-runtime-view/" class="md-footer__link md-footer__link--next" aria-label="Вперед: 6. Сценарии выполнения">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Вперед
               </span>
               <div class="md-ellipsis">
-                Обзор
+                6. Сценарии выполнения
               </div>
             </div>
             <div class="md-footer__button md-icon">
