@@ -2310,7 +2310,7 @@
 <li><code>F-REQ-18</code> — проверка признаков prompt injection.</li>
 <li><code>F-REQ-19</code> — решение пользователя после предупреждения.</li>
 <li><code>F-REQ-20</code> — сквозной учёт содержания.</li>
-<li><code>docs/architecture.md</code> — порядок этапов и границы компонентов.</li>
+<li><a href="../../architecture/05-building-blocks/">Структура</a> — порядок этапов и границы компонентов.</li>
 </ul>
 <h3 id="_53">Примечания<a class="headerlink" href="#_53" title="Permanent link">&para;</a></h3>
 <ul>
@@ -2358,12 +2358,12 @@
 <blockquote>
 <p>Для локального инференса должны использоваться доступные LLM.</p>
 <p>Запуск моделей осуществляется локально и под доступной лицензией для некоммерческого использования.</p>
-<p>Реестр моделей-кандидатов с назначением по этапам ведётся в <code>docs/architecture.md</code>.
+<p>Реестр моделей-кандидатов с назначением по этапам ведётся в разделе <a href="../../architecture/03-context/">«Контекст и границы»</a>.
 Выбор и замена моделей фиксируются архитектурным решением <code>ADR-003</code>.</p>
 </blockquote>
 <h3 id="_60">Критерии приёмки<a class="headerlink" href="#_60" title="Permanent link">&para;</a></h3>
 <ul>
-<li>Для инференса используется модель из реестра <code>docs/architecture.md</code>; модель вне реестра не подключается.</li>
+<li>Для инференса используется модель из <a href="../../architecture/03-context/">реестра моделей-кандидатов</a>; модель вне реестра не подключается.</li>
 <li>Лицензия каждой используемой модели допускает локальный инференс и зафиксирована по <code>NF-REQ-05</code>.</li>
 <li>Замена модели ограничивается изменением адаптера и конфигурации и не требует правок workflow, перевода и UI.</li>
 <li>Для каждого этапа, использующего LLM (перевод, глоссарий, постобработка, предпросмотр), назначенная модель указана в реестре.</li>
@@ -2375,7 +2375,7 @@
 </ul>
 <h3 id="_62">Связанные материалы<a class="headerlink" href="#_62" title="Permanent link">&para;</a></h3>
 <ul>
-<li><code>docs/architecture.md</code> — реестр моделей-кандидатов.</li>
+<li><a href="../../architecture/03-context/">Контекст и границы</a> — реестр моделей-кандидатов.</li>
 <li><code>adr/ADR-003-models.md</code> — выбор моделей локального инференса (создаётся, статус <code>proposed</code>).</li>
 <li><code>NF-REQ-01</code>, <code>NF-REQ-04</code>, <code>NF-REQ-05</code> — способ запуска, рабочая станция, лицензии.</li>
 <li><code>docs/adr/ADR-001-local-workflow.md</code> — заменяемость runtime через адаптер.</li>
@@ -2441,7 +2441,7 @@
 <ul>
 <li><code>F-REQ-10</code>, </li>
 <li><code>F-REQ-20</code>.</li>
-<li><code>docs/architecture/backend-pipeline.md</code>.</li>
+<li><a href="../../architecture/05-building-blocks/">Структура</a> — пайплайн обработки.</li>
 </ul>
 <h2 id="f-req-132">F-REQ-13.2. Приложение должно сохранять базовую структуру и выявленные связи документа<a class="headerlink" href="#f-req-132" title="Permanent link">&para;</a></h2>
 <p>Статус: <code>draft</code>
@@ -2859,7 +2859,7 @@
 <li><code>F-REQ-10</code> — недеструктивная очистка.</li>
 <li><code>F-REQ-18</code> — проверка признаков prompt injection.</li>
 <li><code>F-REQ-20</code> — учёт решений и содержания.</li>
-<li><code>docs/architecture.md</code> — приостановка и возобновление обработки.</li>
+<li><a href="../../architecture/06-runtime-view/">Сценарии выполнения</a> — приостановка и возобновление обработки.</li>
 </ul>
 <h3 id="_124">Примечания<a class="headerlink" href="#_124" title="Permanent link">&para;</a></h3>
 <ul>
@@ -2924,7 +2924,7 @@
 <li><code>F-REQ-18</code> — охват проверки признаков prompt injection.</li>
 <li><code>F-REQ-19</code> — фиксация решения пользователя.</li>
 <li><code>U-REQ-11</code> — доступ пользователя к отчёту.</li>
-<li><code>docs/architecture.md</code> — контрольные точки workflow.</li>
+<li><a href="../../architecture/05-building-blocks/">Структура</a> — контрольные точки workflow.</li>
 </ul>
 <h3 id="_129">Примечания<a class="headerlink" href="#_129" title="Permanent link">&para;</a></h3>
 <ul>
@@ -3097,7 +3097,7 @@
     <span class="md-icon" title="Последнее обновление">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="13 декабря 2026 г. 12:24:11 UTC">13 декабря 2026 г.</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="19 декабря 2026 г. 13:06:03 UTC">19 декабря 2026 г.</span>
   </span>
 
     
