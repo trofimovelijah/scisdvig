@@ -35,7 +35,8 @@ UI не может обойти серверный запрет скрытой �
 
 ## Модели
 
-Ссылки на backend-pipeline.md и task-lifecycle.md.
+- [Структура](../architecture/05-building-blocks.md) — пайплайн обработки.
+- [Сценарии выполнения](../architecture/06-runtime-view.md) — состояния и переходы задания.
 
 ## Последствия
 
