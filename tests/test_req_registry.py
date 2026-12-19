@@ -82,11 +82,11 @@ def test_sort_key_orders_families(tmp_path):
     assert [r.rid for r in records] == ["U-REQ-01", "F-REQ-07", "F-REQ-08"]
 
 
-def test_anchor_is_mkdocs_unicode_slug(tmp_path):
+def test_anchor_is_mkdocs_ascii_slug(tmp_path):
     records = registry._load(make_dir(tmp_path))
     anchor = {r.rid: req_parse.record_anchor(r) for r in records}
-    assert anchor["F-REQ-08"] == "f-req-08-приёмка-глоссария"
-    assert anchor["U-REQ-01"] == "u-req-01-загрузка-документа"
+    assert anchor["F-REQ-08"] == "f-req-08"
+    assert anchor["U-REQ-01"] == "u-req-01"
 
 
 def test_refs_extracted_from_related_materials(tmp_path):
@@ -111,10 +111,10 @@ def test_registry_tables_and_links(tmp_path):
     md = registry.registry_markdown(registry._load(make_dir(tmp_path)))
     assert "## Функциональные требования (F-REQ)" in md
     assert "## Пользовательские требования (U-REQ)" in md
-    assert "[F-REQ-08](functional.md#f-req-08-приёмка-глоссария)" in md
-    assert "[U-REQ-01](user.md#u-req-01-загрузка-документа)" in md
+    assert "[F-REQ-08](functional.md#f-req-08)" in md
+    assert "[U-REQ-01](user.md#u-req-01)" in md
     row_a = next(l for l in md.splitlines() if l.startswith("| [F-REQ-08]"))
-    assert "[F-REQ-07](functional.md#f-req-07-формирование-глоссария)" in row_a
+    assert "[F-REQ-07](functional.md#f-req-07)" in row_a
     assert "`ADR-001`" in row_a
     row_c = next(l for l in md.splitlines() if l.startswith("| [F-REQ-07]"))
     assert "`F-REQ-99`" in row_c
@@ -145,11 +145,11 @@ def test_dotted_sub_id_anchor_sort_and_links(tmp_path):
     )
     records = registry._load(tmp_path)
     assert [r.rid for r in records] == ["TS-01", "TS-01.1"]
-    assert req_parse.record_anchor(records[1]) == "ts-011-выгрузка-модели"
+    assert req_parse.record_anchor(records[1]) == "ts-011"
     md = registry.registry_markdown(records)
     row = next(l for l in md.splitlines() if l.startswith("| [TS-01.1]"))
-    assert "[TS-01.1](technical-stories.md#ts-011-выгрузка-модели)" in row
-    assert "[TS-01](technical-stories.md#ts-01-глоссарий-в-json)" in row
+    assert "[TS-01.1](technical-stories.md#ts-011)" in row
+    assert "[TS-01](technical-stories.md#ts-01-json)" in row
 
 
 def test_summary_counts_dotted_ids_separately(tmp_path):

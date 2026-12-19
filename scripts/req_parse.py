@@ -7,6 +7,7 @@
 from __future__ import annotations
 
 import re
+import unicodedata
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -161,6 +162,8 @@ def record_refs(rec: Record) -> tuple[list[str], list[str]]:
 
 
 def record_anchor(rec: Record) -> str:
-    """Якорь заголовка записи на странице сайта (slugify Unicode, как в Python-Markdown/MkDocs)."""
-    value = re.sub(r"[^\w\- ]", "", f"{rec.rid}. {rec.title}".lower())
-    return "-".join(value.split())
+    """Якорь по правилам стандартного ASCII slugify Python-Markdown."""
+    heading = unicodedata.normalize("NFKD", f"{rec.rid}. {rec.title}")
+    ascii_heading = heading.encode("ascii", "ignore").decode("ascii")
+    value = re.sub(r"[^\w\s-]", "", ascii_heading).strip().lower()
+    return re.sub(r"[-\s]+", "-", value)
