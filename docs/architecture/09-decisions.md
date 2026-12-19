@@ -12,6 +12,7 @@
 | ADR-004 | Жизненный цикл задания | 2026-12-05 | proposed | [ADR-004](../adr/ADR-004-task-lifecycle.md) |
 | ADR-005 | Сайт документации | 2026-12-06 | accepted | [ADR-005](../adr/ADR-005-docs-site.md) |
 | ADR-006 | Структура архитектурной документации по arc42 | 2026-12-19 | proposed | [ADR-006](../adr/ADR-006-arc42.md) |
+| ADR-007 | Минимальная технологическая основа UI | 2026-12-19 | proposed | [ADR-007](../adr/ADR-007-ui-foundation.md) |
 
 ## Статусы и правила ADR { #adr-statuses }
 
