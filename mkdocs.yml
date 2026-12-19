@@ -109,6 +109,16 @@ strict: false
 
 nav:
   - Главная: index.md
+  - Требования:
+      - Обзор: requirements/README.md
+      - Реестр: requirements/registry.md
+      - Бизнес-требования: requirements/business.md
+      - Пользовательские: requirements/user.md
+      - Функциональные: requirements/functional.md
+      - Нефункциональные: requirements/non-functional.md
+      - Ограничения: requirements/constraints.md
+      - Технические истории: requirements/technical-stories.md
+      - Учёт токенов LLM: requirements/llm-usage-accounting.md
   - Архитектура:
       - 1. Введение и цели: architecture/01-introduction-goals.md
       - 2. Ограничения: architecture/02-constraints.md
@@ -122,14 +132,6 @@ nav:
       - 10. Требования к качеству: architecture/10-quality-requirements.md
       - 11. Риски и технический долг: architecture/11-risks.md
       - 12. Глоссарий проекта: architecture/12-glossary.md
-  - Требования:
-      - Обзор: requirements/README.md
-      - Реестр: requirements/registry.md
-      - Бизнес-требования: requirements/business.md
-      - Пользовательские: requirements/user.md
-      - Функциональные: requirements/functional.md
-      - Нефункциональные: requirements/non-functional.md
-      - Ограничения: requirements/constraints.md
-      - Технические истории: requirements/technical-stories.md
-      - Учёт токенов LLM: requirements/llm-usage-accounting.md
+  - Интерфейс:
+      - Концепция: ui/concept.md
   - Список работ: backlog.md
