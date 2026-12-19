@@ -376,7 +376,7 @@
 - `U-REQ-09`.
 - `F-REQ-08`, 
 - `F-REQ-19`.
-- `docs/architecture/task-lifecycle.md`.
+- `docs/architecture/06-runtime-view.md`.
 
 ### Примечания
 - Конкретный UI-инструмент данным требованием не выбран.

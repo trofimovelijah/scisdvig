@@ -243,7 +243,7 @@
 - `U-REQ-09`, 
 - `F-REQ-08`, 
 - `F-REQ-19`.
-- `docs/architecture/task-lifecycle.md`.
+- `docs/architecture/06-runtime-view.md`.
 
 ## TS-09. UI должен отображать фактический прогресс задания
 
@@ -270,4 +270,4 @@
 - `F-REQ-06`, 
 - `TS-06`, 
 - `TS-08`.
-- `docs/architecture/task-lifecycle.md`.
+- `docs/architecture/06-runtime-view.md`.
