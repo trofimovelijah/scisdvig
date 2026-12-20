@@ -84,7 +84,7 @@ UI показывает `task_id`, текущее состояние, этап �
 | Наблюдать этапы и прогресс | `running`, ожидания | — (только чтение) | `F-REQ-06`, `U-REQ-04` |
 | Решить предупреждение безопасности | `waiting_security` | continue / cancel; 8 минут → `expired` | `F-REQ-19` |
 | Принять глоссарий | `waiting_glossary` | approve (или 300 с тайм-аут) | `F-REQ-08` |
-| Редактировать глоссарий | `waiting_glossary` → `editing_glossary` | save без запуска; новый правки блокируют запуск | `F-REQ-08` |
+| Редактировать глоссарий | `waiting_glossary` → `editing_glossary` | сохранение без запуска; новые правки блокируют запуск | `F-REQ-08` |
 | Повторить этап | `failed` | retry | `F-REQ-21` |
 | Отменить задание | `ready`, `running`, ожидания | cancel → `cancelling` | `U-REQ-09` |
 | Скачать результат / отчёт | `completed`; отчёт также при `failed`, `cancelled` | export | `F-REQ-14`, `U-REQ-10`, `U-REQ-11` |
