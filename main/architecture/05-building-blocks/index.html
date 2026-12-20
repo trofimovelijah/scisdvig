@@ -944,10 +944,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#_1" class="md-nav__link">
+  <a href="#activity-diagrams" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Диаграмма активностей
+        Диаграммы активности (Activity Diagrams)
       
     </span>
   </a>
@@ -955,7 +955,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_2" class="md-nav__link">
+  <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
       
         Этапы
@@ -966,7 +966,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_3" class="md-nav__link">
+  <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       
         Входы/выходы
@@ -977,7 +977,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_4" class="md-nav__link">
+  <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
       
         Проверки
@@ -988,7 +988,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_5" class="md-nav__link">
+  <a href="#_4" class="md-nav__link">
     <span class="md-ellipsis">
       
         Ошибки
@@ -999,7 +999,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_6" class="md-nav__link">
+  <a href="#_5" class="md-nav__link">
     <span class="md-ellipsis">
       
         Границы компонентов
@@ -1386,10 +1386,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#_1" class="md-nav__link">
+  <a href="#activity-diagrams" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Диаграмма активностей
+        Диаграммы активности (Activity Diagrams)
       
     </span>
   </a>
@@ -1397,7 +1397,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_2" class="md-nav__link">
+  <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
       
         Этапы
@@ -1408,7 +1408,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_3" class="md-nav__link">
+  <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       
         Входы/выходы
@@ -1419,7 +1419,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_4" class="md-nav__link">
+  <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
       
         Проверки
@@ -1430,7 +1430,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_5" class="md-nav__link">
+  <a href="#_4" class="md-nav__link">
     <span class="md-ellipsis">
       
         Ошибки
@@ -1441,7 +1441,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_6" class="md-nav__link">
+  <a href="#_5" class="md-nav__link">
     <span class="md-ellipsis">
       
         Границы компонентов
@@ -1491,13 +1491,33 @@
 
 
 <h1 id="5-building-blocks">5. Структура (building blocks)<a class="headerlink" href="#5-building-blocks" title="Permanent link">&para;</a></h1>
-<p>Статус: draft.
+<p>Статус: <code>draft</code>.
 Документ описывает проектируемый <code>MVP</code>, а не подтверждённую реализацию.</p>
 <p>Состав компонентов и их ответственность — <a href="../03-context/">раздел 3</a>. Ниже — модель backend: сквозной поток обработки и границы между компонентами при его выполнении.</p>
-<h2 id="_1">Диаграмма активностей<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
-<p><img alt="Mermaid Diagram" src="../../assets/mermaid/05-building-blocks_mermaid_0_2ed5867a.svg" /></p>
-<p>Диаграмма активностей может использоваться для реализации не только бизнес-логики, но и UI.</p>
-<h2 id="_2">Этапы<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<h2 id="activity-diagrams">Диаграммы активности (Activity Diagrams)<a class="headerlink" href="#activity-diagrams" title="Permanent link">&para;</a></h2>
+<p>Диаграммы могут использоваться для реализации не только бизнес-логики, но и UI. Активности сформулированы по принципу «глагол + существительное»; актор указан в скобках, если действие выполняет пользователь. Узлы «Старт» и «Окончание» — элементы нотации диаграмм активности, а не активности. Управление моделями — фоновый процесс и намеренно не отображается на сквозной диаграмме (см. 5.6).</p>
+<h3 id="51">5.1 Общая сквозная диаграмма<a class="headerlink" href="#51" title="Permanent link">&para;</a></h3>
+<p><img alt="Mermaid Diagram" src="../../assets/mermaid/05-building-blocks_mermaid_0_d95b8d09.svg" /></p>
+<h3 id="52">5.2 Загрузка и настройка задания<a class="headerlink" href="#52" title="Permanent link">&para;</a></h3>
+<p>Загрузка создаёт задание и сохраняет оригинал. Проверка пригодности отклоняет неподдерживаемые документы. 
+<code>OCR</code> в MVP не выполняется.</p>
+<p><img alt="Mermaid Diagram" src="../../assets/mermaid/05-building-blocks_mermaid_1_e0fff58d.svg" /></p>
+<h3 id="53">5.3 Извлечение и структурирование<a class="headerlink" href="#53" title="Permanent link">&para;</a></h3>
+<p>Извлечение сохраняет текст, доступную структуру, ресурсы и происхождение элементов до очистки.</p>
+<p><img alt="Mermaid Diagram" src="../../assets/mermaid/05-building-blocks_mermaid_2_fccebf1b.svg" /></p>
+<h3 id="54">5.4 Проверка и очистка содержимого<a class="headerlink" href="#54" title="Permanent link">&para;</a></h3>
+<p>Проверка безопасности выполняется локально. 
+Обнаруженные признаки требуют решения пользователя, незавершённая проверка блокирует продолжение.
+Подготовка недеструктивно исключает служебные элементы, защищает непереводимое содержимое и проверяет полноту.</p>
+<p><img alt="Mermaid Diagram" src="../../assets/mermaid/05-building-blocks_mermaid_3_7954ea93.svg" /></p>
+<h3 id="55">5.5 Глоссарий и перевод<a class="headerlink" href="#55" title="Permanent link">&para;</a></h3>
+<p>Формирование глоссария завершается принятием или редактированием по <code>F-REQ-08</code>.</p>
+<p><img alt="Mermaid Diagram" src="../../assets/mermaid/05-building-blocks_mermaid_4_eab6c51d.svg" /></p>
+<h3 id="56">5.6 Управление моделями (фоновый процесс)<a class="headerlink" href="#56" title="Permanent link">&para;</a></h3>
+<p><img alt="Mermaid Diagram" src="../../assets/mermaid/05-building-blocks_mermaid_5_21c8fee1.svg" /></p>
+<h3 id="57">5.7 Отмена, ошибки и экспорт<a class="headerlink" href="#57" title="Permanent link">&para;</a></h3>
+<p><img alt="Mermaid Diagram" src="../../assets/mermaid/05-building-blocks_mermaid_6_c5ee83f2.svg" /></p>
+<h2 id="_1">Этапы<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
 <ol>
 <li>Загрузка создаёт задание и сохраняет оригинал; проверка пригодности отклоняет неподдерживаемые документы. OCR в MVP не выполняется.</li>
 <li>Извлечение сохраняет текст, доступную структуру, ресурсы и происхождение элементов до очистки.</li>
@@ -1507,14 +1527,14 @@
 <li>Перевод и постобработка используют принятую версию глоссария; результаты связываются с исходными элементами.</li>
 <li>Сборка восстанавливает ресурсы и связи; экспорт выполняется отдельно и не уничтожает перевод при ошибке.</li>
 </ol>
-<h2 id="_3">Входы/выходы<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<h2 id="_2">Входы/выходы<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
 <p>Вход: PDF и параметры задания — языки и тематика. Выход: результат обработки, внутренний отчёт и экспортированные файлы при запросе пользователя.</p>
 <p>Между этапами передаются структурированные данные и ссылки на артефакты; бинарные ресурсы хранятся отдельно.</p>
-<h2 id="_4">Проверки<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
+<h2 id="_3">Проверки<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
 <p>Контроль полноты выполняется в точках по <code>F-REQ-20</code>; защищённые элементы проверяются после перевода, постобработки и сборки. Наличие всех идентификаторов не считается доказательством смысловой точности перевода.</p>
-<h2 id="_5">Ошибки<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
+<h2 id="_4">Ошибки<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
 <p>Ошибка содержит идентификатор задания, этап и причину; завершённые артефакты сохраняются. Повтор разрешён только при допустимом состоянии и наличии неизменённых входов этапа.</p>
-<h2 id="_6">Границы компонентов<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h2>
+<h2 id="_5">Границы компонентов<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
 <p>LangGraph управляет порядком и маршрутизацией; обработка документов, перевод, адаптер модели, хранение и экспорт реализуются отдельно. UI обращается к прикладному слою и не управляет runtime напрямую.</p>
 <h2 id="ui">UI<a class="headerlink" href="#ui" title="Permanent link">&para;</a></h2>
 <p>UI — отдельный строительный блок поверх прикладного слоя: одна страница задания с формами, карточкой состояния, зонами решений и результатом.</p>
@@ -1550,7 +1570,7 @@
     <span class="md-icon" title="Последнее обновление">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="19 декабря 2026 г. 13:33:25 UTC">19 декабря 2026 г.</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="20 декабря 2026 г. 12:42:15 UTC">20 декабря 2026 г.</span>
   </span>
 
     
