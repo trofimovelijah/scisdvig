@@ -135,4 +135,5 @@ nav:
       - 12. Глоссарий проекта: architecture/12-glossary.md
   - Интерфейс:
       - Концепция: ui/concept.md
+      - Эскизы: ui/sketches.md
   - Список работ: backlog.md
