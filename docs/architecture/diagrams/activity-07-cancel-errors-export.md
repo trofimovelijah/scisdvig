@@ -28,4 +28,4 @@ flowchart TD
     R02 --> END2([Окончание])
 ```
 
-Раздел: [5. Структура (building blocks)](../05-building-blocks.md#диаграммы-активности-activity-diagrams).
+Раздел: [5. Структура (building blocks)](../05-building-blocks.md#activity-diagrams).

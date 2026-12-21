@@ -31,4 +31,4 @@ flowchart TD
     N1["Автопринятие по таймеру 300 с при отсутствии решения"] -.-> A11
 ```
 
-Раздел: [5. Структура (building blocks)](../05-building-blocks.md#диаграммы-активности-activity-diagrams).
+Раздел: [5. Структура (building blocks)](../05-building-blocks.md#activity-diagrams).
