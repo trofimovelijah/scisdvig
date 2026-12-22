@@ -88,7 +88,7 @@ UI показывает `task_id`, текущее состояние, этап �
 | Повторить этап | `failed` | retry | `F-REQ-21` |
 | Отменить задание | `ready`, `running`, ожидания; при «Проверка не завершена» — `failed` | cancel → `cancelling` | `U-REQ-09`, `F-REQ-18`, `F-REQ-19` |
 | Начать новый перевод | `completed`, `cancelled`, `expired`, `failed` | создание нового задания → `ready` | `U-REQ-05`, `U-REQ-09`, `F-REQ-19` |
-| Скачать результат / отчёт | `completed`; отчёт также при `failed`, `cancelled` | export | `F-REQ-14`, `U-REQ-10`, `U-REQ-11` |
+| Скачать результат / отчёт | результат — `completed`; отчёт — `completed`, `failed`, `cancelled`, `expired` | export | `F-REQ-14`, `U-REQ-10`, `U-REQ-11` |
 | Просмотреть расход токенов | после завершённых этапов с LLM | чтение | `U-REQ-08` |
 
 ## Проверка
