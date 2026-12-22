@@ -1521,6 +1521,94 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Начало: файл не загружен
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Файл загружен, параметры выбраны
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Выполнение: этап, прогресс, переключение модели
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Предупреждение об инъекциях
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Глоссарий: принятие и редактирование
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Ошибка и остановка обработки
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Отмена
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Результат: экспорт, токены, отчёт
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1603,6 +1691,94 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Начало: файл не загружен
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Файл загружен, параметры выбраны
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Выполнение: этап, прогресс, переключение модели
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Предупреждение об инъекциях
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Глоссарий: принятие и редактирование
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Ошибка и остановка обработки
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Отмена
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Результат: экспорт, токены, отчёт
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1621,20 +1797,26 @@
 
 
 <h1 id="_1">Эскизы страницы задания<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h1>
-<p>Статус: draft.
+<p>Статус: 'draft'.
 Чёрно-белые текстовые блок-схемы; варианты оформления не применяются —
 визуальная составляющая выбирается отдельным решением позже.
-Элементы соответствуют перечню из <code>UI.md</code> и требованиям; состояния backend —
-по <a href="../../architecture/06-runtime-view/">06-runtime-view.md</a>.</p>
-<p>Согласованные решения, применённые в этой версии:</p>
+Элементы соответствуют зонам из <a href="../concept/">концепции интерфейса</a> и требованиям;
+состояния backend — по <a href="../../architecture/06-runtime-view/">06-runtime-view.md</a>.</p>
+<p>Решения и правила, применённые в этой версии:</p>
 <ul>
 <li>превью перевода — вне MVP (<code>U-REQ-07</code>), эскиз сохранён с пометкой;</li>
 <li>срок решения по предупреждению (8 минут) отсчитывает backend, в UI не отображается;</li>
-<li>автоматическое принятие глоссария (300 с) отображается прогресс-баром,
-  данные о сроке приходят от backend, а не из таймера страницы;</li>
-<li>предупреждения OCR помечены <code>later</code>;</li>
+<li>автоматическое принятие глоссария (300 с) отображается прогресс-баром оставшегося
+  времени, данные о сроке приходят от backend, а не из таймера страницы;</li>
+<li>предупреждения OCR помечены 'later';</li>
+<li>совпадение языка оригинала и языка перевода проверяется до запуска: кнопка
+  «Запустить перевод» заблокирована, список языков перевода доступен для изменения;</li>
 <li>«Продолжить» доступно только после предупреждения об инъекциях; после ошибки этапа
-  доступны только «Повторить этап» и «Отменить» (MVP).</li>
+  доступны только действия повтора, если повтор допустим; отмена в состоянии ошибки
+  не предоставляется;</li>
+<li>бюджет времени обработки (<code>NF-REQ-10</code>) — область поставки 'later', в MVP-эскизах не отображается;</li>
+<li>отчёт обработки и экспорт неполного результата остаются в MVP как требования
+  <code>U-REQ-11</code> и <code>F-REQ-14</code>, при этом <code>F-REQ-20</code> остаётся в области поставки 'later'.</li>
 </ul>
 <h2 id="_2">Общий каркас<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
 <p>Страница одна, зоны идут сверху вниз. Часть зон видна только в определённых ситуациях.</p>
@@ -1646,158 +1828,241 @@
 <a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>│ C. СОСТОЯНИЕ: этап · прогресс · модель · сообщения           │
 <a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>├──────────────────────────────────────────────────────────────┤
 <a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>│ D. ЗОНА РЕШЕНИЙ (только при ожидании решения)                │
-<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>│    предупреждение об инъекциях │ глоссарий + таймер          │
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>│    предупреждение об инъекциях │ глоссарий + оставшееся время│
 <a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>├──────────────────────────────────────────────────────────────┤
-<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>│ E. УПРАВЛЕНИЕ: Отменить · Повторить этап (после ошибки) ·    │
-<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>│    Продолжить (только после предупреждения)                  │
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>│ E. УПРАВЛЕНИЕ: Отменить (кроме ошибки) · Повторить этап      │
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>│    (после ошибки) · Продолжить (только после предупреждения) │
 <a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>├──────────────────────────────────────────────────────────────┤
-<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>│ F. РЕЗУЛЬТАТ: экспорт · токены · отчёт                       │
-<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>└──────────────────────────────────────────────────────────────┘
+<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>│ F. РЕЗУЛЬТАТ И УЧЁТ: токены (после каждого этапа LLM) ·      │
+<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>│    экспорт · отчёт                                           │
+<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>└──────────────────────────────────────────────────────────────┘
 </code></pre></div>
-<h3 id="1">1. Начало: файл не загружен<a class="headerlink" href="#1" title="Permanent link">&para;</a></h3>
+<h2 id="1">1. Начало: файл не загружен<a class="headerlink" href="#1" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>┌ B. Загрузка и параметры ─────────────────────────────────────┐
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>│ [ Выбрать файл ]   файл не выбран                            │
 <a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>│ Язык оригинала:  [ ▾ не выбран        ]                      │
 <a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>│ Язык перевода:   [ ▾ не выбран        ]                      │
-<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>│ Тематика:        [ ▾ техническая      ]   (из themes.yaml)   │
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>│ Тематика:        [ ▾ не выбрана       ]   (из themes.yaml)   │
 <a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>│                                                              │
 <a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>│ [ Запустить перевод ]  ← заблокирована                       │
 <a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>└──────────────────────────────────────────────────────────────┘
 </code></pre></div>
-<h3 id="2">2. Файл загружен, параметры выбраны<a class="headerlink" href="#2" title="Permanent link">&para;</a></h3>
+<p>Тематика не выбрана по умолчанию: её выбор запускает фоновую загрузку модели
+(<code>TS-04</code>).</p>
+<h2 id="2">2. Файл загружен, параметры выбраны<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>┌ B. Загрузка и параметры ─────────────────────────────────────┐
 <a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>│ Файл загружен: manual.pdf                                    │
 <a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>│ Язык оригинала:  [ ▾ English ]                               │
 <a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>│ Язык перевода:   [ ▾ Русский ]                               │
 <a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>│ Тематика:        [ ▾ техническая ]                           │
-<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>│ [ Запустить перевод ]  ← доступна                            │
-<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>└──────────────────────────────────────────────────────────────┘
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>│                                                              │
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>│ идёт переключение моделей   ← если ожидание &gt; 2 с (`TS-04`)  │
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>│ модель готова               ← после подтверждения backend    │
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>│                                                              │
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>│ [ Запустить перевод ]  ← доступна после «модель готова»      │
+<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>└──────────────────────────────────────────────────────────────┘
 </code></pre></div>
+<p>Пока модель загружается, кнопка «Запустить перевод» заблокирована; отмена остаётся
+доступной (<code>NF-REQ-06</code>).</p>
 <p>Варианты этого же блока:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>Ошибка загрузки: превышен размер | неподдерживаемый формат | файл повреждён
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>Ошибка загрузки: превышен размер | неподдерживаемый формат | файл повреждён | файл зашифрован
 <a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>Язык перевода соответствует языку оригинала. Перевод нерационален
 <a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>   → [ Запустить перевод ] заблокирована, список языков перевода снова доступен
 </code></pre></div>
-<h3 id="3">3. Выполнение: этап, прогресс, переключение модели<a class="headerlink" href="#3" title="Permanent link">&para;</a></h3>
+<h2 id="3">3. Выполнение: этап, прогресс, переключение модели<a class="headerlink" href="#3" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>┌ C. Состояние ────────────────────────────────────────────────┐
 <a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>│ Идёт перевод на русский                                      │
 <a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>│ Этап: Перевод текста                                         │
-<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>│ Завершено: 48 из 120 элементов                               │
-<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>│ [████████░░░░░░░░░░░░]                  ← объём известен     │
-<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>│                                                              │
-<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>│ Этап: Извлечение текста                                      │
-<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>│ [ ⟳ неопределённый индикатор ]          ← объём неизвестен   │
-<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>│                                                              │
-<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a>│ идёт переключение моделей               ← если ожидание &gt; 2 с│
-<a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a>│ модель готова                           ← после подтверждения│
-<a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a>│ Бюджет времени превышен (информационно)                      │
-<a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a>└──────────────────────────────────────────────────────────────┘
-<a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a>┌ E. Управление ───────────────────────────────────────────────┐
-<a id="__codelineno-4-15" name="__codelineno-4-15" href="#__codelineno-4-15"></a>│ [ Отменить перевод ]   ← доступна и при переключении моделей │
-<a id="__codelineno-4-16" name="__codelineno-4-16" href="#__codelineno-4-16"></a>└──────────────────────────────────────────────────────────────┘
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>│                                                              │
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>│ Вариант А — объём известен:                                  │
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>│   Завершено: 48 из 120 элементов                             │
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>│   [████████░░░░░░░░░░░░]                                     │
+<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>│                                                              │
+<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>│ Вариант Б — объём неизвестен:                                │
+<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a>│   [ ⟳ неопределённый индикатор ]                             │
+<a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a>│                                                              │
+<a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a>│ идёт переключение моделей    ← если ожидание &gt; 2 с           │
+<a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a>│ модель готова                ← после подтверждения           │
+<a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a>└──────────────────────────────────────────────────────────────┘
+<a id="__codelineno-4-15" name="__codelineno-4-15" href="#__codelineno-4-15"></a>┌ E. Управление ───────────────────────────────────────────────┐
+<a id="__codelineno-4-16" name="__codelineno-4-16" href="#__codelineno-4-16"></a>│ [ Отменить перевод ]   ← доступна и при переключении моделей │
+<a id="__codelineno-4-17" name="__codelineno-4-17" href="#__codelineno-4-17"></a>└──────────────────────────────────────────────────────────────┘
 </code></pre></div>
 <p>Пока идёт переключение моделей, остальные кнопки заблокированы, отмена остаётся доступной (<code>NF-REQ-06</code>, <code>U-REQ-09</code>).</p>
-<h3 id="4">4. Предупреждение об инъекциях<a class="headerlink" href="#4" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>┌ D. Зона решений ─────────────────────────────────────────────┐
-<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>│ ⚠ Обнаружены признаки инъекций в документе                   │
-<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>│                                                              │
-<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>│ Подозрительные фрагменты (текст):                            │
-<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>│ ┌──────────────────────────────────────────────────────────┐ │
-<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>│ │ стр. 12, блок 34: «…»                                    │ │
-<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>│ │ стр. 57, блок 02: «…»                                    │ │
-<a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a>│ └──────────────────────────────────────────────────────────┘ │
-<a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a>│                                                              │
-<a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a>│ [ Продолжить перевод ]            [ Отменить перевод ]       │
-<a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a>└──────────────────────────────────────────────────────────────┘
+<h2 id="4">4. Предупреждение об инъекциях<a class="headerlink" href="#4" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>┌ C. Состояние ────────────────────────────────────────────────┐
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>│ Этап: Ожидание решения пользователя по предупреждению        │
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>└──────────────────────────────────────────────────────────────┘
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>┌ D. Зона решений ─────────────────────────────────────────────┐
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>│ ⚠ Обнаружены признаки инъекций в документе                   │
+<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>│ Продолжение не устраняет обнаруженные признаки.              │
+<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>│                                                              │
+<a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a>│ Подозрительные фрагменты (отображаются как текст):           │
+<a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a>│ ┌──────────────────────────────────────────────────────────┐ │
+<a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a>│ │ текстовый слой · стр. 12, блок 34: «…»                   │ │
+<a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a>│ │ текстовый слой · стр. 57, блок 02: «…»                   │ │
+<a id="__codelineno-5-12" name="__codelineno-5-12" href="#__codelineno-5-12"></a>│ └──────────────────────────────────────────────────────────┘ │
+<a id="__codelineno-5-13" name="__codelineno-5-13" href="#__codelineno-5-13"></a>│                                                              │
+<a id="__codelineno-5-14" name="__codelineno-5-14" href="#__codelineno-5-14"></a>│ [ Продолжить перевод ]            [ Отменить перевод ]       │
+<a id="__codelineno-5-15" name="__codelineno-5-15" href="#__codelineno-5-15"></a>└──────────────────────────────────────────────────────────────┘
 </code></pre></div>
-<p>Срок решения (<code>8 минут</code>) отсчитывает backend и в UI не отображается;
-по истечении задание переходит в <code>expired</code> с сообщением об остановке.
+<p>Срок решения (8 минут) отсчитывает backend и в UI не отображается;
+по истечении задание переходит в 'expired' с сообщением об остановке.
 «Продолжить перевод» не обходит обязательные проверки. После ошибки этапа
-проверки действие «Продолжить» не предоставляется: доступны только
-«Повторить этап» и «Отменить»; проверка безопасности остаётся обязательной.</p>
-<h3 id="5">5. Глоссарий: принятие и редактирование<a class="headerlink" href="#5" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>┌ D. Зона решений: глоссарий сформирован ──────────────────────┐
-<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>│ Автоматическое принятие глоссария: [██████░░░░░░░░░░]        │
-<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>│   ← доля прошедшего времени из 300 с, данные от backend      │
-<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>│ ┌────────────┬───────────────┬─────────────┬───────────────┐ │
-<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>│ │ Термин     │ Перевод       │ Область     │ Происхождение │ │
-<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>│ ├────────────┼───────────────┼─────────────┼───────────────┤ │
-<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>│ │ bearer     │ канал         │ документ    │ система       │ │
-<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a>│ │ …          │ …             │ …           │ …             │ │
-<a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a>│ └────────────┴───────────────┴─────────────┴───────────────┘ │
-<a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a>│ [ Принять глоссарий ]  [ Редактировать глоссарий ]            │
-<a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a>│ [ Отменить перевод ]                                         │
+проверки действие «Продолжить» не предоставляется: доступны повтор этапа
+по <code>F-REQ-21</code> (если он допустим) и отмена по <code>F-REQ-18</code>; проверка безопасности
+остаётся обязательной.</p>
+<h3 id="41">4.1. Срок ожидания истёк<a class="headerlink" href="#41" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>┌ C. Состояние ────────────────────────────────────────────────┐
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>│ Этап: Ожидание решения — срок истёк                          │
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>│ Обработка остановлена: истекло время ожидания                │
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>│ Запоздалое подтверждение не возобновляет задание             │
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>└──────────────────────────────────────────────────────────────┘
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>┌ E. Управление ───────────────────────────────────────────────┐
+<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>│ [ Начать новый перевод ]  ← загрузка нового файла создаёт    │
+<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a>│                              новое задание                   │
+<a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a>└──────────────────────────────────────────────────────────────┘
+<a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a>┌ F. Отчёт ────────────────────────────────────────────────────┐
+<a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a>│ [ Скачать отчёт о переводе ]  [ Открыть отчёт в UI ]         │
 <a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a>└──────────────────────────────────────────────────────────────┘
 </code></pre></div>
+<p>В состоянии 'expired' отчёт обработки доступен для просмотра и скачивания;
+результат перевода и экспорт недоступны. В отчёте отображаются: идентификатор
+задания, документ и параметры, состояние и остановленный этап, причина
+«Истекло время ожидания», завершённые этапы, факт предупреждения о признаках
+инъекций и расход токенов, если вызовы LLM уже были; незавершённые этапы
+помечены явно.</p>
+<h2 id="5">5. Глоссарий: принятие и редактирование<a class="headerlink" href="#5" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>┌ C. Состояние ────────────────────────────────────────────────┐
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>│ Этап: Ожидание решения по глоссарию                          │
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>└──────────────────────────────────────────────────────────────┘
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>┌ D. Зона решений: глоссарий сформирован ──────────────────────┐
+<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>│ Автоматическое принятие глоссария: [██████░░░░░░░░░░]        │
+<a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a>│   ← оставшееся время из 300 с, данные от backend             │
+<a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a>│ Если решение не принято, глоссарий будет принят автоматически│
+<a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a>│ и перевод продолжится.                                       │
+<a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a>│                                                              │
+<a id="__codelineno-7-10" name="__codelineno-7-10" href="#__codelineno-7-10"></a>│ ┌────────────┬───────────────┬─────────────┬───────────────┐ │
+<a id="__codelineno-7-11" name="__codelineno-7-11" href="#__codelineno-7-11"></a>│ │ Термин     │ Перевод       │ Область     │ Происхождение │ │
+<a id="__codelineno-7-12" name="__codelineno-7-12" href="#__codelineno-7-12"></a>│ ├────────────┼───────────────┼─────────────┼───────────────┤ │
+<a id="__codelineno-7-13" name="__codelineno-7-13" href="#__codelineno-7-13"></a>│ │ bearer     │ канал         │ документ    │ система       │ │
+<a id="__codelineno-7-14" name="__codelineno-7-14" href="#__codelineno-7-14"></a>│ │ …          │ …             │ …           │ …             │ │
+<a id="__codelineno-7-15" name="__codelineno-7-15" href="#__codelineno-7-15"></a>│ └────────────┴───────────────┴─────────────┴───────────────┘ │
+<a id="__codelineno-7-16" name="__codelineno-7-16" href="#__codelineno-7-16"></a>│ Статус, определение, источник и даты записи — в карточке     │
+<a id="__codelineno-7-17" name="__codelineno-7-17" href="#__codelineno-7-17"></a>│ записи (раскрывается по строке).                             │
+<a id="__codelineno-7-18" name="__codelineno-7-18" href="#__codelineno-7-18"></a>│                                                              │
+<a id="__codelineno-7-19" name="__codelineno-7-19" href="#__codelineno-7-19"></a>│ [ Принять глоссарий ]  [ Редактировать глоссарий ]           │
+<a id="__codelineno-7-20" name="__codelineno-7-20" href="#__codelineno-7-20"></a>│ [ Отменить перевод ]                                         │
+<a id="__codelineno-7-21" name="__codelineno-7-21" href="#__codelineno-7-21"></a>└──────────────────────────────────────────────────────────────┘
+</code></pre></div>
+<p>Варианты: глоссарий пуст (термины не выявлены) — доступны те же действия;
+ошибка принятия глоссария: <code>&lt;причина&gt;</code> — перевод не запущен.</p>
 <p>После нажатия «Редактировать глоссарий» блок меняется:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>┌ D. Редактирование глоссария ─────────────────────────────────┐
-<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>│ Автоматическое принятие отключено                            │
-<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>│ [ + запись ]   таблица: строки можно менять и удалять [ ✕ ]  │
-<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>│ [ Сохранить изменения ]                                      │
-<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>│ [ Запустить перевод ]  ← заблокирована до сохранения         │
-<a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a>│ Ошибка сохранения: &lt;причина&gt;  ← если проверка не прошла      │
-<a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a>│ [ Отменить перевод ]                                         │
-<a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a>└──────────────────────────────────────────────────────────────┘
-</code></pre></div>
-<h3 id="6">6. Ошибка и остановка обработки<a class="headerlink" href="#6" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>┌ C. Состояние ────────────────────────────────────────────────┐
-<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>│ ✖ Ошибка на этапе: Перевод текста                            │
-<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>│   Причина: &lt;понятная пользователю причина&gt;                   │
-<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>│                                                              │
-<a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>│ Обработка остановлена: требуется OCR для обязательного       │
-<a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a>│ содержимого                                                  │
-<a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a>│ ⚠ Доля OCR-страниц выше порога            ← later, вне MVP   │
-<a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a>└──────────────────────────────────────────────────────────────┘
-<a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a>┌ E. Управление ───────────────────────────────────────────────┐
-<a id="__codelineno-8-10" name="__codelineno-8-10" href="#__codelineno-8-10"></a>│ [ Повторить этап перевода ] ← только если retry допустим     │
-<a id="__codelineno-8-11" name="__codelineno-8-11" href="#__codelineno-8-11"></a>│ [ Отменить перевод ]                                         │
-<a id="__codelineno-8-12" name="__codelineno-8-12" href="#__codelineno-8-12"></a>└──────────────────────────────────────────────────────────────┘
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>│ Этап: Редактирование глоссария                               │
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>└──────────────────────────────────────────────────────────────┘
+<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>┌ D. Редактирование глоссария ─────────────────────────────────┐
+<a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>│ Автоматическое принятие отключено                            │
+<a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a>│ [ + запись ]   таблица: строки можно менять и удалять [ ✕ ]  │
+<a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a>│   Поля записи: термин · перевод · область применимости ·     │
+<a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a>│   определение · источник · статус · происхождение            │
+<a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a>│   Изменённые пользователем записи помечены «изменено         │
+<a id="__codelineno-8-10" name="__codelineno-8-10" href="#__codelineno-8-10"></a>│   пользователем»; происхождение сведений сохраняется         │
+<a id="__codelineno-8-11" name="__codelineno-8-11" href="#__codelineno-8-11"></a>│ [ Сохранить изменения ]                                      │
+<a id="__codelineno-8-12" name="__codelineno-8-12" href="#__codelineno-8-12"></a>│ [ Запустить перевод ]  ← заблокирована до сохранения         │
+<a id="__codelineno-8-13" name="__codelineno-8-13" href="#__codelineno-8-13"></a>│ Ошибка сохранения: &lt;причина&gt;  ← если проверка не прошла      │
+<a id="__codelineno-8-14" name="__codelineno-8-14" href="#__codelineno-8-14"></a>│ [ Отменить перевод ]                                         │
+<a id="__codelineno-8-15" name="__codelineno-8-15" href="#__codelineno-8-15"></a>└──────────────────────────────────────────────────────────────┘
 </code></pre></div>
-<p>Действия «Продолжить» после ошибки нет (MVP): доступны только «Повторить этап»
-и «Отменить».</p>
-<h3 id="7">7. Отмена<a class="headerlink" href="#7" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>Отмена запрошена                          ← до остановки операции
-<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>   [ Отменить перевод ] блокируется, повторная команда не создаёт дублей
-<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>
-<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>Обработка отменена пользователем          ← после подтверждённой остановки
-<a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>   [ Отменить перевод ] скрыта (состояние cancelled)
-<a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a>   Область F: [ Скачать отчёт о переводе ] [ Открыть отчёт в UI ]
+<p>После успешного сохранения «Запустить перевод» становится доступна; последующее
+изменение записи снова блокирует запуск. Сохранение само по себе перевод не
+запускает (<code>F-REQ-08</code>).</p>
+<h2 id="6">6. Ошибка и остановка обработки<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>┌ C. Состояние ────────────────────────────────────────────────┐
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>│ ✖ Ошибка на этапе: &lt;название этапа&gt;                          │
+<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>│   Причина: &lt;понятная пользователю причина&gt;                   │
+<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>│                                                              │
+<a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>│ Пример: Обработка остановлена на этапе «Извлечение текста»:  │
+<a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a>│ требуется OCR для обязательного содержимого                  │
+<a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a>│ ⚠ Доля OCR-страниц выше порога          ← 'later', вне MVP   │
+<a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a>└──────────────────────────────────────────────────────────────┘
+<a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a>┌ E. Управление ───────────────────────────────────────────────┐
+<a id="__codelineno-9-10" name="__codelineno-9-10" href="#__codelineno-9-10"></a>│ [ Повторить этап «&lt;название этапа&gt;» ] ← только если повтор   │
+<a id="__codelineno-9-11" name="__codelineno-9-11" href="#__codelineno-9-11"></a>│                                          допустим            │
+<a id="__codelineno-9-12" name="__codelineno-9-12" href="#__codelineno-9-12"></a>│ [ Начать новый перевод ]              ← новое задание        │
+<a id="__codelineno-9-13" name="__codelineno-9-13" href="#__codelineno-9-13"></a>└──────────────────────────────────────────────────────────────┘
+<a id="__codelineno-9-14" name="__codelineno-9-14" href="#__codelineno-9-14"></a>┌ F. Отчёт ────────────────────────────────────────────────────┐
+<a id="__codelineno-9-15" name="__codelineno-9-15" href="#__codelineno-9-15"></a>│ [ Скачать отчёт о переводе ]  [ Открыть отчёт в UI ]         │
+<a id="__codelineno-9-16" name="__codelineno-9-16" href="#__codelineno-9-16"></a>└──────────────────────────────────────────────────────────────┘
 </code></pre></div>
-<h3 id="8">8. Результат: экспорт, токены, отчёт<a class="headerlink" href="#8" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>┌ F. Результат ────────────────────────────────────────────────┐
-<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>│ Формат экспорта: [ ▾ PDF | Markdown | LaTeX ]                │
-<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>│ [ Экспорт результата ]                                       │
-<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>│                                                              │
-<a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a>│ Экспорт не удался: &lt;причина&gt;                                 │
-<a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a>│ [ Повторить экспорт ]                                        │
-<a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a>│                                                              │
-<a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a>│ ⚠ Результат неполный                                         │
-<a id="__codelineno-10-9" name="__codelineno-10-9" href="#__codelineno-10-9"></a>│ [ Экспортировать неполный результат ] ← с предупреждением     │
-<a id="__codelineno-10-10" name="__codelineno-10-10" href="#__codelineno-10-10"></a>│                                                              │
-<a id="__codelineno-10-11" name="__codelineno-10-11" href="#__codelineno-10-11"></a>│ [ Скачать отчёт о переводе ]  [ Открыть отчёт в UI ]         │
-<a id="__codelineno-10-12" name="__codelineno-10-12" href="#__codelineno-10-12"></a>└──────────────────────────────────────────────────────────────┘
-<a id="__codelineno-10-13" name="__codelineno-10-13" href="#__codelineno-10-13"></a>
-<a id="__codelineno-10-14" name="__codelineno-10-14" href="#__codelineno-10-14"></a>┌ Расход токенов ──────────────────────────────────────────────┐
-<a id="__codelineno-10-15" name="__codelineno-10-15" href="#__codelineno-10-15"></a>│ Этап │ Модель │ Запуск │ Вход │ Выход │ Всего │ Полнота      │
-<a id="__codelineno-10-16" name="__codelineno-10-16" href="#__codelineno-10-16"></a>│ ─────┼────────┼────────┼──────┼───────┼───────┼───────────── │
-<a id="__codelineno-10-17" name="__codelineno-10-17" href="#__codelineno-10-17"></a>│ …    │ …      │ …      │  …   │  …    │  …    │ Нет данных   │
-<a id="__codelineno-10-18" name="__codelineno-10-18" href="#__codelineno-10-18"></a>│ Итого│        │        │  …   │  …    │  …    │ неполные     │
-<a id="__codelineno-10-19" name="__codelineno-10-19" href="#__codelineno-10-19"></a>│                                         данные │ / промежут.  │
-<a id="__codelineno-10-20" name="__codelineno-10-20" href="#__codelineno-10-20"></a>└──────────────────────────────────────────────────────────────┘
+<p>Действия «Продолжить» и «Отменить» после ошибки нет: доступен повтор этапа, если
+он допустим, иначе — только новый перевод. При остановке из-за OCR (<code>F-REQ-13</code>)
+повтор недоступен: OCR вне MVP.</p>
+<h3 id="61">6.1. Проверка не завершена<a class="headerlink" href="#61" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>┌ C. Состояние ────────────────────────────────────────────────┐
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>│ Этап: Проверка содержимого                                   │
+<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>│ Состояние: «Проверка не завершена»                           │
+<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>│ Причина: &lt;понятная пользователю причина&gt;                     │
+<a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a>└──────────────────────────────────────────────────────────────┘
+<a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a>┌ E. Управление ───────────────────────────────────────────────┐
+<a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a>│ [ Повторить проверку ]   [ Отменить перевод ] ← по `F-REQ-18`│
+<a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a>└──────────────────────────────────────────────────────────────┘
 </code></pre></div>
+<p>Отмена здесь предусмотрена требованиями <code>F-REQ-18</code> и <code>F-REQ-19</code>; в остальных
+состояниях ошибки отмена не предоставляется (<code>U-REQ-09</code>).</p>
+<h2 id="7">7. Отмена<a class="headerlink" href="#7" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>Отмена запрошена                          ← до остановки операции
+<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>   [ Отменить перевод ] блокируется, повторная команда не создаёт дублей
+<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>
+<a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a>Обработка отменена пользователем          ← после подтверждённой остановки
+<a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a>   [ Отменить перевод ] скрыта (состояние cancelled)
+<a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a>   [ Начать новый перевод ]  ← загрузка нового файла создаёт новое задание
+<a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a>   Область F: [ Скачать отчёт о переводе ] [ Открыть отчёт в UI ]
+</code></pre></div>
+<h2 id="8">8. Результат: экспорт, токены, отчёт<a class="headerlink" href="#8" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>┌ F. Результат ────────────────────────────────────────────────┐
+<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>│ Формат экспорта: [ ▾ PDF (по умолчанию) | Markdown | LaTeX ] │
+<a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>│ [ Экспорт результата ]                                       │
+<a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a>│                                                              │
+<a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a>│ Экспорт не удался: &lt;причина&gt;                                 │
+<a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a>│ [ Повторить экспорт ]                                        │
+<a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a>│                                                              │
+<a id="__codelineno-12-8" name="__codelineno-12-8" href="#__codelineno-12-8"></a>│ Вариант неполного результата (вместо «Экспорт результата»):  │
+<a id="__codelineno-12-9" name="__codelineno-12-9" href="#__codelineno-12-9"></a>│ ⚠ Результат неполный. Известные проблемы: &lt;перечень&gt;.        │
+<a id="__codelineno-12-10" name="__codelineno-12-10" href="#__codelineno-12-10"></a>│   Файл будет содержать отметку о неполноте.                  │
+<a id="__codelineno-12-11" name="__codelineno-12-11" href="#__codelineno-12-11"></a>│ [ Экспортировать неполный результат ]                        │
+<a id="__codelineno-12-12" name="__codelineno-12-12" href="#__codelineno-12-12"></a>│                                                              │
+<a id="__codelineno-12-13" name="__codelineno-12-13" href="#__codelineno-12-13"></a>│ [ Скачать отчёт о переводе ]  [ Открыть отчёт в UI ]         │
+<a id="__codelineno-12-14" name="__codelineno-12-14" href="#__codelineno-12-14"></a>│ [ Начать новый перевод ]                                     │
+<a id="__codelineno-12-15" name="__codelineno-12-15" href="#__codelineno-12-15"></a>└──────────────────────────────────────────────────────────────┘
+</code></pre></div>
+<h3 id="_3">Таблица расхода токенов<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h3>
+<p>Доступна по мере выполнения: строки появляются после завершения каждого этапа,
+использующего LLM, без перезагрузки страницы (<code>U-REQ-08</code>, <code>REQ-TOKEN-07</code>).</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>Этап   Модель  Способ запуска  Входные  Выходные  Всего  Полнота данных
+<a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>─────  ──────  ─────────────  ───────  ────────  ─────  ──────────────────────
+<a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a>…      …       …              …        …         …      Нет данных
+<a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a>…      …       …              …        …         …      неполные данные:
+<a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a>                                                       2 вызова без счётчиков
+<a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a>Итого                         …        …         …      неполные данные;
+<a id="__codelineno-13-7" name="__codelineno-13-7" href="#__codelineno-13-7"></a>                                                       промежуточный итог
+</code></pre></div>
+<p>Этапы без вызовов LLM в таблицу не попадают. Неизвестное значение показывается
+как «Нет данных», а не как ноль; неполнота сопровождается количеством вызовов
+без счётчиков. До завершения запуска строка «Итого» помечается как промежуточная.</p>
 <h3 id="9">9. Просмотр и превью (контейнеры)<a class="headerlink" href="#9" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>┌ Представление загруженного документа ────────────────────────┐
-<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>│ &lt;просмотр загруженного файла&gt;                                │
-<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>└──────────────────────────────────────────────────────────────┘
-<a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a>┌ Предварительный перевод              ← later, вне MVP        │
-<a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a>│                                       (U-REQ-07)             │
-<a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a>│ [ Запросить превью перевода ]                                │
-<a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a>│ ⓘ Предварительный результат, не окончательный перевод        │
-<a id="__codelineno-11-8" name="__codelineno-11-8" href="#__codelineno-11-8"></a>│ &lt;фрагмент перевода&gt;                                          │
-<a id="__codelineno-11-9" name="__codelineno-11-9" href="#__codelineno-11-9"></a>└──────────────────────────────────────────────────────────────┘
-<a id="__codelineno-11-10" name="__codelineno-11-10" href="#__codelineno-11-10"></a>┌ Отчёт обработки (просмотр в браузере) ───────────────────────┐
-<a id="__codelineno-11-11" name="__codelineno-11-11" href="#__codelineno-11-11"></a>│ &lt;содержимое отчёта&gt;                                          │
-<a id="__codelineno-11-12" name="__codelineno-11-12" href="#__codelineno-11-12"></a>└──────────────────────────────────────────────────────────────┘
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>┌ Представление загруженного документа ────────────────────────┐
+<a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>│ &lt;просмотр загруженного файла&gt;                                │
+<a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a>└──────────────────────────────────────────────────────────────┘
+<a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a>┌ Предварительный перевод              ← 'later', вне MVP      │
+<a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a>│                                       (U-REQ-07)             │
+<a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a>│ [ Запросить превью перевода ]                                │
+<a id="__codelineno-14-7" name="__codelineno-14-7" href="#__codelineno-14-7"></a>│ ⓘ Предварительный результат, не окончательный перевод        │
+<a id="__codelineno-14-8" name="__codelineno-14-8" href="#__codelineno-14-8"></a>│ &lt;фрагмент перевода&gt;                                          │
+<a id="__codelineno-14-9" name="__codelineno-14-9" href="#__codelineno-14-9"></a>└──────────────────────────────────────────────────────────────┘
+<a id="__codelineno-14-10" name="__codelineno-14-10" href="#__codelineno-14-10"></a>┌ Отчёт обработки (просмотр в браузере) ───────────────────────┐
+<a id="__codelineno-14-11" name="__codelineno-14-11" href="#__codelineno-14-11"></a>│ &lt;содержимое отчёта&gt;                                          │
+<a id="__codelineno-14-12" name="__codelineno-14-12" href="#__codelineno-14-12"></a>└──────────────────────────────────────────────────────────────┘
 </code></pre></div>
 
 
@@ -1819,7 +2084,7 @@
     <span class="md-icon" title="Последнее обновление">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="21 декабря 2026 г. 17:54:31 UTC">21 декабря 2026 г.</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="22 декабря 2026 г. 16:49:22 UTC">22 декабря 2026 г.</span>
   </span>
 
     

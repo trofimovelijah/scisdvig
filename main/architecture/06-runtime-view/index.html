@@ -1822,7 +1822,7 @@
 
 
 <h1 id="6">6. Сценарии выполнения<a class="headerlink" href="#6" title="Permanent link">&para;</a></h1>
-<p>Статус: draft.
+<p>Статус: 'draft'.
 Состояние задания, текущий этап и состояние экспорта учитываются отдельно.</p>
 <h2 id="_1">Диаграмма состояний<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
 <p><img alt="Mermaid Diagram" src="../../assets/mermaid/06-runtime-view_mermaid_0_e4113640.svg" /></p>
@@ -1903,9 +1903,9 @@
 </tr>
 </tbody>
 </table>
-<p>Сроки и допустимость команд проверяет backend; конкурирующие команды приводят не более чем к одному допустимому переходу. После <code>cancelled</code> и <code>expired</code> продолжение старого задания запрещено.</p>
+<p>Сроки и допустимость команд проверяет backend; конкурирующие команды приводят не более чем к одному допустимому переходу. После <code>cancelled</code> и <code>expired</code> продолжение старого задания запрещено; новый перевод создаёт новое задание.</p>
 <h2 id="_3">Кнопки<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
-<p>«Начать» доступна в <code>ready</code> при заполненных параметрах; «Повторить» — только в <code>failed</code>, если повтор разрешён. В состояниях ожидания доступны действия соответствующего решения, а отмена остаётся доступной до начала её выполнения.</p>
+<p>«Начать» доступна в <code>ready</code> при заполненных параметрах; «Повторить» — только в <code>failed</code>, если повтор разрешён. В состояниях ожидания доступны действия соответствующего решения, а отмена остаётся доступной до начала её выполнения. В <code>failed</code> отмена не предоставляется; исключение — состояние «Проверка не завершена» по <code>F-REQ-18</code>, <code>F-REQ-19</code>, где доступны повтор и отмена. «Начать новый перевод» доступна в <code>completed</code>, <code>cancelled</code>, <code>expired</code> и <code>failed</code>: создаётся новое задание в <code>ready</code>, старое задание остаётся терминальным.</p>
 <p>Сохранение глоссария не запускает перевод; после изменения уже сохранённой редакции запуск снова блокируется до сохранения.</p>
 <h2 id="backend">Отображение событий backend<a class="headerlink" href="#backend" title="Permanent link">&para;</a></h2>
 <p>UI показывает <code>task_id</code>, текущее состояние, этап и фактический прогресс; источником истины является backend, а не таймер страницы. Запрос отмены отображается отдельно от подтверждённой остановки.</p>
@@ -1976,13 +1976,19 @@
 </tr>
 <tr>
 <td>Отменить задание</td>
-<td><code>ready</code>, <code>running</code>, ожидания</td>
+<td><code>ready</code>, <code>running</code>, ожидания; при «Проверка не завершена» — <code>failed</code></td>
 <td>cancel → <code>cancelling</code></td>
-<td><code>U-REQ-09</code></td>
+<td><code>U-REQ-09</code>, <code>F-REQ-18</code>, <code>F-REQ-19</code></td>
+</tr>
+<tr>
+<td>Начать новый перевод</td>
+<td><code>completed</code>, <code>cancelled</code>, <code>expired</code>, <code>failed</code></td>
+<td>создание нового задания → <code>ready</code></td>
+<td><code>U-REQ-05</code>, <code>U-REQ-09</code>, <code>F-REQ-19</code></td>
 </tr>
 <tr>
 <td>Скачать результат / отчёт</td>
-<td><code>completed</code>; отчёт также при <code>failed</code>, <code>cancelled</code></td>
+<td>результат — <code>completed</code>; отчёт — <code>completed</code>, <code>failed</code>, <code>cancelled</code>, <code>expired</code></td>
 <td>export</td>
 <td><code>F-REQ-14</code>, <code>U-REQ-10</code>, <code>U-REQ-11</code></td>
 </tr>
@@ -2024,7 +2030,7 @@
     <span class="md-icon" title="Последнее обновление">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="20 декабря 2026 г. 11:40:31 UTC">20 декабря 2026 г.</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="22 декабря 2026 г. 16:49:22 UTC">22 декабря 2026 г.</span>
   </span>
 
     
