@@ -23,4 +23,4 @@ flowchart TD
     A13 --> END1([Окончание])
 ```
 
-Раздел: [5. Структура (building blocks)](../05-building-blocks.md#activity-diagrams).
+[К сквозной схеме](activity-01-overview.md) · [К разделу 5](../05-building-blocks.md) · [Предыдущая схема](activity-05-glossary-translation.md) · [Следующая схема](activity-07-cancel-errors-export.md)
