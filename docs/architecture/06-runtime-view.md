@@ -4,86 +4,45 @@
 
 Состояние задания, состояние загрузки, текущий этап, глоссарий, модель и состояние экспорта учитываются отдельными автоматами. Набор автоматов и канонические имена состояний согласованы с материалом `state.md`; события и условия переходов — предложение на ревью. Состояния диаграмм **не равны** состояниям `State` в LangGraph: здесь фиксируется семантика предметной области, маппинг на `State` workflow выполняется при реализации.
 
-## Канонические имена состояний
+## Жизненный цикл задания
 
-Коллизии имён из исходного материала разрешены длинными именами без префиксов (`document_accepted`, `glossary_accepted`, `llm_failed` и т.д.). Полный перечень:
+Диаграмма показывает, как принятое задание проходит от настройки до готового результата: конвейер выполняет этапы, а решение по глоссарию или предупреждению может приостановить обработку. Завершение перевода открывает доступ к предпросмотру и экспорту; ошибка экспорта не меняет состояние готового перевода. Блоки схемы — отдельные автоматы, их подробные диаграммы, условия переходов, повтор и отмена описаны ниже.
 
-| Автомат | Состояние | Описание |
-|---|---|---|
-| Task | `configuring` | Настройка задания |
-| Task | `language_validation` | Проверка языковой пары |
-| Task | `language_conflict` | Языки совпадают (конфликт) |
-| Task | `running` | Выполнение перевода (конвейер этапов) |
-| Task | `awaiting_user` | Логическое суперсостояние ожиданий |
-| Task | `awaiting_glossary_decision` | Ожидание решения по глоссарию |
-| Task | `awaiting_warning_decision` | Ожидание решения по предупреждению |
-| Task | `failed` | Ошибка выполнения |
-| Task | `retrying` | Повторное выполнение |
-| Task | `cancel_requested` | Отмена запрошена (не подтверждена) |
-| Task | `cancelled` | Обработка отменена (терминальное) |
-| Task | `decision_timed_out` | Истекло время ожидания решения (терминальное) |
-| Task | `completed` | Обработка завершена (терминальное) |
-| Upload | `no_file` | Файл не выбран |
-| Upload | `uploading` | Загрузка файла |
-| Upload | `uploaded` | Файл загружен |
-| Upload | `upload_failed` | Ошибка загрузки |
-| Upload | `document_accepted` | Документ принят |
-| Upload | `document_rejected` | Документ отклонён |
-| Stages | `assessing_document` | Проверка пригодности документа |
-| Stages | `extracting_document` | Извлечение содержимого |
-| Stages | `recognizing_text` | Распознавание текста (OCR) |
-| Stages | `checking_document` | Проверка содержимого |
-| Stages | `cleaning_document` | Очистка представления |
-| Stages | `classifying_topic` | Определение тематики |
-| Stages | `building_glossary` | Формирование глоссария |
-| Stages | `segmenting` | Разбиение текста на сегменты |
-| Stages | `translating` | Перевод сегментов |
-| Stages | `postprocessing` | Постобработка и сборка результата |
-| Stages | `blocked_ocr_required` | Заблокировано: требуется OCR |
-| Stages | `blocked_content_loss` | Заблокировано: потеря содержимого |
-| Glossary | `editing_dirty` | Правки есть, не сохранены (запуск заблокирован) |
-| Glossary | `saving_glossary` | Сохранение глоссария |
-| Glossary | `editing_saved` | Изменения сохранены |
-| Glossary | `approving_glossary` | Принятие глоссария |
-| Glossary | `glossary_accepted` | Глоссарий принят |
-| Glossary | `approval_failed` | Ошибка принятия |
-| Glossary | `version_saved` | Версия глоссария сохранена |
-| Glossary | `version_approved` | Версия глоссария утверждена |
-| Model | `loading` | Загрузка модели в runtime |
-| Model | `model_ready` | Модель готова |
-| Model | `model_in_use` | Модель обслуживает запрос |
-| Model | `unloading` | Выгрузка модели |
-| Model | `unloaded` | Модель выгружена |
-| Model | `load_failed` | Ошибка загрузки |
-| Model | `unload_failed` | Ошибка выгрузки |
-| Model | `model_switching` | Переключение модели |
-| Model | `model_failed` | Ошибка модели |
-| Export | `export_available` | Экспорт доступен |
-| Export | `exporting` | Экспорт результата |
-| Export | `exported` | Результат экспортирован |
-| Export | `export_failed` | Ошибка экспорта |
-| Preview | `preview_idle` | Ожидание запроса предпросмотра |
-| Preview | `preview_running` | Формирование предпросмотра |
-| Preview | `preview_ready` | Предпросмотр готов |
-| Preview | `preview_failed` | Ошибка предпросмотра |
-| Topic | `topic_unselected` | Тематика не выбрана |
-| Topic | `topic_selected` | Тематика выбрана |
-| Topic | `topic_matches` | Классификация совпала с выбором |
-| Topic | `topic_differs` | Классификация отличается от выбора |
-| Topic | `topic_unknown` | Тематику определить не удалось |
-| Storage | `writing` | Запись артефакта |
-| Storage | `artifact_saved` | Артефакт сохранён |
-| Storage | `write_failed` | Ошибка записи |
-| LLM call | `succeeded` | Вызов успешен |
-| LLM call | `llm_failed` | Вызов завершился ошибкой |
-| LLM call | `llm_cancelled` | Вызов отменён |
-| Injection check | `no_indicators` | Индикаторов не найдено |
-| Injection check | `indicators_found` | Индикаторы найдены |
-| Injection check | `check_incomplete` | Проверка не завершена |
-| Glossary source | `source_available` | Внешний источник глоссария доступен |
-| Glossary source | `source_unavailable` | Внешний источник глоссария недоступен |
+```mermaid
+stateDiagram-v2
+    direction LR
+    state "Загрузка документа (Upload)" as UPLOAD
+    state "Жизненный цикл задачи (Task)" as TASK
+    state "Этапы обработки (Stages)" as STAGES
+    state "Глоссарий (Glossary)" as GLOSSARY
+    state "Модель (Model)" as MODEL
+    state "Экспорт (Export)" as EXPORT
+    state "Предпросмотр (Preview)" as PREVIEW
 
-## Автомат жизненного цикла задачи (Task)
+    [*] --> UPLOAD
+    UPLOAD --> TASK : document_accepted → создание задачи
+    TASK --> STAGES : language_validation пройдена → запуск конвейера
+    STAGES --> GLOSSARY : building_glossary завершён → awaiting_glossary_decision
+    GLOSSARY --> TASK : glossary_accepted или автопринятие → running
+    STAGES --> TASK : индикаторы инъекции → awaiting_warning_decision
+    STAGES --> TASK : ошибка этапа → failed; отмена → cancel_requested
+    TASK --> MODEL : этапы запрашивают инференс
+    MODEL --> TASK : model_failed → failed
+    STAGES --> TASK : postprocessing завершён, результат проверен → completed
+    TASK --> EXPORT : completed → export_available
+    TASK --> PREVIEW : completed → preview_idle
+    TASK --> [*] : completed / cancelled / decision_timed_out
+
+    note right of MODEL
+        Model — разделяемый ресурс между задачами.
+        Отмена задачи не выгружает модель (MVP);
+        переключение модели — только между задачами
+    end note
+```
+
+## Задание и документ
+
+### Состояния задания (Task)
 
 ```mermaid
 stateDiagram-v2
@@ -143,7 +102,7 @@ stateDiagram-v2
 
 «Начать новый перевод» из `completed`, `cancelled`, `decision_timed_out` и `failed` создаёт **новую** задачу в `configuring`; старая задача остаётся терминальной (переходом не отображается — это другой экземпляр автомата). После `cancelled` и `decision_timed_out` продолжение старого задания запрещено.
 
-## Загрузка документа (Upload)
+### Загрузка документа (Upload)
 
 ```mermaid
 stateDiagram-v2
@@ -158,7 +117,9 @@ stateDiagram-v2
     document_accepted --> [*] : создание задачи → Task.configuring
 ```
 
-## Этапы обработки (Stages)
+## Обработка и глоссарий
+
+### Этапы обработки (Stages)
 
 ```mermaid
 stateDiagram-v2
@@ -192,7 +153,7 @@ stateDiagram-v2
 - Блокировки `blocked_*` — состояния конвейера; решение о разблокировке принимает пользователь, задача переходит в `awaiting_user`. В MVP ожидание решения по блокировке **бессрочно** (тайм-аут не задан); оформление требования о тайм-ауте — отдельной задачей.
 - Порог потери содержимого в `checking_document` — пост-MVP: выносится в отдельное F-REQ с метрикой (доля потерянных блоков). В MVP блокировка по потере содержимого не настраивается порогом.
 
-## Глоссарий (Glossary)
+### Глоссарий (Glossary)
 
 ```mermaid
 stateDiagram-v2
@@ -313,42 +274,6 @@ stateDiagram-v2
     [*] --> check_incomplete : → Task.failed (повтор и отмена доступны)
 ```
 
-## Общая диаграмма (агрегатор)
-
-Уровень «контейнеров»: каждый блок — автомат, раскрытый отдельной диаграммой выше; показаны только события между автоматами.
-
-```mermaid
-stateDiagram-v2
-    direction LR
-    state "Загрузка документа (Upload)" as UPLOAD
-    state "Жизненный цикл задачи (Task)" as TASK
-    state "Этапы обработки (Stages)" as STAGES
-    state "Глоссарий (Glossary)" as GLOSSARY
-    state "Модель (Model)" as MODEL
-    state "Экспорт (Export)" as EXPORT
-    state "Предпросмотр (Preview)" as PREVIEW
-
-    [*] --> UPLOAD
-    UPLOAD --> TASK : document_accepted → создание задачи
-    TASK --> STAGES : language_validation пройдена → запуск конвейера
-    STAGES --> GLOSSARY : building_glossary завершён → awaiting_glossary_decision
-    GLOSSARY --> TASK : glossary_accepted или автопринятие → running
-    STAGES --> TASK : индикаторы инъекции → awaiting_warning_decision
-    STAGES --> TASK : ошибка этапа → failed; отмена → cancel_requested
-    TASK --> MODEL : этапы запрашивают инференс
-    MODEL --> TASK : model_failed → failed
-    STAGES --> TASK : postprocessing завершён, результат проверен → completed
-    TASK --> EXPORT : completed → export_available
-    TASK --> PREVIEW : completed → preview_idle
-    TASK --> [*] : completed / cancelled / decision_timed_out
-
-    note right of MODEL
-        Model — разделяемый ресурс между задачами.
-        Отмена задачи не выгружает модель (MVP);
-        переключение модели — только между задачами
-    end note
-```
-
 ## Кнопки
 
 «Начать» доступна в `configuring` при заполненных параметрах; «Повторить» — только в `failed`, если повтор разрешён. В состояниях ожидания доступны действия соответствующего решения, а отмена остаётся доступной до начала её выполнения. В `failed` отмена не предоставляется; исключение — «Проверка не завершена» по F-REQ-18, F-REQ-19, где доступны повтор и отмена. «Начать новый перевод» доступна в `completed`, `cancelled`, `decision_timed_out` и `failed`: создаётся новое задание в `configuring`, старое остаётся терминальным.
@@ -384,23 +309,84 @@ UI показывает `task_id`, текущее состояние, этап �
 | Скачать результат / отчёт | результат — `completed`; отчёт — `completed`, `failed`, `cancelled`, `decision_timed_out` | export (автомат Export) | F-REQ-14, U-REQ-10, U-REQ-11 |
 | Просмотреть расход токенов | после завершённых этапов с LLM | чтение | U-REQ-08 |
 
-## Согласование с предыдущей редакцией
+## Справочник состояний
 
-Переименования относительно прежнего наброска:
+Коллизии имён из исходного материала разрешены длинными именами без префиксов (`document_accepted`, `glossary_accepted`, `llm_failed` и т.д.). Полный перечень:
 
-| Прежнее имя | Каноническое имя |
-|---|---|
-| `ready` | `configuring` (+ новые `language_validation`, `language_conflict`) |
-| `cancelling` | `cancel_requested` |
-| `expired` | `decision_timed_out` |
-| `waiting_glossary` | `awaiting_glossary_decision` |
-| `waiting_security` | `awaiting_warning_decision` |
-| `editing_glossary` | автомат Glossary: `editing_dirty` / `editing_saved` |
-| переход `failed → running` | состояние `retrying` между ними |
-
-Правки формулировок требований (предложение, отдельной задачей): F-REQ-19 привязать к `awaiting_warning_decision` / `decision_timed_out`; F-REQ-08 — к `awaiting_glossary_decision` и автопринятию; F-REQ-21 — к `retrying` с лимитом повторов параметром; U-REQ-09 — к паре `cancel_requested` / `cancelled`.
-
-Решение оформить ADR: «Канонические имена состояний runtime-автоматов и их связь с LangGraph State». Статус: proposed.
+| Автомат | Состояние | Описание |
+|---|---|---|
+| Task | `configuring` | Настройка задания |
+| Task | `language_validation` | Проверка языковой пары |
+| Task | `language_conflict` | Языки совпадают (конфликт) |
+| Task | `running` | Выполнение перевода (конвейер этапов) |
+| Task | `awaiting_user` | Логическое суперсостояние ожиданий |
+| Task | `awaiting_glossary_decision` | Ожидание решения по глоссарию |
+| Task | `awaiting_warning_decision` | Ожидание решения по предупреждению |
+| Task | `failed` | Ошибка выполнения |
+| Task | `retrying` | Повторное выполнение |
+| Task | `cancel_requested` | Отмена запрошена (не подтверждена) |
+| Task | `cancelled` | Обработка отменена (терминальное) |
+| Task | `decision_timed_out` | Истекло время ожидания решения (терминальное) |
+| Task | `completed` | Обработка завершена (терминальное) |
+| Upload | `no_file` | Файл не выбран |
+| Upload | `uploading` | Загрузка файла |
+| Upload | `uploaded` | Файл загружен |
+| Upload | `upload_failed` | Ошибка загрузки |
+| Upload | `document_accepted` | Документ принят |
+| Upload | `document_rejected` | Документ отклонён |
+| Stages | `assessing_document` | Проверка пригодности документа |
+| Stages | `extracting_document` | Извлечение содержимого |
+| Stages | `recognizing_text` | Распознавание текста (OCR) |
+| Stages | `checking_document` | Проверка содержимого |
+| Stages | `cleaning_document` | Очистка представления |
+| Stages | `classifying_topic` | Определение тематики |
+| Stages | `building_glossary` | Формирование глоссария |
+| Stages | `segmenting` | Разбиение текста на сегменты |
+| Stages | `translating` | Перевод сегментов |
+| Stages | `postprocessing` | Постобработка и сборка результата |
+| Stages | `blocked_ocr_required` | Заблокировано: требуется OCR |
+| Stages | `blocked_content_loss` | Заблокировано: потеря содержимого |
+| Glossary | `editing_dirty` | Правки есть, не сохранены (запуск заблокирован) |
+| Glossary | `saving_glossary` | Сохранение глоссария |
+| Glossary | `editing_saved` | Изменения сохранены |
+| Glossary | `approving_glossary` | Принятие глоссария |
+| Glossary | `glossary_accepted` | Глоссарий принят |
+| Glossary | `approval_failed` | Ошибка принятия |
+| Glossary | `version_saved` | Версия глоссария сохранена |
+| Glossary | `version_approved` | Версия глоссария утверждена |
+| Model | `loading` | Загрузка модели в runtime |
+| Model | `model_ready` | Модель готова |
+| Model | `model_in_use` | Модель обслуживает запрос |
+| Model | `unloading` | Выгрузка модели |
+| Model | `unloaded` | Модель выгружена |
+| Model | `load_failed` | Ошибка загрузки |
+| Model | `unload_failed` | Ошибка выгрузки |
+| Model | `model_switching` | Переключение модели |
+| Model | `model_failed` | Ошибка модели |
+| Export | `export_available` | Экспорт доступен |
+| Export | `exporting` | Экспорт результата |
+| Export | `exported` | Результат экспортирован |
+| Export | `export_failed` | Ошибка экспорта |
+| Preview | `preview_idle` | Ожидание запроса предпросмотра |
+| Preview | `preview_running` | Формирование предпросмотра |
+| Preview | `preview_ready` | Предпросмотр готов |
+| Preview | `preview_failed` | Ошибка предпросмотра |
+| Topic | `topic_unselected` | Тематика не выбрана |
+| Topic | `topic_selected` | Тематика выбрана |
+| Topic | `topic_matches` | Классификация совпала с выбором |
+| Topic | `topic_differs` | Классификация отличается от выбора |
+| Topic | `topic_unknown` | Тематику определить не удалось |
+| Storage | `writing` | Запись артефакта |
+| Storage | `artifact_saved` | Артефакт сохранён |
+| Storage | `write_failed` | Ошибка записи |
+| LLM call | `succeeded` | Вызов успешен |
+| LLM call | `llm_failed` | Вызов завершился ошибкой |
+| LLM call | `llm_cancelled` | Вызов отменён |
+| Injection check | `no_indicators` | Индикаторов не найдено |
+| Injection check | `indicators_found` | Индикаторы найдены |
+| Injection check | `check_incomplete` | Проверка не завершена |
+| Glossary source | `source_available` | Внешний источник глоссария доступен |
+| Glossary source | `source_unavailable` | Внешний источник глоссария недоступен |
 
 ## Проверка
 

@@ -27,4 +27,4 @@ flowchart TD
     N1["Таймер ожидания решения — 8 минут"] -.-> D2
 ```
 
-Раздел: [5. Структура (building blocks)](../05-building-blocks.md#activity-diagrams).
+[К сквозной схеме](activity-01-overview.md) · [К разделу 5](../05-building-blocks.md) · [Предыдущая схема](activity-03-extraction.md) · [Следующая схема](activity-05-glossary-translation.md)
