@@ -16,6 +16,7 @@ not_in_nav: |
   /adr/*.md
   /requirements/template_req.md
   /runbooks/*.md
+  /architecture/diagrams/activity-*.md
 
 theme:
   name: material
@@ -126,14 +127,6 @@ nav:
       - 3. Контекст и границы: architecture/03-context.md
       - 4. Стратегия решения: architecture/04-solution-strategy.md
       - 5. Структура (building blocks): architecture/05-building-blocks.md
-      - Диаграммы активности:
-          - 5.1 Общая сквозная диаграмма: architecture/diagrams/activity-01-overview.md
-          - 5.2 Загрузка и настройка задания: architecture/diagrams/activity-02-upload-setup.md
-          - 5.3 Извлечение и структурирование: architecture/diagrams/activity-03-extraction.md
-          - 5.4 Проверка и очистка содержимого: architecture/diagrams/activity-04-check-cleanup.md
-          - 5.5 Глоссарий и перевод: architecture/diagrams/activity-05-glossary-translation.md
-          - 5.6 Управление моделями: architecture/diagrams/activity-06-model-management.md
-          - 5.7 Отмена, ошибки и экспорт: architecture/diagrams/activity-07-cancel-errors-export.md
       - 6. Сценарии выполнения: architecture/06-runtime-view.md
       - 7. Развёртывание: architecture/07-deployment.md
       - 8. Сквозные концепции: architecture/08-crosscutting.md
