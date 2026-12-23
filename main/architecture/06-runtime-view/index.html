@@ -13,7 +13,7 @@
         <link rel="canonical" href="https://trofimovelijah.github.io/scisdvig/main/architecture/06-runtime-view/">
       
       
-        <link rel="prev" href="../diagrams/activity-07-cancel-errors-export/">
+        <link rel="prev" href="../05-building-blocks/">
       
       
         <link rel="next" href="../07-deployment/">
@@ -907,265 +907,6 @@
                 
   
   
-  
-  
-    
-    
-    
-    
-      
-      
-        
-          
-          
-        
-      
-    
-    
-    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_6" >
-        
-          
-          <label class="md-nav__link" for="__nav_3_6" id="__nav_3_6_label" tabindex="">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Диаграммы активности
-  
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_6_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_6">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Диаграммы активности
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../diagrams/activity-01-overview/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    5.1 Общая сквозная диаграмма
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../diagrams/activity-02-upload-setup/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    5.2 Загрузка и настройка задания
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../diagrams/activity-03-extraction/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    5.3 Извлечение и структурирование
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../diagrams/activity-04-check-cleanup/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    5.4 Проверка и очистка содержимого
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../diagrams/activity-05-glossary-translation/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    5.5 Глоссарий и перевод
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../diagrams/activity-06-model-management/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    5.6 Управление моделями
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../diagrams/activity-07-cancel-errors-export/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    5.7 Отмена, ошибки и экспорт
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
     
   
   
@@ -1234,7 +975,7 @@
   <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Канонические имена состояний
+        Жизненный цикл задания
       
     </span>
   </a>
@@ -1242,10 +983,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#task" class="md-nav__link">
+  <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Автомат жизненного цикла задачи (Task)
+        Задание и документ
       
     </span>
   </a>
@@ -1253,32 +994,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#upload" class="md-nav__link">
+  <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Загрузка документа (Upload)
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#stages" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Этапы обработки (Stages)
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#glossary" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Глоссарий (Glossary)
+        Обработка и глоссарий
       
     </span>
   </a>
@@ -1308,7 +1027,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_2" class="md-nav__link">
+  <a href="#_4" class="md-nav__link">
     <span class="md-ellipsis">
       
         Прочие автоматы
@@ -1319,18 +1038,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_3" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Общая диаграмма (агрегатор)
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#_4" class="md-nav__link">
+  <a href="#_5" class="md-nav__link">
     <span class="md-ellipsis">
       
         Кнопки
@@ -1352,7 +1060,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_5" class="md-nav__link">
+  <a href="#_6" class="md-nav__link">
     <span class="md-ellipsis">
       
         Отмена и ресурсы модели
@@ -1363,7 +1071,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_6" class="md-nav__link">
+  <a href="#_7" class="md-nav__link">
     <span class="md-ellipsis">
       
         Перезапуск приложения
@@ -1385,10 +1093,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_7" class="md-nav__link">
+  <a href="#_8" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Согласование с предыдущей редакцией
+        Справочник состояний
       
     </span>
   </a>
@@ -1396,7 +1104,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_8" class="md-nav__link">
+  <a href="#_9" class="md-nav__link">
     <span class="md-ellipsis">
       
         Проверка
@@ -1407,7 +1115,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_9" class="md-nav__link">
+  <a href="#_10" class="md-nav__link">
     <span class="md-ellipsis">
       
         Связанные материалы
@@ -1775,7 +1483,7 @@
   <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Канонические имена состояний
+        Жизненный цикл задания
       
     </span>
   </a>
@@ -1783,10 +1491,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#task" class="md-nav__link">
+  <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Автомат жизненного цикла задачи (Task)
+        Задание и документ
       
     </span>
   </a>
@@ -1794,32 +1502,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#upload" class="md-nav__link">
+  <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Загрузка документа (Upload)
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#stages" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Этапы обработки (Stages)
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#glossary" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Глоссарий (Glossary)
+        Обработка и глоссарий
       
     </span>
   </a>
@@ -1849,7 +1535,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_2" class="md-nav__link">
+  <a href="#_4" class="md-nav__link">
     <span class="md-ellipsis">
       
         Прочие автоматы
@@ -1860,18 +1546,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_3" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Общая диаграмма (агрегатор)
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#_4" class="md-nav__link">
+  <a href="#_5" class="md-nav__link">
     <span class="md-ellipsis">
       
         Кнопки
@@ -1893,7 +1568,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_5" class="md-nav__link">
+  <a href="#_6" class="md-nav__link">
     <span class="md-ellipsis">
       
         Отмена и ресурсы модели
@@ -1904,7 +1579,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_6" class="md-nav__link">
+  <a href="#_7" class="md-nav__link">
     <span class="md-ellipsis">
       
         Перезапуск приложения
@@ -1926,10 +1601,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_7" class="md-nav__link">
+  <a href="#_8" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Согласование с предыдущей редакцией
+        Справочник состояний
       
     </span>
   </a>
@@ -1937,7 +1612,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_8" class="md-nav__link">
+  <a href="#_9" class="md-nav__link">
     <span class="md-ellipsis">
       
         Проверка
@@ -1948,7 +1623,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_9" class="md-nav__link">
+  <a href="#_10" class="md-nav__link">
     <span class="md-ellipsis">
       
         Связанные материалы
@@ -1978,7 +1653,247 @@
 <h1 id="6">6. Сценарии выполнения<a class="headerlink" href="#6" title="Permanent link">&para;</a></h1>
 <p>Статус: <code>draft</code>.</p>
 <p>Состояние задания, состояние загрузки, текущий этап, глоссарий, модель и состояние экспорта учитываются отдельными автоматами. Набор автоматов и канонические имена состояний согласованы с материалом <code>state.md</code>; события и условия переходов — предложение на ревью. Состояния диаграмм <strong>не равны</strong> состояниям <code>State</code> в LangGraph: здесь фиксируется семантика предметной области, маппинг на <code>State</code> workflow выполняется при реализации.</p>
-<h2 id="_1">Канонические имена состояний<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<h2 id="_1">Жизненный цикл задания<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<p>Диаграмма показывает, как принятое задание проходит от настройки до готового результата: конвейер выполняет этапы, а решение по глоссарию или предупреждению может приостановить обработку. Завершение перевода открывает доступ к предпросмотру и экспорту; ошибка экспорта не меняет состояние готового перевода. Блоки схемы — отдельные автоматы, их подробные диаграммы, условия переходов, повтор и отмена описаны ниже.</p>
+<p><img alt="Mermaid Diagram" src="../../assets/mermaid/06-runtime-view_mermaid_0_c17bee94.svg" /></p>
+<h2 id="_2">Задание и документ<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<h3 id="task">Состояния задания (Task)<a class="headerlink" href="#task" title="Permanent link">&para;</a></h3>
+<p><img alt="Mermaid Diagram" src="../../assets/mermaid/06-runtime-view_mermaid_1_7c7fb029.svg" /></p>
+<p>Таблица переходов:</p>
+<table>
+<thead>
+<tr>
+<th>Состояние</th>
+<th>Событие</th>
+<th>Условие</th>
+<th>Результат</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>configuring</code></td>
+<td>Запуск перевода</td>
+<td>Параметры заполнены</td>
+<td><code>language_validation</code></td>
+</tr>
+<tr>
+<td><code>language_validation</code></td>
+<td>Проверка завершена</td>
+<td>Языки совпадают</td>
+<td><code>language_conflict</code></td>
+</tr>
+<tr>
+<td><code>language_validation</code></td>
+<td>Проверка завершена</td>
+<td>Языки различны и поддерживаются</td>
+<td><code>running</code></td>
+</tr>
+<tr>
+<td><code>language_conflict</code></td>
+<td>Изменение языков</td>
+<td>—</td>
+<td><code>configuring</code></td>
+</tr>
+<tr>
+<td><code>running</code></td>
+<td>Глоссарий сформирован</td>
+<td>F-REQ-08</td>
+<td><code>awaiting_glossary_decision</code></td>
+</tr>
+<tr>
+<td><code>awaiting_glossary_decision</code></td>
+<td>Принятие <strong>или</strong> 300 с без действия</td>
+<td>Автопринятие по тайм-ауту, F-REQ-08</td>
+<td><code>running</code></td>
+</tr>
+<tr>
+<td><code>running</code></td>
+<td>Индикаторы инъекции</td>
+<td>F-REQ-19</td>
+<td><code>awaiting_warning_decision</code></td>
+</tr>
+<tr>
+<td><code>awaiting_warning_decision</code></td>
+<td>«Продолжить»</td>
+<td>Решение до истечения 8 мин</td>
+<td><code>running</code></td>
+</tr>
+<tr>
+<td><code>awaiting_warning_decision</code></td>
+<td>Тайм-аут 8 мин</td>
+<td>F-REQ-19</td>
+<td><code>decision_timed_out</code></td>
+</tr>
+<tr>
+<td><code>running</code></td>
+<td>Ошибка этапа</td>
+<td>—</td>
+<td><code>failed</code></td>
+</tr>
+<tr>
+<td><code>failed</code></td>
+<td>Повтор</td>
+<td>Повтор разрешён, F-REQ-21</td>
+<td><code>retrying</code></td>
+</tr>
+<tr>
+<td><code>retrying</code></td>
+<td>Перезапуск выполнен</td>
+<td>С точки сбойного этапа</td>
+<td><code>running</code></td>
+</tr>
+<tr>
+<td><code>retrying</code></td>
+<td>Повтор неуспешен</td>
+<td>Лимит повторов исчерпан</td>
+<td><code>failed</code></td>
+</tr>
+<tr>
+<td><code>running</code></td>
+<td>Результат проверен</td>
+<td>—</td>
+<td><code>completed</code></td>
+</tr>
+<tr>
+<td>Любое незавершённое</td>
+<td>Отмена</td>
+<td>U-REQ-09</td>
+<td><code>cancel_requested</code> → <code>cancelled</code></td>
+</tr>
+<tr>
+<td><code>failed</code></td>
+<td>Отмена</td>
+<td>«Проверка не завершена», F-REQ-18/19</td>
+<td><code>cancel_requested</code></td>
+</tr>
+</tbody>
+</table>
+<p>«Начать новый перевод» из <code>completed</code>, <code>cancelled</code>, <code>decision_timed_out</code> и <code>failed</code> создаёт <strong>новую</strong> задачу в <code>configuring</code>; старая задача остаётся терминальной (переходом не отображается — это другой экземпляр автомата). После <code>cancelled</code> и <code>decision_timed_out</code> продолжение старого задания запрещено.</p>
+<h3 id="upload">Загрузка документа (Upload)<a class="headerlink" href="#upload" title="Permanent link">&para;</a></h3>
+<p><img alt="Mermaid Diagram" src="../../assets/mermaid/06-runtime-view_mermaid_2_7d28a520.svg" /></p>
+<h2 id="_3">Обработка и глоссарий<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<h3 id="stages">Этапы обработки (Stages)<a class="headerlink" href="#stages" title="Permanent link">&para;</a></h3>
+<p><img alt="Mermaid Diagram" src="../../assets/mermaid/06-runtime-view_mermaid_3_e84c13d9.svg" /></p>
+<p>Правила:</p>
+<ul>
+<li>Блокировки <code>blocked_*</code> — состояния конвейера; решение о разблокировке принимает пользователь, задача переходит в <code>awaiting_user</code>. В MVP ожидание решения по блокировке <strong>бессрочно</strong> (тайм-аут не задан); оформление требования о тайм-ауте — отдельной задачей.</li>
+<li>Порог потери содержимого в <code>checking_document</code> — пост-MVP: выносится в отдельное F-REQ с метрикой (доля потерянных блоков). В MVP блокировка по потере содержимого не настраивается порогом.</li>
+</ul>
+<h3 id="glossary">Глоссарий (Glossary)<a class="headerlink" href="#glossary" title="Permanent link">&para;</a></h3>
+<p><img alt="Mermaid Diagram" src="../../assets/mermaid/06-runtime-view_mermaid_4_93ed9803.svg" /></p>
+<p>Автомат активен, пока задача находится в <code>awaiting_glossary_decision</code>. Сохранение глоссария не запускает перевод; после изменения уже сохранённой редакции запуск снова блокируется до сохранения. Автопринятие по 300 с относится к автомату Task и означает, что текущая редакция глоссария принимается без действий пользователя.</p>
+<h2 id="model">Модель (Model)<a class="headerlink" href="#model" title="Permanent link">&para;</a></h2>
+<p><img alt="Mermaid Diagram" src="../../assets/mermaid/06-runtime-view_mermaid_5_ef78c8c7.svg" /></p>
+<p>Принятое ограничение: <code>model_switching</code> недопустим, пока задача в <code>running</code>, — переключение только между задачами. Каждый этап привязан к своей модели на время выполнения задачи.</p>
+<h2 id="export-preview">Экспорт и предпросмотр (Export, Preview)<a class="headerlink" href="#export-preview" title="Permanent link">&para;</a></h2>
+<p><img alt="Mermaid Diagram" src="../../assets/mermaid/06-runtime-view_mermaid_6_ff7e7670.svg" /></p>
+<p><img alt="Mermaid Diagram" src="../../assets/mermaid/06-runtime-view_mermaid_7_8dc888c0.svg" /></p>
+<p>Экспорт имеет собственный статус, независимый от задачи: ошибка экспорта не переводит готовый перевод в состояние ошибки обработки. Экспорт неполного результата допускается только по отдельному действию и с предупреждением по F-REQ-14.</p>
+<h2 id="_4">Прочие автоматы<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
+<p>Тематика (Topic) — работает совместно с этапом <code>classifying_topic</code>:</p>
+<p><img alt="Mermaid Diagram" src="../../assets/mermaid/06-runtime-view_mermaid_8_37620fce.svg" /></p>
+<p>Вызов LLM:</p>
+<p><img alt="Mermaid Diagram" src="../../assets/mermaid/06-runtime-view_mermaid_9_745a7dc4.svg" /></p>
+<p>Хранение артефакта (Storage) и внешний источник глоссария:</p>
+<p><img alt="Mermaid Diagram" src="../../assets/mermaid/06-runtime-view_mermaid_10_ac3c62cf.svg" /></p>
+<p><img alt="Mermaid Diagram" src="../../assets/mermaid/06-runtime-view_mermaid_11_ca3a7803.svg" /></p>
+<p>Проверка на инъекции:</p>
+<p><img alt="Mermaid Diagram" src="../../assets/mermaid/06-runtime-view_mermaid_12_2f5f1a66.svg" /></p>
+<h2 id="_5">Кнопки<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
+<p>«Начать» доступна в <code>configuring</code> при заполненных параметрах; «Повторить» — только в <code>failed</code>, если повтор разрешён. В состояниях ожидания доступны действия соответствующего решения, а отмена остаётся доступной до начала её выполнения. В <code>failed</code> отмена не предоставляется; исключение — «Проверка не завершена» по F-REQ-18, F-REQ-19, где доступны повтор и отмена. «Начать новый перевод» доступна в <code>completed</code>, <code>cancelled</code>, <code>decision_timed_out</code> и <code>failed</code>: создаётся новое задание в <code>configuring</code>, старое остаётся терминальным.</p>
+<p>Сохранение глоссария не запускает перевод; после изменения уже сохранённой редакции запуск снова блокируется до сохранения.</p>
+<h2 id="backend">Отображение событий backend<a class="headerlink" href="#backend" title="Permanent link">&para;</a></h2>
+<p>UI показывает <code>task_id</code>, текущее состояние, этап и фактический прогресс; источником истины является backend, а не таймер страницы. Запрос отмены (<code>cancel_requested</code>) отображается отдельно от подтверждённой остановки (<code>cancelled</code>). Сроки и допустимость команд проверяет backend; конкурирующие команды приводят не более чем к одному допустимому переходу.</p>
+<h2 id="_6">Отмена и ресурсы модели<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h2>
+<p>В MVP отмена запрещает продолжение задания, но не требует выгрузки модели из runtime. Автоматическая выгрузка после отмены относится к U-REQ-09.1 и реализуется после MVP. Переключение модели допустимо только при отсутствии активной задачи.</p>
+<h2 id="_7">Перезапуск приложения<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h2>
+<p>Сохранность артефактов не означает автоматического возобновления задания. Восстановление workflow после перезапуска рассматривается отдельно в ADR-002.</p>
+<h2 id="действия-пользователя">Действия пользователя<a class="headerlink" href="#действия-пользователя" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Действие</th>
+<th>Доступно в состояниях</th>
+<th>Команда backend</th>
+<th>Требование</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Загрузить документ</td>
+<td>до создания задания (Upload)</td>
+<td>загрузка → валидация</td>
+<td>U-REQ-01, U-REQ-03, F-REQ-02</td>
+</tr>
+<tr>
+<td>Выбрать языки и тематику</td>
+<td><code>configuring</code></td>
+<td>обновление параметров</td>
+<td>F-REQ-00, U-REQ-06</td>
+</tr>
+<tr>
+<td>Запустить перевод</td>
+<td><code>configuring</code> с валидными параметрами</td>
+<td>start → <code>language_validation</code></td>
+<td>F-REQ-00</td>
+</tr>
+<tr>
+<td>Наблюдать этапы и прогресс</td>
+<td><code>running</code>, ожидания</td>
+<td>— (только чтение)</td>
+<td>F-REQ-06, U-REQ-04</td>
+</tr>
+<tr>
+<td>Решить предупреждение безопасности</td>
+<td><code>awaiting_warning_decision</code></td>
+<td>continue / cancel; 8 минут → <code>decision_timed_out</code></td>
+<td>F-REQ-19</td>
+</tr>
+<tr>
+<td>Принять глоссарий</td>
+<td><code>awaiting_glossary_decision</code></td>
+<td>approve (или автопринятие через 300 с)</td>
+<td>F-REQ-08</td>
+</tr>
+<tr>
+<td>Редактировать глоссарий</td>
+<td>автомат Glossary: <code>editing_dirty</code> / <code>editing_saved</code></td>
+<td>сохранение без запуска; новые правки блокируют запуск</td>
+<td>F-REQ-08</td>
+</tr>
+<tr>
+<td>Повторить этап</td>
+<td><code>failed</code></td>
+<td>retry → <code>retrying</code></td>
+<td>F-REQ-21</td>
+</tr>
+<tr>
+<td>Отменить задание</td>
+<td><code>configuring</code>, <code>running</code>, ожидания; при «Проверка не завершена» — <code>failed</code></td>
+<td>cancel → <code>cancel_requested</code></td>
+<td>U-REQ-09, F-REQ-18, F-REQ-19</td>
+</tr>
+<tr>
+<td>Начать новый перевод</td>
+<td><code>completed</code>, <code>cancelled</code>, <code>decision_timed_out</code>, <code>failed</code></td>
+<td>создание новой задачи → <code>configuring</code></td>
+<td>U-REQ-05, U-REQ-09, F-REQ-19</td>
+</tr>
+<tr>
+<td>Скачать результат / отчёт</td>
+<td>результат — <code>completed</code>; отчёт — <code>completed</code>, <code>failed</code>, <code>cancelled</code>, <code>decision_timed_out</code></td>
+<td>export (автомат Export)</td>
+<td>F-REQ-14, U-REQ-10, U-REQ-11</td>
+</tr>
+<tr>
+<td>Просмотреть расход токенов</td>
+<td>после завершённых этапов с LLM</td>
+<td>чтение</td>
+<td>U-REQ-08</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_8">Справочник состояний<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h2>
 <p>Коллизии имён из исходного материала разрешены длинными именами без префиксов (<code>document_accepted</code>, <code>glossary_accepted</code>, <code>llm_failed</code> и т.д.). Полный перечень:</p>
 <table>
 <thead>
@@ -2351,289 +2266,9 @@
 </tr>
 </tbody>
 </table>
-<h2 id="task">Автомат жизненного цикла задачи (Task)<a class="headerlink" href="#task" title="Permanent link">&para;</a></h2>
-<p><img alt="Mermaid Diagram" src="../../assets/mermaid/06-runtime-view_mermaid_0_7c7fb029.svg" /></p>
-<p>Таблица переходов:</p>
-<table>
-<thead>
-<tr>
-<th>Состояние</th>
-<th>Событие</th>
-<th>Условие</th>
-<th>Результат</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>configuring</code></td>
-<td>Запуск перевода</td>
-<td>Параметры заполнены</td>
-<td><code>language_validation</code></td>
-</tr>
-<tr>
-<td><code>language_validation</code></td>
-<td>Проверка завершена</td>
-<td>Языки совпадают</td>
-<td><code>language_conflict</code></td>
-</tr>
-<tr>
-<td><code>language_validation</code></td>
-<td>Проверка завершена</td>
-<td>Языки различны и поддерживаются</td>
-<td><code>running</code></td>
-</tr>
-<tr>
-<td><code>language_conflict</code></td>
-<td>Изменение языков</td>
-<td>—</td>
-<td><code>configuring</code></td>
-</tr>
-<tr>
-<td><code>running</code></td>
-<td>Глоссарий сформирован</td>
-<td>F-REQ-08</td>
-<td><code>awaiting_glossary_decision</code></td>
-</tr>
-<tr>
-<td><code>awaiting_glossary_decision</code></td>
-<td>Принятие <strong>или</strong> 300 с без действия</td>
-<td>Автопринятие по тайм-ауту, F-REQ-08</td>
-<td><code>running</code></td>
-</tr>
-<tr>
-<td><code>running</code></td>
-<td>Индикаторы инъекции</td>
-<td>F-REQ-19</td>
-<td><code>awaiting_warning_decision</code></td>
-</tr>
-<tr>
-<td><code>awaiting_warning_decision</code></td>
-<td>«Продолжить»</td>
-<td>Решение до истечения 8 мин</td>
-<td><code>running</code></td>
-</tr>
-<tr>
-<td><code>awaiting_warning_decision</code></td>
-<td>Тайм-аут 8 мин</td>
-<td>F-REQ-19</td>
-<td><code>decision_timed_out</code></td>
-</tr>
-<tr>
-<td><code>running</code></td>
-<td>Ошибка этапа</td>
-<td>—</td>
-<td><code>failed</code></td>
-</tr>
-<tr>
-<td><code>failed</code></td>
-<td>Повтор</td>
-<td>Повтор разрешён, F-REQ-21</td>
-<td><code>retrying</code></td>
-</tr>
-<tr>
-<td><code>retrying</code></td>
-<td>Перезапуск выполнен</td>
-<td>С точки сбойного этапа</td>
-<td><code>running</code></td>
-</tr>
-<tr>
-<td><code>retrying</code></td>
-<td>Повтор неуспешен</td>
-<td>Лимит повторов исчерпан</td>
-<td><code>failed</code></td>
-</tr>
-<tr>
-<td><code>running</code></td>
-<td>Результат проверен</td>
-<td>—</td>
-<td><code>completed</code></td>
-</tr>
-<tr>
-<td>Любое незавершённое</td>
-<td>Отмена</td>
-<td>U-REQ-09</td>
-<td><code>cancel_requested</code> → <code>cancelled</code></td>
-</tr>
-<tr>
-<td><code>failed</code></td>
-<td>Отмена</td>
-<td>«Проверка не завершена», F-REQ-18/19</td>
-<td><code>cancel_requested</code></td>
-</tr>
-</tbody>
-</table>
-<p>«Начать новый перевод» из <code>completed</code>, <code>cancelled</code>, <code>decision_timed_out</code> и <code>failed</code> создаёт <strong>новую</strong> задачу в <code>configuring</code>; старая задача остаётся терминальной (переходом не отображается — это другой экземпляр автомата). После <code>cancelled</code> и <code>decision_timed_out</code> продолжение старого задания запрещено.</p>
-<h2 id="upload">Загрузка документа (Upload)<a class="headerlink" href="#upload" title="Permanent link">&para;</a></h2>
-<p><img alt="Mermaid Diagram" src="../../assets/mermaid/06-runtime-view_mermaid_1_7d28a520.svg" /></p>
-<h2 id="stages">Этапы обработки (Stages)<a class="headerlink" href="#stages" title="Permanent link">&para;</a></h2>
-<p><img alt="Mermaid Diagram" src="../../assets/mermaid/06-runtime-view_mermaid_2_e84c13d9.svg" /></p>
-<p>Правила:</p>
-<ul>
-<li>Блокировки <code>blocked_*</code> — состояния конвейера; решение о разблокировке принимает пользователь, задача переходит в <code>awaiting_user</code>. В MVP ожидание решения по блокировке <strong>бессрочно</strong> (тайм-аут не задан); оформление требования о тайм-ауте — отдельной задачей.</li>
-<li>Порог потери содержимого в <code>checking_document</code> — пост-MVP: выносится в отдельное F-REQ с метрикой (доля потерянных блоков). В MVP блокировка по потере содержимого не настраивается порогом.</li>
-</ul>
-<h2 id="glossary">Глоссарий (Glossary)<a class="headerlink" href="#glossary" title="Permanent link">&para;</a></h2>
-<p><img alt="Mermaid Diagram" src="../../assets/mermaid/06-runtime-view_mermaid_3_93ed9803.svg" /></p>
-<p>Автомат активен, пока задача находится в <code>awaiting_glossary_decision</code>. Сохранение глоссария не запускает перевод; после изменения уже сохранённой редакции запуск снова блокируется до сохранения. Автопринятие по 300 с относится к автомату Task и означает, что текущая редакция глоссария принимается без действий пользователя.</p>
-<h2 id="model">Модель (Model)<a class="headerlink" href="#model" title="Permanent link">&para;</a></h2>
-<p><img alt="Mermaid Diagram" src="../../assets/mermaid/06-runtime-view_mermaid_4_ef78c8c7.svg" /></p>
-<p>Принятое ограничение: <code>model_switching</code> недопустим, пока задача в <code>running</code>, — переключение только между задачами. Каждый этап привязан к своей модели на время выполнения задачи.</p>
-<h2 id="export-preview">Экспорт и предпросмотр (Export, Preview)<a class="headerlink" href="#export-preview" title="Permanent link">&para;</a></h2>
-<p><img alt="Mermaid Diagram" src="../../assets/mermaid/06-runtime-view_mermaid_5_ff7e7670.svg" /></p>
-<p><img alt="Mermaid Diagram" src="../../assets/mermaid/06-runtime-view_mermaid_6_8dc888c0.svg" /></p>
-<p>Экспорт имеет собственный статус, независимый от задачи: ошибка экспорта не переводит готовый перевод в состояние ошибки обработки. Экспорт неполного результата допускается только по отдельному действию и с предупреждением по F-REQ-14.</p>
-<h2 id="_2">Прочие автоматы<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
-<p>Тематика (Topic) — работает совместно с этапом <code>classifying_topic</code>:</p>
-<p><img alt="Mermaid Diagram" src="../../assets/mermaid/06-runtime-view_mermaid_7_37620fce.svg" /></p>
-<p>Вызов LLM:</p>
-<p><img alt="Mermaid Diagram" src="../../assets/mermaid/06-runtime-view_mermaid_8_745a7dc4.svg" /></p>
-<p>Хранение артефакта (Storage) и внешний источник глоссария:</p>
-<p><img alt="Mermaid Diagram" src="../../assets/mermaid/06-runtime-view_mermaid_9_ac3c62cf.svg" /></p>
-<p><img alt="Mermaid Diagram" src="../../assets/mermaid/06-runtime-view_mermaid_10_ca3a7803.svg" /></p>
-<p>Проверка на инъекции:</p>
-<p><img alt="Mermaid Diagram" src="../../assets/mermaid/06-runtime-view_mermaid_11_2f5f1a66.svg" /></p>
-<h2 id="_3">Общая диаграмма (агрегатор)<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
-<p>Уровень «контейнеров»: каждый блок — автомат, раскрытый отдельной диаграммой выше; показаны только события между автоматами.</p>
-<p><img alt="Mermaid Diagram" src="../../assets/mermaid/06-runtime-view_mermaid_12_c17bee94.svg" /></p>
-<h2 id="_4">Кнопки<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
-<p>«Начать» доступна в <code>configuring</code> при заполненных параметрах; «Повторить» — только в <code>failed</code>, если повтор разрешён. В состояниях ожидания доступны действия соответствующего решения, а отмена остаётся доступной до начала её выполнения. В <code>failed</code> отмена не предоставляется; исключение — «Проверка не завершена» по F-REQ-18, F-REQ-19, где доступны повтор и отмена. «Начать новый перевод» доступна в <code>completed</code>, <code>cancelled</code>, <code>decision_timed_out</code> и <code>failed</code>: создаётся новое задание в <code>configuring</code>, старое остаётся терминальным.</p>
-<p>Сохранение глоссария не запускает перевод; после изменения уже сохранённой редакции запуск снова блокируется до сохранения.</p>
-<h2 id="backend">Отображение событий backend<a class="headerlink" href="#backend" title="Permanent link">&para;</a></h2>
-<p>UI показывает <code>task_id</code>, текущее состояние, этап и фактический прогресс; источником истины является backend, а не таймер страницы. Запрос отмены (<code>cancel_requested</code>) отображается отдельно от подтверждённой остановки (<code>cancelled</code>). Сроки и допустимость команд проверяет backend; конкурирующие команды приводят не более чем к одному допустимому переходу.</p>
-<h2 id="_5">Отмена и ресурсы модели<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
-<p>В MVP отмена запрещает продолжение задания, но не требует выгрузки модели из runtime. Автоматическая выгрузка после отмены относится к U-REQ-09.1 и реализуется после MVP. Переключение модели допустимо только при отсутствии активной задачи.</p>
-<h2 id="_6">Перезапуск приложения<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h2>
-<p>Сохранность артефактов не означает автоматического возобновления задания. Восстановление workflow после перезапуска рассматривается отдельно в ADR-002.</p>
-<h2 id="действия-пользователя">Действия пользователя<a class="headerlink" href="#действия-пользователя" title="Permanent link">&para;</a></h2>
-<table>
-<thead>
-<tr>
-<th>Действие</th>
-<th>Доступно в состояниях</th>
-<th>Команда backend</th>
-<th>Требование</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Загрузить документ</td>
-<td>до создания задания (Upload)</td>
-<td>загрузка → валидация</td>
-<td>U-REQ-01, U-REQ-03, F-REQ-02</td>
-</tr>
-<tr>
-<td>Выбрать языки и тематику</td>
-<td><code>configuring</code></td>
-<td>обновление параметров</td>
-<td>F-REQ-00, U-REQ-06</td>
-</tr>
-<tr>
-<td>Запустить перевод</td>
-<td><code>configuring</code> с валидными параметрами</td>
-<td>start → <code>language_validation</code></td>
-<td>F-REQ-00</td>
-</tr>
-<tr>
-<td>Наблюдать этапы и прогресс</td>
-<td><code>running</code>, ожидания</td>
-<td>— (только чтение)</td>
-<td>F-REQ-06, U-REQ-04</td>
-</tr>
-<tr>
-<td>Решить предупреждение безопасности</td>
-<td><code>awaiting_warning_decision</code></td>
-<td>continue / cancel; 8 минут → <code>decision_timed_out</code></td>
-<td>F-REQ-19</td>
-</tr>
-<tr>
-<td>Принять глоссарий</td>
-<td><code>awaiting_glossary_decision</code></td>
-<td>approve (или автопринятие через 300 с)</td>
-<td>F-REQ-08</td>
-</tr>
-<tr>
-<td>Редактировать глоссарий</td>
-<td>автомат Glossary: <code>editing_dirty</code> / <code>editing_saved</code></td>
-<td>сохранение без запуска; новые правки блокируют запуск</td>
-<td>F-REQ-08</td>
-</tr>
-<tr>
-<td>Повторить этап</td>
-<td><code>failed</code></td>
-<td>retry → <code>retrying</code></td>
-<td>F-REQ-21</td>
-</tr>
-<tr>
-<td>Отменить задание</td>
-<td><code>configuring</code>, <code>running</code>, ожидания; при «Проверка не завершена» — <code>failed</code></td>
-<td>cancel → <code>cancel_requested</code></td>
-<td>U-REQ-09, F-REQ-18, F-REQ-19</td>
-</tr>
-<tr>
-<td>Начать новый перевод</td>
-<td><code>completed</code>, <code>cancelled</code>, <code>decision_timed_out</code>, <code>failed</code></td>
-<td>создание новой задачи → <code>configuring</code></td>
-<td>U-REQ-05, U-REQ-09, F-REQ-19</td>
-</tr>
-<tr>
-<td>Скачать результат / отчёт</td>
-<td>результат — <code>completed</code>; отчёт — <code>completed</code>, <code>failed</code>, <code>cancelled</code>, <code>decision_timed_out</code></td>
-<td>export (автомат Export)</td>
-<td>F-REQ-14, U-REQ-10, U-REQ-11</td>
-</tr>
-<tr>
-<td>Просмотреть расход токенов</td>
-<td>после завершённых этапов с LLM</td>
-<td>чтение</td>
-<td>U-REQ-08</td>
-</tr>
-</tbody>
-</table>
-<h2 id="_7">Согласование с предыдущей редакцией<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h2>
-<p>Переименования относительно прежнего наброска:</p>
-<table>
-<thead>
-<tr>
-<th>Прежнее имя</th>
-<th>Каноническое имя</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>ready</code></td>
-<td><code>configuring</code> (+ новые <code>language_validation</code>, <code>language_conflict</code>)</td>
-</tr>
-<tr>
-<td><code>cancelling</code></td>
-<td><code>cancel_requested</code></td>
-</tr>
-<tr>
-<td><code>expired</code></td>
-<td><code>decision_timed_out</code></td>
-</tr>
-<tr>
-<td><code>waiting_glossary</code></td>
-<td><code>awaiting_glossary_decision</code></td>
-</tr>
-<tr>
-<td><code>waiting_security</code></td>
-<td><code>awaiting_warning_decision</code></td>
-</tr>
-<tr>
-<td><code>editing_glossary</code></td>
-<td>автомат Glossary: <code>editing_dirty</code> / <code>editing_saved</code></td>
-</tr>
-<tr>
-<td>переход <code>failed → running</code></td>
-<td>состояние <code>retrying</code> между ними</td>
-</tr>
-</tbody>
-</table>
-<p>Правки формулировок требований (предложение, отдельной задачей): F-REQ-19 привязать к <code>awaiting_warning_decision</code> / <code>decision_timed_out</code>; F-REQ-08 — к <code>awaiting_glossary_decision</code> и автопринятию; F-REQ-21 — к <code>retrying</code> с лимитом повторов параметром; U-REQ-09 — к паре <code>cancel_requested</code> / <code>cancelled</code>.</p>
-<p>Решение оформить ADR: «Канонические имена состояний runtime-автоматов и их связь с LangGraph State». Статус: proposed.</p>
-<h2 id="_8">Проверка<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h2>
+<h2 id="_9">Проверка<a class="headerlink" href="#_9" title="Permanent link">&para;</a></h2>
 <p>Проверяются допустимые и запрещённые переходы, оба тайм-аута (8 мин и 300 с), автопринятие глоссария, повтор через <code>retrying</code>, отмена из всех допустимых состояний и конкурирующие команды. Отдельно проверяется запрет <code>model_switching</code> при активной задаче и бессрочное ожидание решения по блокировкам <code>blocked_*</code>. UI-тесты подтверждают соответствие отображения состоянию backend.</p>
-<h2 id="_9">Связанные материалы<a class="headerlink" href="#_9" title="Permanent link">&para;</a></h2>
+<h2 id="_10">Связанные материалы<a class="headerlink" href="#_10" title="Permanent link">&para;</a></h2>
 <ul>
 <li>F-REQ-08, F-REQ-14, F-REQ-19, F-REQ-21.</li>
 <li>U-REQ-04, U-REQ-05, U-REQ-09.</li>
@@ -2661,7 +2296,7 @@
     <span class="md-icon" title="Последнее обновление">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="22 декабря 2026 г. 19:49:09 UTC">22 декабря 2026 г.</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="23 декабря 2026 г. 19:20:40 UTC">23 декабря 2026 г.</span>
   </span>
 
     
@@ -2697,7 +2332,7 @@
       <nav class="md-footer__inner md-grid" aria-label="Нижний колонтитул" >
         
           
-          <a href="../diagrams/activity-07-cancel-errors-export/" class="md-footer__link md-footer__link--prev" aria-label="Назад: 5.7 Отмена, ошибки и экспорт">
+          <a href="../05-building-blocks/" class="md-footer__link md-footer__link--prev" aria-label="Назад: 5. Структура (building blocks)">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
@@ -2707,7 +2342,7 @@
                 Назад
               </span>
               <div class="md-ellipsis">
-                5.7 Отмена, ошибки и экспорт
+                5. Структура (building blocks)
               </div>
             </div>
           </a>
